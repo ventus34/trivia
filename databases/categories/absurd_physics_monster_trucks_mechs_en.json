@@ -19,7 +19,7 @@
         "Hooke's law"
       ],
       "answer": "Pascal's principle",
-      "explanation_correct": "Pascal's principle states that pressure applied to an enclosed fluid is transmitted undiminished to every portion of the fluid and the walls of the container.",
+      "explanation_correct": "Pascal’s principle states that a pressure change applied to a confined fluid is transmitted throughout the fluid. The same pressure change produces a larger force on a piston with a larger area.",
       "explanation_incorrect": "Archimedes' deals with buoyancy, Bernoulli's with fluid velocity, and Hooke's with spring elasticity.",
       "last_verified_at": "2026-06-12T16:39:43.271Z",
       "verifying_model": "google/gemini-3-flash-preview"
@@ -69,7 +69,7 @@
     {
       "id": "q_3ff1375bba3f4d2e8f6361637d80e4e1",
       "subcategory": "Giant Robot Propulsion",
-      "question": "Which of Newton's laws of motion accounts for the reaction force experienced by a heavy mech when it discharges a weapon?",
+      "question": "Which of Newton’s laws explains why a person on frictionless skates moves backward when they push another skater forward?",
       "options": [
         "First Law",
         "Second Law",
@@ -77,15 +77,15 @@
         "Law of Universal Gravitation"
       ],
       "answer": "Third Law",
-      "explanation_correct": "Newton's Third Law dictates that for every action, there is an equal and opposite reaction, resulting in recoil.",
-      "explanation_incorrect": "The First Law concerns inertia, the Second law concerns F=ma, and Gravity is a fundamental force, not a motion law.",
+      "explanation_correct": "By Newton’s third law, the skaters exert equal and opposite forces on each other.",
+      "explanation_incorrect": "Newton’s first law describes inertia, the second relates net force to acceleration, and the law of universal gravitation describes gravitational attraction between masses.",
       "last_verified_at": "2026-06-12T16:39:50.855Z",
       "verifying_model": "google/gemini-3-flash-preview"
     },
     {
       "id": "q_bb8a3da5dd354d05beea74542bcab853",
       "subcategory": "Mech Structural Integrity",
-      "question": "What primary material property determines a structural frame's capacity to endure longitudinal pulling forces without fracturing?",
+      "question": "Which material property is the maximum tensile stress reached in a test before the specimen breaks?",
       "options": [
         "Tensile strength",
         "Compressive strength",
@@ -93,7 +93,7 @@
         "Elasticity"
       ],
       "answer": "Tensile strength",
-      "explanation_correct": "Tensile strength measures the maximum stress a material can withstand while being stretched before failing.",
+      "explanation_correct": "Ultimate tensile strength is the maximum engineering stress reached in a tensile test. For some materials, the stress at final fracture is lower.",
       "explanation_incorrect": "Compressive strength resists crushing, shear modulus resists sliding, and elasticity relates to flexible deformation.",
       "last_verified_at": "2026-06-12T16:39:50.855Z",
       "verifying_model": "google/gemini-3-flash-preview"
@@ -145,7 +145,7 @@
     {
       "id": "q_c5572fe504884fafa2267d21b637afbb",
       "subcategory": "Mech Energy Sources",
-      "question": "Which theoretical power generation process involves the merging of atomic nuclei to provide high-density output for heavy mechs?",
+      "question": "Which type of reactor is designed to release energy by combining light atomic nuclei?",
       "options": [
         "Fusion reactor",
         "Fission reactor",
@@ -153,8 +153,8 @@
         "Electrochemical cell"
       ],
       "answer": "Fusion reactor",
-      "explanation_correct": "Fusion reactors generate energy by combining light nuclei, promising high output levels suitable for large mechs.",
-      "explanation_incorrect": "Fission splits nuclei; combustion and electrochemical cells release energy through chemical processes. A practical mech power source would depend on many engineering constraints."
+      "explanation_correct": "A fusion reactor is designed to release energy by joining light nuclei into heavier nuclei.",
+      "explanation_incorrect": "Fission splits atomic nuclei. Combustion turbines and electrochemical cells use energy from chemical reactions."
     },
     {
       "id": "q_9b7c5d36397c4f9fbffa09501a2d05d5",
@@ -167,7 +167,7 @@
         "Tension"
       ],
       "answer": "Inertia",
-      "explanation_correct": "Inertia states that an object in motion stays in motion unless acted upon by an external force, causing the driver to maintain velocity.",
+      "explanation_correct": "The driver’s body tends to continue moving at its previous velocity. Relative to the slowing vehicle, the driver moves forward unless restrained.",
       "explanation_incorrect": "Centripetal force involves turning, momentum is mass in motion, and tension involves pulling forces.",
       "last_verified_at": "2026-06-12T16:39:50.855Z",
       "verifying_model": "google/gemini-3-flash-preview"
@@ -203,21 +203,21 @@
     {
       "id": "q_75e8adeb7e8047d3af5f1040c98e31c9",
       "subcategory": "Mech Heat Management",
-      "question": "In a liquid-cooled robotic system, what fluid carries heat from components to a radiator?",
+      "question": "What general term describes a fluid that carries heat from components to a radiator?",
       "options": [
         "Coolant",
-        "Steel",
-        "Wood",
-        "Dry sand"
+        "Lubricant",
+        "Hydraulic fluid",
+        "Solvent"
       ],
       "answer": "Coolant",
       "explanation_correct": "A liquid coolant carries heat from components to a radiator, where some of it is released.",
-      "explanation_incorrect": "Water can be used as a coolant in some systems; the correct option names the fluid by its cooling role."
+      "explanation_incorrect": "Hydraulic fluids primarily transmit force, lubricants reduce wear, and solvents dissolve other substances. The question asks for the name based on transport of heat."
     },
     {
       "id": "q_9e0f4514b8574d5f9b9080c9317a574f",
       "subcategory": "Monster Truck Maneuvers",
-      "question": "What is the common term used for the stunt where a monster truck stands vertically on its rear tires?",
+      "question": "What stunt involves a monster truck lifting its front wheels and briefly rolling or balancing on its rear wheels?",
       "options": [
         "Wheelie",
         "Donut",
@@ -225,7 +225,7 @@
         "Backflip"
       ],
       "answer": "Wheelie",
-      "explanation_correct": "A wheelie is a performance maneuver involving the lifting of the front wheels through engine torque application.",
+      "explanation_correct": "In a wheelie, the front wheels lift while the rear wheels remain in contact with the ground.",
       "explanation_incorrect": "A donut is a spin, a bicycle maneuver is tipping to the side, and a backflip is a full rotation.",
       "last_verified_at": "2026-06-12T16:39:50.856Z",
       "verifying_model": "google/gemini-3-flash-preview"
@@ -291,7 +291,7 @@
     {
       "id": "q_fdb14f1425ea41caad641f065c7dc640",
       "subcategory": "Mech Weight Distribution",
-      "question": "What is the name of the static balance point around which all mass of a mechanical torso is perfectly balanced?",
+      "question": "What is the name of the point through which the resultant gravitational force on an object acts?",
       "options": [
         "Center of gravity",
         "Pivot point",
@@ -349,14 +349,14 @@
     {
       "id": "q_161689fbb31c40b0809fa19cc97aa0e8",
       "subcategory": "Mech Locomotion",
-      "question": "Which term describes a style of mecha locomotion that mimics the movement pattern of insects?",
+      "question": "Which term describes the locomotion of a robot that walks on six legs?",
       "options": [
-        "Hexapedal",
+        "Hexapodal",
         "Bipedal",
         "Quadrupedal",
         "Monopedal"
       ],
-      "answer": "Hexapedal",
+      "answer": "Hexapodal",
       "explanation_correct": "Hexapodal locomotion uses six legs, as in insects. Stability depends on the gait and design.",
       "explanation_incorrect": "Bipedal, quadrupedal and monopedal describe two, four and one leg respectively."
     },
@@ -393,7 +393,7 @@
     {
       "id": "q_71ddc664a8a1474ea484c396ec663c7a",
       "subcategory": "Monster Truck Engines",
-      "question": "Which metal can be used for a relatively lightweight engine block?",
+      "question": "Which metal is the principal constituent of many lightweight cast engine blocks and has a density of about 2.7 g/cm³?",
       "options": [
         "Aluminum",
         "Cast iron",
@@ -465,7 +465,7 @@
     {
       "id": "q_e7788d05bf1540f6894d09894808c4c3",
       "subcategory": "Mech Hydraulics",
-      "question": "Which circular seal can be used to help contain fluid in hydraulic equipment?",
+      "question": "Which seal used in hydraulic equipment typically has a circular cross-section and fits into a groove?",
       "options": [
         "O-ring",
         "C-clip",
@@ -473,7 +473,7 @@
         "Gasket"
       ],
       "answer": "O-ring",
-      "explanation_correct": "O-rings are circular seals designed for mechanical joints to contain fluid under high pressure.",
+      "explanation_correct": "A typical O-ring is an elastomer ring with a round cross-section. Compressing it in its groove forms a seal.",
       "explanation_incorrect": "Other types of seals exist for hydraulic systems; a C-clip is a fastener and a washer generally distributes load."
     },
     {
@@ -481,12 +481,12 @@
       "subcategory": "Monster Truck Torque",
       "question": "Which unit commonly used in the United States expresses engine torque?",
       "options": [
-        "Foot-pounds",
+        "Pound-feet",
         "Horsepower",
         "Joules",
         "Newtons"
       ],
-      "answer": "Foot-pounds",
+      "answer": "Pound-feet",
       "explanation_correct": "Torque is commonly expressed in pound-feet (lb-ft), also called foot-pounds, or in newton-metres.",
       "explanation_incorrect": "Horsepower measures power; newtons measure force. Joules measure energy, despite sharing base dimensions with newton-metres."
     },
@@ -537,7 +537,7 @@
     {
       "id": "q_f5905d26b57b461c9230dbf158314da9",
       "subcategory": "Monster Truck Impacts",
-      "question": "What physical phenomenon is transferred into the suspension and chassis as energy during a high-impact monster truck landing?",
+      "question": "Which form of energy associated with a truck’s motion decreases as it comes to rest after landing?",
       "options": [
         "Kinetic energy",
         "Potential energy",
@@ -609,7 +609,7 @@
     {
       "id": "q_bcf72e675bba4186bb0b9e220c4f8b0e",
       "subcategory": "Mecha Sensors",
-      "question": "Which specific sensor is primarily employed to measure the non-gravitational linear acceleration of a mechanical frame?",
+      "question": "Which sensor measures specific force along one or more axes of a mechanical frame?",
       "options": [
         "Accelerometer",
         "Gyroscope",
@@ -637,7 +637,7 @@
     {
       "id": "q_ade9e877b6cd4f649ad651c71e06ec3c",
       "subcategory": "Mech Aesthetics",
-      "question": "Which visual aesthetic focuses on grounded, physically accurate depictions of robotic technology?",
+      "question": "Which science fiction subgenre emphasizes scientific plausibility in its portrayal of technology?",
       "options": [
         "Cyberpunk",
         "Hard sci-fi",
@@ -645,7 +645,7 @@
         "Steampunk"
       ],
       "answer": "Hard sci-fi",
-      "explanation_correct": "Hard sci-fi emphasizes scientific accuracy and realism in its mechanical designs.",
+      "explanation_correct": "Hard science fiction emphasizes consistency with established science or plausible extensions of it.",
       "explanation_incorrect": "Cyberpunk and Steampunk focus on stylistic motifs like neon light or Victorian retro-futurism rather than mechanical realism.",
       "last_verified_at": "2026-06-12T16:39:50.857Z",
       "verifying_model": "google/gemini-3-flash-preview"
@@ -699,7 +699,7 @@
     {
       "id": "q_dfb43e8a7fcc4dd785ee3b99ae71f71f",
       "subcategory": "Mech Propulsion",
-      "question": "Which system utilizes compressed air to actuate joints and simulate range of motion in mechanical parts?",
+      "question": "What is the name of the technology that uses compressed air to move mechanical actuators?",
       "options": [
         "Hydraulics",
         "Pneumatics",
@@ -708,7 +708,7 @@
       ],
       "answer": "Pneumatics",
       "explanation_correct": "Pneumatics relies on pressurized gases to move components, commonly chosen for high-speed response.",
-      "explanation_incorrect": "Hydraulics rely on incompressible liquids, which offer more power but operate differently than gas-actuated systems.",
+      "explanation_incorrect": "Hydraulic systems use pressurized liquids. Electromechanical actuators convert electrical energy into motion.",
       "last_verified_at": "2026-06-12T16:39:50.857Z",
       "verifying_model": "google/gemini-3-flash-preview"
     },
@@ -743,7 +743,7 @@
     {
       "id": "q_b14cebb406774406bf00053299bc1e2f",
       "subcategory": "Monster Truck Friction",
-      "question": "What is the technical term for the frictional force between a tire and the ground surface that allows the vehicle to accelerate without slipping?",
+      "question": "What term describes the grip between tires and the road that lets a vehicle accelerate without its wheels spinning?",
       "options": [
         "Traction",
         "Centripetal force",
@@ -751,8 +751,8 @@
         "Downforce"
       ],
       "answer": "Traction",
-      "explanation_correct": "Traction is the friction between a drive wheel and the road surface that facilitates movement.",
-      "explanation_incorrect": "Downforce is an aerodynamic pressure, while drag is air resistance opposing forward motion.",
+      "explanation_correct": "Traction is the grip that allows tires to transmit driving or braking forces to the road.",
+      "explanation_incorrect": "Downforce is a downward aerodynamic force that can increase the load on the tires. Drag opposes motion relative to the air.",
       "last_verified_at": "2026-06-12T16:40:47.926Z",
       "verifying_model": "google/gemini-3-flash-preview"
     },
@@ -875,7 +875,7 @@
     {
       "id": "q_3b166a31ff97429080cc23809c44c64a",
       "subcategory": "Mech Movement",
-      "question": "Which mathematical method translates desired end-effector coordinates back into joint angle rotations?",
+      "question": "What method finds joint configurations that place a robot’s end effector at a desired position and orientation?",
       "options": [
         "Forward kinematics",
         "Inverse kinematics",
@@ -883,7 +883,7 @@
         "Interpolated positioning"
       ],
       "answer": "Inverse kinematics",
-      "explanation_correct": "Inverse kinematics calculates the required joint angles to reach a specific point in 3D space.",
+      "explanation_correct": "Inverse kinematics works backward from a desired end-effector pose to joint configurations. Depending on the pose and mechanism, there can be multiple solutions or none.",
       "explanation_incorrect": "Forward kinematics computes end position based on known angles; it is the reverse logic of this requirement.",
       "last_verified_at": "2026-06-12T16:39:50.858Z",
       "verifying_model": "google/gemini-3-flash-preview"
@@ -907,7 +907,7 @@
     {
       "id": "q_9c00bda23d08499a8f471905e179d64c",
       "subcategory": "Mecha Armor",
-      "question": "Which metal is known for a high strength-to-weight ratio and can be used in aerospace structures?",
+      "question": "Which of these metals is the principal element in the aerospace alloy Ti-6Al-4V?",
       "options": [
         "Titanium",
         "Aluminum",
@@ -915,7 +915,7 @@
         "Beryllium"
       ],
       "answer": "Titanium",
-      "explanation_correct": "Titanium alloys can offer high strength relative to their density, though alloy choice depends on the application.",
+      "explanation_correct": "Ti-6Al-4V is a titanium alloy containing about 6% aluminum and 4% vanadium by mass.",
       "explanation_incorrect": "Aluminum, magnesium and beryllium also have engineering uses; material performance depends on the particular alloy and design."
     },
     {
@@ -949,10 +949,10 @@
     {
       "id": "q_13f2a017f2b04f0f92d6c05db62d64e1",
       "subcategory": "Monster Truck History",
-      "question": "Which iconic vehicle is recognized as the pioneer that established the monster truck genre?",
+      "question": "Which early monster truck was built by Bob Chandler?",
       "options": [
         "Bigfoot",
-        "Gravedigger",
+        "Grave Digger",
         "Bear Foot",
         "King Kong"
       ],
@@ -1005,12 +1005,12 @@
     {
       "id": "q_c31ae0b9f52b49efac176367706bb021",
       "subcategory": "Monster Truck Chassis",
-      "question": "What kind of framework made from metal tubes can form a monster truck chassis?",
+      "question": "Which chassis design uses a network of hollow metal members to support the vehicle and provide mounting points?",
       "options": [
         "Tube frame",
         "Unibody shell",
-        "Solid wood block",
-        "Inflatable balloon"
+        "Solid plate chassis",
+        "Monocoque tub"
       ],
       "answer": "Tube frame",
       "explanation_correct": "Tubular frames use interconnected metal tubes to support vehicle loads and mount components.",
@@ -1033,7 +1033,7 @@
     {
       "id": "q_55fdbc0d4b0447469504b9711003a8b1",
       "subcategory": "Monster Truck Torque",
-      "question": "Which gear arrangement is integrated into the wheel hubs to provide significant torque multiplication?",
+      "question": "Which compact reduction gear arrangement uses multiple gears orbiting a central sun gear?",
       "options": [
         "Planetary gears",
         "Worm gears",
@@ -1041,7 +1041,7 @@
         "Helical gears"
       ],
       "answer": "Planetary gears",
-      "explanation_correct": "Planetary gear sets provide compact gear reduction and can multiply output torque at wheel hubs.",
+      "explanation_correct": "A planetary gear set includes a central sun gear, planet gears, and usually a surrounding ring gear. It can provide compact speed reduction in applications such as wheel hubs.",
       "explanation_incorrect": "Other gear types are used for different drivetrain designs; their suitability depends on their design and loads."
     },
     {
@@ -1147,12 +1147,12 @@
     {
       "id": "q_8de02e9ec05848f3b5ebc3065a170b94",
       "subcategory": "Monster Truck Braking",
-      "question": "What is a brake mounted at a differential pinion or driveshaft instead of at a wheel often called?",
+      "question": "What is a brake mounted at a differential’s input pinion called?",
       "options": [
         "Pinion brake",
-        "Parking sensor",
-        "Radiator cap",
-        "Seatbelt"
+        "Wheel-end brake",
+        "Hub brake",
+        "Rim brake"
       ],
       "answer": "Pinion brake",
       "explanation_correct": "A pinion brake acts on the driveline near a differential input, rather than directly at an individual wheel.",
@@ -1161,7 +1161,7 @@
     {
       "id": "q_4eca495894914d1d9263907c345abca0",
       "subcategory": "Mech Kinematics",
-      "question": "Which branch of kinematics relates joint position data to the final coordinate location of the arm tip?",
+      "question": "What method determines a robot arm’s end-effector position and orientation from its joint positions?",
       "options": [
         "Forward kinematics",
         "Inverse kinematics",
@@ -1169,7 +1169,7 @@
         "Path planning"
       ],
       "answer": "Forward kinematics",
-      "explanation_correct": "Forward kinematics uses geometry to determine the position of end effectors given known joint angles.",
+      "explanation_correct": "Given a robot’s joint positions, forward kinematics computes the position and orientation of its end effector. Joint positions may be angles or linear displacements.",
       "explanation_incorrect": "Inverse kinematics seeks joint configurations for a desired end pose; differential kinematics relates joint velocities to end-effector velocity."
     },
     {
@@ -1208,11 +1208,11 @@
       "question": "What is the name for a crash-resistant container designed to store racing fuel?",
       "options": [
         "Storage bin",
-        "Fuel cell",
+        "Racing fuel cell",
         "Tanker",
         "Reservoir"
       ],
-      "answer": "Fuel cell",
+      "answer": "Racing fuel cell",
       "explanation_correct": "A racing fuel cell is a safety-oriented fuel container designed to reduce leakage risk after impact.",
       "explanation_incorrect": "A racing fuel cell stores fuel; an electrochemical fuel cell is a different device that produces electricity."
     },
@@ -1261,16 +1261,16 @@
     {
       "id": "q_a66f26f771bb4cb79d0e45e1b72e2af9",
       "subcategory": "Monster Truck Impact",
-      "question": "What are vehicles placed for a monster truck to drive over in a car-crushing demonstration typically made from?",
+      "question": "What are discarded passenger vehicles placed as obstacles in a monster truck demonstration commonly called?",
       "options": [
-        "Soft plastic",
-        "Scrap metal",
-        "Composite wood",
-        "Reinforced concrete"
+        "Soft barriers",
+        "Scrap cars",
+        "Bollards",
+        "Rumble strips"
       ],
-      "answer": "Scrap metal",
-      "explanation_correct": "Passenger vehicles include steel and other metals, and discarded vehicles are often called scrap cars.",
-      "explanation_incorrect": "Vehicles also contain plastic, glass and other materials; their precise composition varies."
+      "answer": "Scrap cars",
+      "explanation_correct": "Scrap cars are discarded vehicles that can be used as obstacles in car-crushing demonstrations.",
+      "explanation_incorrect": "Soft barriers, bollards, and rumble strips are other types of objects used on or around roadways or tracks."
     },
     {
       "id": "q_219d10b94b0340d89f0f2d89975c910d",
@@ -1333,14 +1333,14 @@
     {
       "id": "q_82de4ec734824927b2f9aa81962d86d4",
       "subcategory": "Mech Terrain",
-      "question": "What common term describes a vehicle designed to travel across a variety of terrain types?",
+      "question": "What common term describes a motor vehicle designed for use on varied terrain, including uneven ground?",
       "options": [
-        "All-terrain",
-        "Airborne-only",
-        "Stationary",
-        "Submersible-only"
+        "All-terrain vehicle",
+        "Rail vehicle",
+        "Road racing car",
+        "Road sweeper"
       ],
-      "answer": "All-terrain",
+      "answer": "All-terrain vehicle",
       "explanation_correct": "All-terrain describes a vehicle designed for different kinds of ground.",
       "explanation_incorrect": "All-terrain is a common description rather than a guarantee that a vehicle can traverse every surface."
     },
@@ -1361,7 +1361,7 @@
     {
       "id": "q_6f9efe94e64d4da3909ec9d37fa2b6d8",
       "subcategory": "Mecha Software",
-      "question": "What popular open-source software framework is commonly used for managing complex mecha and robotic tasks?",
+      "question": "Which open-source robotics framework provides middleware for communication between software nodes?",
       "options": [
         "Linux",
         "ROS",
@@ -1369,7 +1369,7 @@
         "Unix"
       ],
       "answer": "ROS",
-      "explanation_correct": "ROS, standing for Robot Operating System, is a standard middleware for robotic software development.",
+      "explanation_correct": "ROS stands for Robot Operating System. It provides communication tools and libraries for building robot software.",
       "explanation_incorrect": "Linux, Windows, and Unix are general-purpose operating systems, not specifically for robotics architecture.",
       "last_verified_at": "2026-06-12T16:40:08.009Z",
       "verifying_model": "google/gemini-3-flash-preview"
@@ -1421,12 +1421,12 @@
       "subcategory": "Mecha Energy",
       "question": "What form of energy is stored in a rotating flywheel?",
       "options": [
-        "Kinetic energy",
-        "Chemical energy",
-        "Nuclear energy",
-        "Electrochemical energy"
+        "Rotational kinetic energy",
+        "Elastic potential energy",
+        "Gravitational potential energy",
+        "Chemical energy"
       ],
-      "answer": "Kinetic energy",
+      "answer": "Rotational kinetic energy",
       "explanation_correct": "A flywheel stores rotational kinetic energy; for moment of inertia I and angular speed ω, the energy is ½Iω².",
       "explanation_incorrect": "The stored energy is due to rotation, not a chemical or nuclear reaction."
     },
@@ -1447,16 +1447,16 @@
     {
       "id": "q_b2168ff338b441c8a6ac29dc95c13997",
       "subcategory": "Mecha Prototyping",
-      "question": "Which lightweight metal can be machined into prototype robot components?",
+      "question": "Which of these metals has a density of about 2.7 g/cm³ and is commonly machined into lightweight robot parts?",
       "options": [
         "Aluminum",
-        "Paper",
-        "Cardboard",
-        "Rubber"
+        "Copper",
+        "Titanium",
+        "Zinc"
       ],
       "answer": "Aluminum",
       "explanation_correct": "Aluminum alloys are often machinable and relatively light, making them useful for some prototypes.",
-      "explanation_incorrect": "Prototype material depends on process, loads and cost; carbon fiber is not inherently the easiest material for rapid iteration."
+      "explanation_incorrect": "Copper, titanium and zinc are denser than aluminum."
     }
   ]
 }

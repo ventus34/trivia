@@ -43,7 +43,7 @@
     {
       "id": "q_a7a9f2a86839447d9a956505c0693b88",
       "subcategory": "Układ mięśniowy",
-      "question": "Który mięsień zajmuje największą powierzchnię w obrębie pleców?",
+      "question": "Który z wymienionych mięśni grzbietu przyczepia się do kości ramiennej i uczestniczy w prostowaniu, przywodzeniu i rotacji wewnętrznej ramienia?",
       "options": [
         "Mięsień czworoboczny",
         "Mięsień najszerszy grzbietu",
@@ -51,8 +51,8 @@
         "Mięsień zębaty tylny"
       ],
       "answer": "Mięsień najszerszy grzbietu",
-      "explanation_correct": "Mięsień najszerszy grzbietu jest głównym mięśniem odpowiedzialnym za ruchy ramienia.",
-      "explanation_incorrect": "Inne wymienione mięśnie grzbietu mają znacznie mniejszą powierzchnię całkowitą.",
+      "explanation_correct": "Mięsień najszerszy grzbietu przyczepia się do kości ramiennej i uczestniczy w przywodzeniu, prostowaniu oraz rotacji wewnętrznej ramienia.",
+      "explanation_incorrect": "Mięśnie czworoboczny i równoległoboczne poruszają łopatką. Mięśnie zębate tylne mają przyczepy na żebrach.",
       "last_verified_at": "2026-06-12T17:14:33.497Z",
       "verifying_model": "google/gemini-3-flash-preview"
     },
@@ -116,7 +116,7 @@
       ],
       "answer": "Pęcherzyki płucne",
       "explanation_correct": "Pęcherzyki płucne to końcowe struktury układu oddechowego, gdzie dyfunduje tlen i dwutlenek węgla.",
-      "explanation_incorrect": "Oskrzela i tchawica przewodzą powietrze. Wymiana gazowa zachodzi na powierzchni pęcherzyków; w ich pobliżu zaczyna się już w oskrzelikach oddechowych."
+      "explanation_incorrect": "Tchawica i oskrzela przewodzą powietrze. Wymiana gazowa zachodzi przez ściany pęcherzyków płucnych, także tych otwierających się do oskrzelików oddechowych."
     },
     {
       "id": "q_d8e35de484214b54a0f5716d59952a42",
@@ -167,9 +167,9 @@
     {
       "id": "q_179f7a4cd07944f69cd6fff776db2490",
       "subcategory": "Układ trawienny",
-      "question": "Jaki przewód pokarmowy łączy gardło z żołądkiem?",
+      "question": "Która część przewodu pokarmowego łączy gardło z żołądkiem?",
       "options": [
-        "Jelito cienkie",
+        "Jelito czcze",
         "Dwunastnica",
         "Przełyk",
         "Okrężnica"
@@ -191,7 +191,7 @@
         "Przysadka"
       ],
       "answer": "Trzustka",
-      "explanation_correct": "Trzustka produkuje insulinę w swoich wyspach trzustkowych dla regulacji poziomu cukru.",
+      "explanation_correct": "Insulinę produkują komórki beta wysp trzustkowych. Hormon pomaga regulować stężenie glukozy we krwi.",
       "explanation_incorrect": "Tarczyca i przysadka produkują inne hormony, a wątroba nie wydziela insuliny.",
       "last_verified_at": "2026-06-12T17:14:33.498Z",
       "verifying_model": "google/gemini-3-flash-preview"
@@ -227,7 +227,7 @@
     {
       "id": "q_81a1f9bf948142ab988f5c1383e0c689",
       "subcategory": "Układ nerwowy",
-      "question": "Która struktura nerwowa umożliwia komunikację między półkulami mózgowymi?",
+      "question": "Jak nazywa się największe spoidło łączące półkule mózgu?",
       "options": [
         "Móżdżek",
         "Ciało modzelowate",
@@ -251,7 +251,7 @@
         "Albumina"
       ],
       "answer": "Hemoglobina",
-      "explanation_correct": "Hemoglobina zawiera żelazo, które nadaje krwi czerwony kolor i wiąże tlen.",
+      "explanation_correct": "Za czerwoną barwę hemoglobiny odpowiada hem, czyli grupa zawierająca żelazo. Atom żelaza w hemie odwracalnie wiąże tlen.",
       "explanation_incorrect": "Pozostałe wymienione białka znajdują się w osoczu lub mięśniach i nie odpowiadają za ten kolor.",
       "last_verified_at": "2026-06-12T17:14:33.498Z",
       "verifying_model": "google/gemini-3-flash-preview"
@@ -259,16 +259,16 @@
     {
       "id": "q_cb52089487a14782b0f1c068af241752",
       "subcategory": "Układ mięśniowy",
-      "question": "Który mięsień żucia unosi żuchwę podczas zaciskania szczęk?",
+      "question": "Który mięsień żucia przyczepia się do bocznej powierzchni kąta żuchwy?",
       "options": [
-        "Mięsień pośladkowy wielki",
+        "Mięsień skroniowy",
         "Mięsień żwacz",
-        "Mięsień czworogłowy uda",
-        "Mięsień sercowy"
+        "Mięsień skrzydłowy przyśrodkowy",
+        "Mięsień skrzydłowy boczny"
       ],
       "answer": "Mięsień żwacz",
-      "explanation_correct": "Żwacz jest jednym z mięśni żucia unoszących żuchwę podczas zaciskania szczęk.",
-      "explanation_incorrect": "Mięśnie pośladkowy wielki, czworogłowy uda i sercowy nie unoszą żuchwy."
+      "explanation_correct": "Żwacz przyczepia się do bocznej powierzchni gałęzi i kąta żuchwy. Unosi żuchwę podczas zaciskania zębów.",
+      "explanation_incorrect": "Mięsień skroniowy przyczepia się do wyrostka dziobiastego żuchwy, skrzydłowy przyśrodkowy do przyśrodkowej strony jej kąta, a skrzydłowy boczny m.in. do szyjki wyrostka kłykciowego."
     },
     {
       "id": "q_43c60732f1464bcabe5f2f4c1e3e1119",
@@ -281,8 +281,8 @@
         "Strzałka"
       ],
       "answer": "Rzepka",
-      "explanation_correct": "Rzepka jest największą trzeszczką i wzmacnia staw kolanowy.",
-      "explanation_incorrect": "Strzałka i kość piętowa to typowe kości długie lub stopowe, niebędące trzeszczkami.",
+      "explanation_correct": "Rzepka jest największą trzeszczką człowieka. Zwiększa ramię dźwigni, z jakim mięsień czworogłowy uda prostuje kolano.",
+      "explanation_incorrect": "Kości piętowa i łódeczkowata należą do kości stępu, a strzałka jest kością podudzia. Żadna z nich nie jest trzeszczką.",
       "last_verified_at": "2026-06-12T17:14:33.498Z",
       "verifying_model": "google/gemini-3-flash-preview"
     },
@@ -297,8 +297,8 @@
         "Rogówka"
       ],
       "answer": "Siatkówka",
-      "explanation_correct": "Siatkówka zawiera fotoreceptory zamieniające światło na impulsy nerwowe.",
-      "explanation_incorrect": "Pozostałe elementy oka pełnią funkcję odżywczą lub osłonową.",
+      "explanation_correct": "Pręciki i czopki siatkówki przekształcają światło w sygnał elektryczny. Komórki zwojowe siatkówki wysyłają impulsy do mózgu przez nerw wzrokowy.",
+      "explanation_incorrect": "Naczyniówka jest bogata w naczynia krwionośne, twardówka osłania gałkę oczną, a rogówka załamuje wpadające do oka światło.",
       "last_verified_at": "2026-06-12T17:14:33.498Z",
       "verifying_model": "google/gemini-3-flash-preview"
     },
@@ -325,12 +325,12 @@
       "options": [
         "Tętnice",
         "Żyły",
-        "Kapilary",
-        "Aorty"
+        "Naczynia włosowate",
+        "Naczynia limfatyczne"
       ],
       "answer": "Żyły",
       "explanation_correct": "Żyły to naczynia krwionośne, które doprowadzają krew do serca, zazwyczaj pod niskim ciśnieniem.",
-      "explanation_incorrect": "Tętnice odprowadzają krew z serca, kapilary to naczynia włosowate, a aorta to największa tętnica organizmu.",
+      "explanation_incorrect": "Tętnice odprowadzają krew z serca. W naczyniach włosowatych zachodzi wymiana substancji z tkankami, a naczynia limfatyczne transportują limfę.",
       "last_verified_at": "2026-06-12T17:14:33.498Z",
       "verifying_model": "google/gemini-3-flash-preview"
     },
@@ -345,7 +345,7 @@
         "Synapsa"
       ],
       "answer": "Neuron",
-      "explanation_correct": "Neuron jest wyspecjalizowaną komórką zdolną do przewodzenia impulsów elektrycznych i chemicznych.",
+      "explanation_correct": "Neuron przewodzi impulsy elektryczne wzdłuż aksonu. W synapsie chemicznej przekazuje sygnał następnej komórce za pomocą neuroprzekaźników.",
       "explanation_incorrect": "Nefron występuje w nerkach, akson jest wypustką neuronu, a synapsa to połączenie między komórkami.",
       "last_verified_at": "2026-06-12T17:14:33.498Z",
       "verifying_model": "google/gemini-3-flash-preview"
@@ -385,7 +385,7 @@
     {
       "id": "q_af9f3ea4f0cb47e5a4bbbcbfca8450f5",
       "subcategory": "Układ trawienny",
-      "question": "Który narząd pełni funkcję magazynu żółci wytwarzanej przez wątrobę?",
+      "question": "Który narząd gromadzi i zagęszcza wydzielinę wątroby ułatwiającą trawienie tłuszczów?",
       "options": [
         "Trzustka",
         "Śledziona",
@@ -403,12 +403,12 @@
       "options": [
         "Neuron",
         "Nefron",
-        "Glomerulus",
-        "Miedniczka"
+        "Kłębuszek nerkowy",
+        "Miedniczka nerkowa"
       ],
       "answer": "Nefron",
       "explanation_correct": "Nefron odpowiada za filtrację krwi i produkcję moczu w nerkach.",
-      "explanation_incorrect": "Neuron jest komórką nerwową, kłębuszek (glomerulus) to element nefronu, a miedniczka to droga odpływu moczu.",
+      "explanation_incorrect": "Neuron jest komórką nerwową, kłębuszek nerkowy stanowi część nefronu, a miedniczka nerkowa zbiera mocz i kieruje go do moczowodu.",
       "last_verified_at": "2026-06-12T17:14:33.498Z",
       "verifying_model": "google/gemini-3-flash-preview"
     },
@@ -431,7 +431,7 @@
     {
       "id": "q_1e8ce810b1bd4d529701b9c7d0954ca6",
       "subcategory": "Układ kostny",
-      "question": "Która kość przedramienia położona jest po stronie kciuka?",
+      "question": "Która kość przedramienia w pozycji anatomicznej leży po stronie kciuka?",
       "options": [
         "Kość łokciowa",
         "Kość promieniowa",
@@ -445,7 +445,7 @@
     {
       "id": "q_17efcfd7f4ab47e497cb2a63c5a8ad00",
       "subcategory": "Układ kostny",
-      "question": "Która kość przedramienia znajduje się po stronie małego palca?",
+      "question": "Która kość przedramienia w pozycji anatomicznej leży po stronie małego palca?",
       "options": [
         "Kość promieniowa",
         "Kość łokciowa",
@@ -530,7 +530,7 @@
       ],
       "answer": "Tarczyca",
       "explanation_correct": "Tarczyca produkuje hormony regulujące metabolizm organizmu.",
-      "explanation_incorrect": "Przysadka jest w mózgu, nadnercza przy nerkach, a trzustka w jamie brzusznej.",
+      "explanation_incorrect": "Przysadka leży u podstawy mózgu, nadnercza znajdują się nad nerkami, a trzustka leży w jamie brzusznej.",
       "last_verified_at": "2026-06-12T17:14:33.498Z",
       "verifying_model": "google/gemini-3-flash-preview"
     },
@@ -561,7 +561,7 @@
         "Tętnice wieńcowe"
       ],
       "answer": "Tętnice płucne",
-      "explanation_correct": "Tętnice płucne są jedynymi tętnicami w ciele dorosłego, które niosą krew ubogą w tlen.",
+      "explanation_correct": "Krew uboga w tlen wypływa z prawej komory do pnia płucnego, który rozdziela się na prawą i lewą tętnicę płucną.",
       "explanation_incorrect": "Żyły płucne transportują krew natlenioną, aorta dostarcza ją do ciała, a tętnice wieńcowe zaopatrują serce.",
       "last_verified_at": "2026-06-12T17:14:33.498Z",
       "verifying_model": "google/gemini-3-flash-preview"
@@ -569,7 +569,7 @@
     {
       "id": "q_e40fca9ef9524ba4bb51eb84d883369e",
       "subcategory": "Hematologia",
-      "question": "Jak nazywają się fragmenty komórek krwi tworzące czop w miejscu uszkodzenia naczynia?",
+      "question": "Jak nazywają się fragmenty megakariocytów krążące we krwi i tworzące czop w miejscu uszkodzenia naczynia?",
       "options": [
         "Erytrocyty",
         "Leukocyty",
@@ -577,13 +577,13 @@
         "Osocze"
       ],
       "answer": "Płytki krwi",
-      "explanation_correct": "Płytki krwi tworzą tzw. czop płytkowy, który zapobiega utracie krwi przy skaleczeniach.",
+      "explanation_correct": "Płytki krwi powstają z megakariocytów w szpiku kostnym. Gromadzą się w miejscu uszkodzenia naczynia i tworzą czop płytkowy.",
       "explanation_incorrect": "Erytrocyty transportują tlen, leukocyty uczestniczą w odporności, a osocze zawiera liczne czynniki krzepnięcia. Płytki tworzą czop płytkowy."
     },
     {
       "id": "q_3eafdf8af112411182551100381ee927",
       "subcategory": "Układ kostny",
-      "question": "Która kość tworzy tylną część miednicy i łączy się z kręgosłupem?",
+      "question": "Która kość tworzy tylną część miednicy i łączy się bezpośrednio z ostatnim kręgiem lędźwiowym?",
       "options": [
         "Kość krzyżowa",
         "Kość udowa",
@@ -591,7 +591,7 @@
         "Kość kulszowa"
       ],
       "answer": "Kość krzyżowa",
-      "explanation_correct": "Kość krzyżowa stanowi fundament kręgosłupa i łączy go z kośćmi miednicy.",
+      "explanation_correct": "Kość krzyżowa należy do kręgosłupa i łączy się po obu stronach z kośćmi biodrowymi w stawach krzyżowo-biodrowych.",
       "explanation_incorrect": "Kości łonowa i kulszowa należą do kości miednicznej, a udowa jest kością kończyny dolnej; żadna z nich nie jest częścią kręgosłupa."
     },
     {
@@ -622,7 +622,7 @@
       ],
       "answer": "Struny głosowe",
       "explanation_correct": "Struny głosowe (fałdy głosowe) wibrują pod wpływem przepływu powietrza, generując głos.",
-      "explanation_incorrect": "Nagłośnia chroni drogi oddechowe przy połykaniu, chrząstka to wsparcie strukturalne, a oskrzela są w płucach.",
+      "explanation_incorrect": "Nagłośnia pomaga chronić drogi oddechowe przy połykaniu, chrząstka pierścieniowata tworzy część szkieletu krtani, a oskrzela przewodzą powietrze między tchawicą a płucami.",
       "last_verified_at": "2026-06-12T17:14:33.498Z",
       "verifying_model": "google/gemini-3-flash-preview"
     },
@@ -683,7 +683,7 @@
         "Keratyna"
       ],
       "answer": "Mielina",
-      "explanation_correct": "Mielina to substancja tłuszczowa, która zwiększa szybkość przewodzenia impulsów nerwowych.",
+      "explanation_correct": "Mielina tworzy bogatą w lipidy osłonkę wokół niektórych aksonów i przyspiesza przewodzenie impulsów nerwowych.",
       "explanation_incorrect": "Kolagen i keratyna to białka budulcowe skóry i tkanek, a aktyna jest białkiem kurczliwym w mięśniach.",
       "last_verified_at": "2026-06-12T17:14:33.498Z",
       "verifying_model": "google/gemini-3-flash-preview"
@@ -745,13 +745,13 @@
         "Kwas siarkowy"
       ],
       "answer": "Kwas solny",
-      "explanation_correct": "Kwas solny (HCl) w żołądku pełni funkcję bakteriobójczą i aktywuje enzymy trawienne.",
+      "explanation_correct": "Kwas solny obniża pH soku żołądkowego. Kwaśne środowisko sprzyja przekształcaniu pepsynogenu w pepsynę i ogranicza przeżywalność wielu drobnoustrojów.",
       "explanation_incorrect": "Pozostałe kwasy nie są głównym źródłem kwaśnego pH soku żołądkowego."
     },
     {
       "id": "q_9f44c2a5e9864e9e82477f411b022fa5",
       "subcategory": "Narządy zmysłów",
-      "question": "Który element siatkówki oka odpowiada za najostrzejsze widzenie barwne?",
+      "question": "Która część siatkówki zawiera dołek środkowy, zapewniający najostrzejsze widzenie?",
       "options": [
         "Tarcza nerwu wzrokowego",
         "Plamka żółta",
@@ -809,7 +809,7 @@
     {
       "id": "q_fcb61434ffe5473f8ab4a6fb80b91ccf",
       "subcategory": "Embriologia",
-      "question": "Która struktura pełni rolę narządu łączącego płód z organizmem matki?",
+      "question": "W którym narządzie zachodzi wymiana tlenu i substancji odżywczych między organizmem matki a płodem?",
       "options": [
         "Macica",
         "Jajowód",
@@ -818,7 +818,7 @@
       ],
       "answer": "Łożysko",
       "explanation_correct": "Łożysko jest narządem wymiany substancji odżywczych i gazów oddechowych między krwią matki a płodem.",
-      "explanation_incorrect": "Macica jest miejscem rozwoju, pępowina kanałem łączącym łożysko z płodem, a jajowód drogą dla komórki jajowej.",
+      "explanation_incorrect": "Płód rozwija się w macicy, a pępowina łączy go z łożyskiem i zawiera naczynia transportujące krew płodu. Jajowód przewodzi komórkę jajową w kierunku macicy.",
       "last_verified_at": "2026-06-12T17:14:33.498Z",
       "verifying_model": "google/gemini-3-flash-preview"
     },
@@ -841,7 +841,7 @@
     {
       "id": "q_3bec1e1a5771472bb5db0bcb54510224",
       "subcategory": "Układ kostny",
-      "question": "Która kość czaszki stanowi główny element budujący czoło?",
+      "question": "Która kość czaszki tworzy górny brzeg obu oczodołów i biegnie ku górze aż do szwu wieńcowego?",
       "options": [
         "Kość skroniowa",
         "Kość ciemieniowa",
@@ -849,8 +849,8 @@
         "Kość potyliczna"
       ],
       "answer": "Kość czołowa",
-      "explanation_correct": "Kość czołowa buduje przednią część sklepienia czaszki i oczodoły.",
-      "explanation_incorrect": "Kości skroniowa, ciemieniowa i potyliczna budują odpowiednio boki oraz tył sklepienia czaszki.",
+      "explanation_correct": "Kość czołowa tworzy czoło, górne brzegi i sklepienia oczodołów. Szew wieńcowy łączy ją z kośćmi ciemieniowymi.",
+      "explanation_incorrect": "Kości skroniowe leżą po bokach czaszki. Kości ciemieniowe budują dużą część jej sklepienia, a kość potyliczna tworzy tył i część podstawy czaszki.",
       "last_verified_at": "2026-06-12T17:14:33.498Z",
       "verifying_model": "google/gemini-3-flash-preview"
     },
@@ -873,7 +873,7 @@
     {
       "id": "q_693717042ae849fbb63281e7d8cdc964",
       "subcategory": "Myologia",
-      "question": "Który mięsień w ciele człowieka jest uznawany za najdłuższą pojedynczą jednostkę mięśniową?",
+      "question": "Który mięsień szkieletowy człowieka jest najdłuższy?",
       "options": [
         "Mięsień krawiecki",
         "Mięsień najszerszy grzbietu",
@@ -881,13 +881,13 @@
         "Mięsień półścięgnisty"
       ],
       "answer": "Mięsień krawiecki",
-      "explanation_correct": "Mięsień krawiecki (m. sartorius) biegnie od kolca biodrowego do piszczeli, osiągając u dorosłych do 50-60 cm długości.",
+      "explanation_correct": "Mięsień krawiecki biegnie od kolca biodrowego przedniego górnego, ukośnie przez przednią powierzchnię uda, do przyśrodkowej strony kości piszczelowej.",
       "explanation_incorrect": "Wymienione mięśnie są krótsze jako całe mięśnie; długość mięśnia nie jest tym samym co długość pojedynczego włókna mięśniowego."
     },
     {
       "id": "q_be540578a1164882ae5756de0bd3dd4f",
       "subcategory": "Układ kostny",
-      "question": "Jak brzmi medyczna nazwa kości podudzia potocznie określanej jako piszczel?",
+      "question": "Która kość podudzia tworzy dolną powierzchnię stawu kolanowego i kostkę przyśrodkową?",
       "options": [
         "Kość udowa",
         "Kość piszczelowa",
@@ -895,7 +895,7 @@
         "Kość piętowa"
       ],
       "answer": "Kość piszczelowa",
-      "explanation_correct": "Kość piszczelowa jest masywną, przyśrodkową kością podudzia przyłączaną do stawu kolanowego.",
+      "explanation_correct": "Kość piszczelowa od góry łączy się z kością udową w stawie kolanowym. Jej dolny koniec tworzy kostkę przyśrodkową.",
       "explanation_incorrect": "Kość udowa znajduje się powyżej kolana, strzałka jest cieńsza i boczna, a piętowa jest kością stopy.",
       "last_verified_at": "2026-06-12T17:14:33.498Z",
       "verifying_model": "google/gemini-3-flash-preview"
@@ -927,7 +927,7 @@
         "Szyszynka"
       ],
       "answer": "Przysadka mózgowa",
-      "explanation_correct": "Przysadka mózgowa wydziela hormony tropowe, które kontrolują pracę tarczycy, nadnerczy i gonad.",
+      "explanation_correct": "Przedni płat przysadki wydziela m.in. TSH, które pobudza tarczycę, ACTH, które pobudza korę nadnerczy, oraz FSH i LH, które regulują funkcje gonad.",
       "explanation_incorrect": "Tarczyca i trzustka odpowiadają za metabolizm, a szyszynka za cykl dobowy, nie sterując bezpośrednio wszystkimi gruczołami.",
       "last_verified_at": "2026-06-12T17:14:33.498Z",
       "verifying_model": "google/gemini-3-flash-preview"
@@ -951,7 +951,7 @@
     {
       "id": "q_f38bf733c09e4cf9946022dfb78f4ba0",
       "subcategory": "Układ trawienny",
-      "question": "Jaki enzym zawarty w ślinie jest odpowiedzialny za wstępny rozkład wielocukrów?",
+      "question": "Który enzym zawarty w ślinie rozpoczyna trawienie skrobi?",
       "options": [
         "Pepsyna",
         "Lipaza językowa",
@@ -1029,7 +1029,7 @@
     {
       "id": "q_69b082aa4f42428dabacce046507aeec",
       "subcategory": "Układ kostny",
-      "question": "Która kość twarzoczaszki tworzy dolną szczękę i porusza się w stawach skroniowo-żuchwowych?",
+      "question": "Która kość twarzoczaszki zawiera zębodoły dolnych zębów?",
       "options": [
         "Kość jarzmowa",
         "Szczęka",
@@ -1038,12 +1038,12 @@
       ],
       "answer": "Żuchwa",
       "explanation_correct": "Żuchwa łączy się z kośćmi skroniowymi w stawach skroniowo-żuchwowych, co umożliwia między innymi otwieranie ust.",
-      "explanation_incorrect": "Kości jarzmowa, szczękowa i klinowa nie tworzą ruchomej dolnej szczęki. Kosteczki słuchowe w uchu środkowym także się poruszają."
+      "explanation_incorrect": "Szczęka zawiera zębodoły górnych zębów. Kość jarzmowa współtworzy policzek i oczodół, a klinowa leży w podstawie czaszki."
     },
     {
       "id": "q_0d3af0118d2a4b328320e11811bd7725",
       "subcategory": "Cytologia",
-      "question": "Która część komórki nazywana jest jej elektrownią, ponieważ zachodzi w niej oddychanie komórkowe?",
+      "question": "W którym organellum ludzkiej komórki zachodzi fosforylacja oksydacyjna, dostarczająca większości ATP podczas oddychania tlenowego?",
       "options": [
         "Jądro komórkowe",
         "Aparat Golgiego",
@@ -1051,7 +1051,7 @@
         "Mitochondrium"
       ],
       "answer": "Mitochondrium",
-      "explanation_correct": "W mitochondriach zachodzi synteza ATP w procesie fosforylacji oksydacyjnej.",
+      "explanation_correct": "Fosforylacja oksydacyjna zachodzi w wewnętrznej błonie mitochondrium. Glikoliza, wcześniejszy etap rozkładu glukozy, odbywa się w cytozolu.",
       "explanation_incorrect": "Jądro zarządza komórką, aparat Golgiego pakuje białka, a rybosomy służą do syntezy białek.",
       "last_verified_at": "2026-06-12T17:14:33.499Z",
       "verifying_model": "google/gemini-3-flash-preview"
@@ -1059,7 +1059,7 @@
     {
       "id": "q_8ec995627fed468abb6f932243c11cdb",
       "subcategory": "Hematologia",
-      "question": "Jak nazywa się płynna część krwi po usunięciu wszystkich elementów morfotycznych?",
+      "question": "Jak nazywa się płynna część krwi oddzielona od krwinek i płytek bez dopuszczenia do krzepnięcia?",
       "options": [
         "Surowica",
         "Płyn tkankowy",
@@ -1095,8 +1095,8 @@
         "Trąbka słuchowa"
       ],
       "answer": "Ślimak",
-      "explanation_correct": "W ślimaku znajduje się narząd Cortiego, odpowiedzialny za percepcję dźwięków.",
-      "explanation_incorrect": "Pozostałe wymienione elementy odpowiadają za przewodzenie dźwięku lub równowagę.",
+      "explanation_correct": "W narządzie Cortiego w ślimaku ruch błon pobudza komórki rzęsate. Przekazują one sygnał włóknom nerwu słuchowego.",
+      "explanation_incorrect": "Strzemiączko przekazuje drgania do ucha wewnętrznego, kanały półkoliste wykrywają ruchy obrotowe głowy, a trąbka słuchowa wyrównuje ciśnienie w uchu środkowym.",
       "last_verified_at": "2026-06-12T17:14:33.499Z",
       "verifying_model": "google/gemini-3-flash-preview"
     },
@@ -1119,7 +1119,7 @@
     {
       "id": "q_ce04529fb5c74f05a39a188b26d159f5",
       "subcategory": "Układ hormonalny",
-      "question": "Jaki główny hormon androgenny jest produkowany głównie w jądrach u mężczyzn?",
+      "question": "Który androgen jest wytwarzany przede wszystkim przez komórki Leydiga w jądrach?",
       "options": [
         "Progesteron",
         "Estradiol",
@@ -1128,28 +1128,28 @@
       ],
       "answer": "Testosteron",
       "explanation_correct": "Testosteron odpowiada za rozwój cech płciowych męskich oraz spermatogenezę.",
-      "explanation_incorrect": "Progesteron i estradiol to główne hormony żeńskie, a kortyzol to hormon stresu.",
+      "explanation_incorrect": "Estradiol należy do estrogenów, progesteron do progestagenów, a kortyzol do glikokortykosteroidów.",
       "last_verified_at": "2026-06-12T17:14:33.499Z",
       "verifying_model": "google/gemini-3-flash-preview"
     },
     {
       "id": "q_3bb726ab8aee4367a94e64c4b56560ce",
       "subcategory": "Układ hormonalny",
-      "question": "Która grupa hormonów steroidowych pełni kluczową rolę w regulacji cyklu płciowego u kobiet?",
+      "question": "Który hormon steroidowy jest głównym estrogenem pobudzającym rozrost endometrium przed owulacją?",
       "options": [
         "Testosteron",
-        "Estrogeny",
+        "Estradiol",
         "Aldosteron",
-        "Tyroksyna"
+        "Kortyzol"
       ],
-      "answer": "Estrogeny",
-      "explanation_correct": "Estrogeny wywierają kluczowy wpływ na rozrost endometrium i inne cechy żeńskie.",
-      "explanation_incorrect": "Testosteron to androgen, aldosteron reguluje ciśnienie krwi, a tyroksyna metabolizm."
+      "answer": "Estradiol",
+      "explanation_correct": "Estradiol wydzielany głównie przez dojrzewające pęcherzyki jajnikowe pobudza rozrost endometrium w fazie proliferacyjnej cyklu.",
+      "explanation_incorrect": "Testosteron jest androgenem, aldosteron reguluje gospodarkę sodem i potasem, a kortyzol uczestniczy w odpowiedzi na stres."
     },
     {
       "id": "q_6b14e07ca2dc4f658e7f877281d8a94e",
       "subcategory": "Ginekologia",
-      "question": "W którym narządzie żeńskiego układu rozrodczego następuje implantacja zarodka?",
+      "question": "W którym narządzie zwykle zagnieżdża się zarodek człowieka?",
       "options": [
         "Jajnik",
         "Macica",
@@ -1157,8 +1157,8 @@
         "Pochwa"
       ],
       "answer": "Macica",
-      "explanation_correct": "Macica jest organem przystosowanym do rozwoju płodu.",
-      "explanation_incorrect": "Jajniki produkują komórki, jajowody służą do zapłodnienia, a pochwa jest drogą wyjściową.",
+      "explanation_correct": "Zarodek w stadium blastocysty zagnieżdża się zwykle w endometrium, czyli błonie śluzowej macicy.",
+      "explanation_incorrect": "W jajniku dojrzewają komórki jajowe, a do zapłodnienia zwykle dochodzi w jajowodzie. Pochwa łączy szyjkę macicy z przedsionkiem pochwy.",
       "last_verified_at": "2026-06-12T17:14:33.499Z",
       "verifying_model": "google/gemini-3-flash-preview"
     },
@@ -1174,7 +1174,7 @@
       ],
       "answer": "Moczowód",
       "explanation_correct": "Moczowód doprowadza mocz z miedniczki nerkowej do pęcherza.",
-      "explanation_incorrect": "Cewka odprowadza mocz z pęcherza na zewnątrz, a miedniczka i kielichy są wewnątrz nerki.",
+      "explanation_incorrect": "Cewka odprowadza mocz z pęcherza na zewnątrz. Kielichy nerkowe zbierają mocz i przekazują go do miedniczki nerkowej, z której trafia on do moczowodu.",
       "last_verified_at": "2026-06-12T17:14:33.499Z",
       "verifying_model": "google/gemini-3-flash-preview"
     },
@@ -1215,19 +1215,19 @@
       "subcategory": "Układ odpornościowy",
       "question": "Jak nazywają się specyficzne białka wytwarzane przez limfocyty B w celu rozpoznawania i neutralizacji obcych antygenów?",
       "options": [
-        "Interferony",
+        "Albuminy",
         "Przeciwciała",
         "Leukocyty",
         "Cytokiny"
       ],
       "answer": "Przeciwciała",
       "explanation_correct": "Przeciwciała to glikoproteiny zwane immunoglobulinami, wytwarzane przez komórki plazmatyczne powstałe z limfocytów B. Wiążą swoiste antygeny.",
-      "explanation_incorrect": "Leukocyty to komórki krwi, cytokiny to cząsteczki sygnałowe, a interferony działają przeciwwirusowo."
+      "explanation_incorrect": "Albuminy pomagają utrzymać ciśnienie onkotyczne osocza, leukocyty to komórki krwi, a cytokiny przekazują sygnały między komórkami."
     },
     {
       "id": "q_356e041fe08d4fabbd56781568689ac8",
       "subcategory": "Układ trawienny",
-      "question": "Jaka resztkowa część układu pokarmowego o kształcie rurkowatym znajduje się na początku jelita grubego?",
+      "question": "Która wąska, ślepo zakończona struktura odchodzi od kątnicy?",
       "options": [
         "Dwunastnica",
         "Wyrostek robaczkowy",
@@ -1236,7 +1236,7 @@
       ],
       "answer": "Wyrostek robaczkowy",
       "explanation_correct": "Wyrostek robaczkowy odchodzi od kątnicy i pełni rolę w układzie odpornościowym przewodu pokarmowego.",
-      "explanation_incorrect": "Pozostałe to odcinki jelita cienkiego lub grubego pełniące inne funkcje trawienne.",
+      "explanation_incorrect": "Dwunastnica jest pierwszą częścią jelita cienkiego. Okrężnica poprzeczna i odbytnica należą do jelita grubego.",
       "last_verified_at": "2026-06-12T17:14:33.499Z",
       "verifying_model": "google/gemini-3-flash-preview"
     },
@@ -1383,7 +1383,7 @@
     {
       "id": "q_00026a9ffb404891b3d85c561cc807cd",
       "subcategory": "Biochemia",
-      "question": "Jaki cukier prosty jest podstawowym źródłem energii dla komórek organizmu ludzkiego?",
+      "question": "Który cukier prosty jest głównym cukrem krążącym we krwi człowieka?",
       "options": [
         "Glukoza",
         "Fruktoza",
@@ -1392,14 +1392,14 @@
       ],
       "answer": "Glukoza",
       "explanation_correct": "Glukoza jest głównym cukrem krążącym we krwi i kluczowym substratem energetycznym dla metabolizmu.",
-      "explanation_incorrect": "Fruktoza i galaktoza wymagają przekształcenia w wątrobie, a laktoza to cukier złożony (dwucukier).",
+      "explanation_incorrect": "Fruktoza i galaktoza to inne cukry proste. Laktoza jest dwucukrem zbudowanym z glukozy i galaktozy.",
       "last_verified_at": "2026-06-12T17:14:45.741Z",
       "verifying_model": "google/gemini-3-flash-preview"
     },
     {
       "id": "q_9c6af42259554654aeb9a113ca23fb56",
       "subcategory": "Układ kostny",
-      "question": "Która płaska kość położona w linii środkowej klatki piersiowej łączy żebra?",
+      "question": "Która płaska kość w linii środkowej przedniej ściany klatki piersiowej łączy się bezpośrednio z chrząstkami pierwszych siedmiu par żeber?",
       "options": [
         "Mostek",
         "Łopatka",
@@ -1407,7 +1407,7 @@
         "Kość biodrowa"
       ],
       "answer": "Mostek",
-      "explanation_correct": "Mostek stanowi centralny element przedniej ściany klatki piersiowej, do którego przytwierdzone są żebra.",
+      "explanation_correct": "Mostek leży z przodu klatki piersiowej. Po każdej jego stronie przyczepiają się chrząstki siedmiu żeber prawdziwych.",
       "explanation_incorrect": "Łopatka i obojczyk budują obręcz barkową, a kość biodrowa wchodzi w skład miednicy.",
       "last_verified_at": "2026-06-12T17:14:45.741Z",
       "verifying_model": "google/gemini-3-flash-preview"
@@ -1415,7 +1415,7 @@
     {
       "id": "q_b2303e4156a74e30a3c964b77306591e",
       "subcategory": "Układ trawienny",
-      "question": "Jak nazywają się palczaste wypustki całej błony śluzowej jelita cienkiego, zawierające naczynia i zwiększające powierzchnię wchłaniania?",
+      "question": "Jak nazywają się palczaste wypustki błony śluzowej jelita cienkiego, zawierające naczynia i zwiększające powierzchnię wchłaniania?",
       "options": [
         "Kosmki jelitowe",
         "Krypta jelitowa",
@@ -1451,7 +1451,7 @@
         "Insulina"
       ],
       "answer": "Melatonina",
-      "explanation_correct": "Melatonina wydzielana jest głównie w ciemności, zarządzając fizjologicznym cyklem snu i czuwania.",
+      "explanation_correct": "Szyszynka wydziela więcej melatoniny w ciemności. Hormon sygnalizuje organizmowi porę nocy i uczestniczy w regulacji rytmu snu i czuwania.",
       "explanation_incorrect": "Inne wymienione hormony sterują stresem, poziomem cukru lub pobudzeniem organizmu w innych mechanizmach.",
       "last_verified_at": "2026-06-12T17:14:45.741Z",
       "verifying_model": "google/gemini-3-flash-preview"
@@ -1459,7 +1459,7 @@
     {
       "id": "q_4622386017b04865800ec9e514e3ea0a",
       "subcategory": "Układ trawienny",
-      "question": "Jak nazywa się końcowy odcinek jelita grubego leżący między esicą a kanałem odbytu?",
+      "question": "Jak nazywa się odcinek jelita grubego leżący między esicą a kanałem odbytu?",
       "options": [
         "Odbytnica",
         "Kątnica",
@@ -1478,16 +1478,16 @@
         "Osierdzie",
         "Opłucna",
         "Otrzewna",
-        "Osierdzie płucne"
+        "Śródpiersie"
       ],
       "answer": "Osierdzie",
       "explanation_correct": "Osierdzie obejmuje zewnętrzną część włóknistą i część surowiczą. Płyn między blaszkami części surowiczej zmniejsza tarcie podczas pracy serca.",
-      "explanation_incorrect": "Opłucna otacza płuca, a otrzewna wyściela jamę brzuszną."
+      "explanation_incorrect": "Opłucna otacza płuca, otrzewna wyściela jamę brzuszną i pokrywa część jej narządów, a śródpiersie to przestrzeń w klatce piersiowej między jamami opłucnej."
     },
     {
       "id": "q_87a95d13a78241ba882d1aeb37bb208d",
       "subcategory": "Układ nerwowy",
-      "question": "Jak nazywamy krótkie, rozgałęzione wypustki neuronu, służące do odbierania impulsów od innych komórek?",
+      "question": "Jak nazywamy zwykle krótkie, rozgałęzione wypustki neuronu odbierające sygnały od innych komórek?",
       "options": [
         "Dendryty",
         "Aksony",
@@ -1511,7 +1511,7 @@
         "Kość ramienna"
       ],
       "answer": "Łopatka",
-      "explanation_correct": "Łopatka to duża, płaska kość leżąca na tylnej stronie klatki piersiowej, tworząca część stawu barkowego.",
+      "explanation_correct": "Łopatka to duża, płaska kość leżąca na tylnej ścianie klatki piersiowej. Jej wydrążenie stawowe łączy się z głową kości ramiennej.",
       "explanation_incorrect": "Pozostałe kości albo nie należą do obręczy barkowej, albo mają zupełnie inną morfologię.",
       "last_verified_at": "2026-06-12T17:15:59.631Z",
       "verifying_model": "google/gemini-3-flash-preview"

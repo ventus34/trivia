@@ -73,7 +73,7 @@
     {
       "id": "q_add91f5005f7409d9b11422772fd6347",
       "subcategory": "Hiszpańskie regiony winiarskie",
-      "question": "Jaki szczep czerwony stanowi bazę dla większości win produkowanych w hiszpańskim regionie Rioja?",
+      "question": "Która czerwona odmiana winorośli jest najczęściej kojarzona z czerwonymi winami Rioja i stanowi podstawę wielu tamtejszych kupaży?",
       "options": [
         "Tempranillo",
         "Garnacha",
@@ -82,7 +82,7 @@
       ],
       "answer": "Tempranillo",
       "explanation_correct": "Tempranillo jest najważniejszą odmianą w Rioja, nadającą winom strukturę i potencjał starzenia.",
-      "explanation_incorrect": "Pozostałe szczepy są używane głównie jako komponenty mieszanek, a nie jako podstawa.",
+      "explanation_incorrect": "Garnacha, Mazuelo i Graciano to również czerwone odmiany uprawiane w Rioja. Tempranillo jest podstawą wielu tamtejszych czerwonych win.",
       "last_verified_at": "2026-06-12T17:17:57.173Z",
       "verifying_model": "google/gemini-3-flash-preview"
     },
@@ -225,7 +225,7 @@
     {
       "id": "q_cb27976fadc24478a7752fe9916cc6de",
       "subcategory": "Zjawiska winiarskie",
-      "question": "Jaka szlachetna pleśń jest kluczowa dla powstawania niezwykle słodkich win, takich jak Sauternes?",
+      "question": "Który grzyb w sprzyjających warunkach wywołuje tzw. szlachetną zgniliznę winogron wykorzystywanych do produkcji słodkich win Sauternes?",
       "options": [
         "Botrytis cinerea",
         "Penicillium roqueforti",
@@ -233,7 +233,7 @@
         "Saccharomyces cerevisiae"
       ],
       "answer": "Botrytis cinerea",
-      "explanation_correct": "Botrytis cinerea powoduje tzw. szlachetną pleśń, która koncentruje cukry w owocach.",
+      "explanation_correct": "Botrytis cinerea może wywoływać szlachetną zgniliznę. Porażone jagody tracą wodę, co zwiększa stężenie cukrów w soku.",
       "explanation_incorrect": "Pozostałe grzyby nie są wykorzystywane do produkcji win deserowych w ten sposób.",
       "last_verified_at": "2026-06-12T17:17:57.174Z",
       "verifying_model": "google/gemini-3-flash-preview"
@@ -391,7 +391,7 @@
     {
       "id": "q_cb8380f9c08d4ba5a290510ec4e9ec75",
       "subcategory": "Szczepy czerwone",
-      "question": "Pod którą włoską nazwą występuje odmiana genetycznie identyczna z kalifornijskim Zinfandelem?",
+      "question": "Pod jaką tradycyjną nazwą uprawia się w Apulii tę samą odmianę winorośli, która w Kalifornii jest znana jako Zinfandel?",
       "options": [
         "Primitivo",
         "Sangiovese",
@@ -399,7 +399,7 @@
         "Tempranillo"
       ],
       "answer": "Primitivo",
-      "explanation_correct": "Primitivo (uprawiane głównie we Włoszech) oraz Zinfandel to ten sam szczep znany w Chorwacji jako Crljenak Kastelanski.",
+      "explanation_correct": "Primitivo i Zinfandel to nazwy tej samej odmiany winorośli, znanej m.in. w Chorwacji jako Crljenak kaštelanski.",
       "explanation_incorrect": "Sangiovese, Nebbiolo i Tempranillo to odrębne odmiany winorośli."
     },
     {
@@ -645,16 +645,16 @@
     {
       "id": "q_a3cfe2a54c4042cab4625dff9eaa24ac",
       "subcategory": "Szczepy białe",
-      "question": "Która biała odmiana jest szczególnie kojarzona z winem Fiano di Avellino w Kampanii?",
+      "question": "Która biała odmiana winorośli jest podstawą wytrawnego wina DOCG z okolic Avellino w Kampanii, innego niż Greco di Tufo?",
       "options": [
         "Fiano",
-        "Nebbiolo",
-        "Tempranillo",
-        "Cabernet Sauvignon"
+        "Verdicchio",
+        "Arneis",
+        "Cortese"
       ],
       "answer": "Fiano",
       "explanation_correct": "Fiano to wybitny szczep z Kampanii, ceniony za głębię smakową i potencjał starzenia.",
-      "explanation_incorrect": "Wino Fiano di Avellino jest szczególnie związane z odmianą Fiano."
+      "explanation_incorrect": "Verdicchio jest kojarzone głównie z regionem Marche, a Arneis i Cortese z Piemontem. W okolicach Avellino powstaje wino Fiano di Avellino."
     },
     {
       "id": "q_a48c06faf6b94756a91cc0c000003a18",
@@ -799,7 +799,7 @@
     {
       "id": "q_3324718b73b043b698d2677070816209",
       "subcategory": "Szczepy czerwone",
-      "question": "Który czerwony szczep odniósł największy sukces uprawowy w Australii i stał się jej wizytówką?",
+      "question": "Pod jaką nazwą jest powszechnie znana w Australii czerwona odmiana winorośli nazywana we Francji Syrah?",
       "options": [
         "Shiraz",
         "Cabernet Sauvignon",
@@ -807,8 +807,8 @@
         "Merlot"
       ],
       "answer": "Shiraz",
-      "explanation_correct": "Shiraz w Australii wykształcił unikalny, głęboki styl, który stał się synonimem australijskiego wina.",
-      "explanation_incorrect": "Pozostałe szczepy są uprawiane, ale to Shiraz jest uznawany za najważniejszy dla tożsamości Australii.",
+      "explanation_correct": "Shiraz to popularna w Australii nazwa odmiany Syrah. Uprawia się ją m.in. w Dolinie Barossa.",
+      "explanation_incorrect": "Cabernet Sauvignon, Grenache i Merlot to inne odmiany winorośli.",
       "last_verified_at": "2026-06-12T17:17:57.175Z",
       "verifying_model": "google/gemini-3-flash-preview"
     },
@@ -847,7 +847,7 @@
     {
       "id": "q_9134eaa892c848b69adaf15d7e998f9b",
       "subcategory": "Opakowania",
-      "question": "Jak nazywamy format butelki o pojemności 1,5 litra, czyli równowartość dwóch standardowych butelek?",
+      "question": "Jak nazywa się butelka wina o pojemności 1,5 litra, mieszcząca tyle co dwie butelki po 750 ml?",
       "options": [
         "Jeroboam",
         "Magnum",

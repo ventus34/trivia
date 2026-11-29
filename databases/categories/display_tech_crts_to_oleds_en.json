@@ -11,7 +11,7 @@
     {
       "id": "q_566bdecb162542ac937cdbb35d9dda62",
       "subcategory": "LCD Types",
-      "question": "Which LCD pixel structure is primarily recognized for providing superior color reproduction and wide viewing angles?",
+      "question": "Which LCD technology switches pixels by rotating the liquid crystal molecules primarily in a plane parallel to the panel surface?",
       "options": [
         "In-Plane Switching",
         "Twisted Nematic",
@@ -41,7 +41,7 @@
     {
       "id": "q_333791a584fa433f8d4ae87d09d97362",
       "subcategory": "LCD Types",
-      "question": "Which liquid crystal display technology historically offered the fastest refresh rate capabilities but suffered from the most restricted viewing angles?",
+      "question": "Which LCD technology was historically favored for fast pixel response times despite its relatively narrow viewing angles?",
       "options": [
         "in-plane switching",
         "vertical alignment",
@@ -113,7 +113,7 @@
     {
       "id": "q_138784bfdf704a07ad7c15deb9efe829",
       "subcategory": "OLED Variants",
-      "question": "Which specific variant of OLED uses a thin-film transistor backplane to control each pixel individually for higher resolution and speed?",
+      "question": "Which OLED addressing scheme uses an active matrix of thin-film transistors to drive individual pixels?",
       "options": [
         "PMOLED",
         "AMOLED",
@@ -187,7 +187,7 @@
     {
       "id": "q_67f7bc42e0a84d21aa2fff21843fbe5d",
       "subcategory": "E-Ink",
-      "question": "What is the term for the characteristic of a display that allows it to maintain an image without the continuous application of power?",
+      "question": "What property lets a display pixel retain either of two stable optical states without continuous power?",
       "options": [
         "persistence",
         "bistability",
@@ -195,7 +195,7 @@
         "retentivity"
       ],
       "answer": "bistability",
-      "explanation_correct": "Bistability in display tech defines the state where an image remains stable once an electric charge has set the pixel state, saving power.",
+      "explanation_correct": "Bistability means the pixel has two stable optical states. Energy is needed to switch between them, and the chosen state can persist without continuous power.",
       "explanation_incorrect": "Persistence and retentivity have broader meanings, while latency describes delay. Bistability refers specifically to two stable states."
     },
     {
@@ -215,7 +215,7 @@
     {
       "id": "q_7b92296f0c5c4c90a790e28584a1c200",
       "subcategory": "Display Artifacts",
-      "question": "What visual artifact occurs when the video source sends frames at a rate that is not synchronized with the monitor's refresh cycle?",
+      "question": "What visual artifact occurs when a display shows parts of different frames during a single refresh?",
       "options": [
         "screen tearing",
         "light bleeding",
@@ -224,14 +224,14 @@
       ],
       "answer": "screen tearing",
       "explanation_correct": "Screen tearing happens when the display shows parts of multiple frames simultaneously because the buffer update is not aligned with the monitor interval.",
-      "explanation_incorrect": "Light bleeding, dead pixels, and motion blur are hardware physical defects or limitations unrelated to sync timing.",
+      "explanation_incorrect": "Backlight bleed is stray light from the backlight, dead pixels fail to display correctly, and motion blur appears as a loss of sharpness in moving images.",
       "last_verified_at": "2026-06-12T16:38:52.803Z",
       "verifying_model": "google/gemini-3-flash-preview"
     },
     {
       "id": "q_54084691a574401eacfaa8d5d584d5af",
       "subcategory": "Color Science",
-      "question": "What quantitative metric defines the total range of distinct colors that a monitor or television is capable of accurately reproducing?",
+      "question": "What term describes the range of colors a monitor or television can reproduce?",
       "options": [
         "color gamut",
         "bit depth",
@@ -239,7 +239,7 @@
         "dynamic range"
       ],
       "answer": "color gamut",
-      "explanation_correct": "Color gamut specifies the boundaries of the color space a display device can represent, typically expressed by standard benchmarks like sRGB or DCI-P3.",
+      "explanation_correct": "A display’s color gamut is the range of colors it can represent. Gamut coverage can be reported as a percentage of a reference space such as sRGB or DCI-P3.",
       "explanation_incorrect": "Bit depth refers to color precision/shades, chromatic aberration is a lens defect, and dynamic range relates to light intensity limits.",
       "last_verified_at": "2026-06-12T16:38:52.803Z",
       "verifying_model": "google/gemini-3-flash-preview"
@@ -353,7 +353,7 @@
     {
       "id": "q_c7ea420fa91341ca949a066fff8c057e",
       "subcategory": "Color Calibration",
-      "question": "What is the standard unit used to measure the brightness intensity of display panels?",
+      "question": "What unit commonly used for display luminance equals one candela per square meter?",
       "options": [
         "nits",
         "lumens",
@@ -362,7 +362,7 @@
       ],
       "answer": "nits",
       "explanation_correct": "A nit is defined as one candela per square meter, the standard measure for display luminance.",
-      "explanation_incorrect": "Lumens and lux measure total light output or illumination on a surface, not display luminance.",
+      "explanation_incorrect": "Lumens measure luminous flux, candelas measure luminous intensity, and lux measure illuminance.",
       "last_verified_at": "2026-06-12T16:38:52.804Z",
       "verifying_model": "google/gemini-3-flash-preview"
     },
@@ -575,14 +575,14 @@
       "subcategory": "3D Tech",
       "question": "What 3D display technology utilizes polarized filters in both the screen and inexpensive eyewear?",
       "options": [
-        "passive 3D",
         "active 3D",
-        "shutter 3D",
-        "flicker-based 3D"
+        "passive 3D",
+        "anaglyph 3D",
+        "autostereoscopic 3D"
       ],
       "answer": "passive 3D",
       "explanation_correct": "Passive 3D uses circular or linear polarization to separate images for each eye.",
-      "explanation_incorrect": "Active and shutter 3D refer to the same electronic glass-switching display method.",
+      "explanation_incorrect": "Active 3D uses electronic shutters, anaglyph 3D separates the views with color filters, and autostereoscopic displays work without glasses.",
       "last_verified_at": "2026-06-12T16:38:52.805Z",
       "verifying_model": "google/gemini-3-flash-preview"
     },
@@ -725,7 +725,7 @@
     {
       "id": "q_d1445d2b7cab4f80aada390cdd90e10e",
       "subcategory": "HDR",
-      "question": "Which widely supported 10-bit HDR format uses static metadata, without HDR10+ dynamic metadata?",
+      "question": "Which 10-bit HDR video format uses the PQ transfer function and static metadata for the entire program?",
       "options": [
         "HDR10",
         "HDR10+",
@@ -813,7 +813,7 @@
     {
       "id": "q_bd7cf238ed4d4ffb988159fab2876a49",
       "subcategory": "Touchscreens",
-      "question": "Which type of touchscreen senses location by detecting changes in the electrical field generated by the user's finger?",
+      "question": "Which type of touchscreen locates touch by measuring a change in capacitance caused by a finger?",
       "options": [
         "capacitive",
         "resistive",
@@ -829,16 +829,16 @@
     {
       "id": "q_40c5cd319e2c4577ab09004230091383",
       "subcategory": "Touchscreens",
-      "question": "Which touchscreen technology works by using two flexible layers that make physical contact when pressed?",
+      "question": "Which touchscreen technology detects a press when two conductive layers are pushed into contact?",
       "options": [
-        "resistive",
         "capacitive",
-        "projected capacitive",
+        "resistive",
+        "infrared",
         "optical"
       ],
       "answer": "resistive",
       "explanation_correct": "Resistive touchscreens require physical pressure to force two conductive sheets to meet at a specific point.",
-      "explanation_incorrect": "Capacitive, projected capacitive, and optical systems detect contact or proximity without requiring mechanical pressure.",
+      "explanation_incorrect": "Capacitive screens detect changes in capacitance. Infrared and other optical systems detect touch using changes in light.",
       "last_verified_at": "2026-06-12T16:39:01.720Z",
       "verifying_model": "google/gemini-3-flash-preview"
     },
@@ -868,7 +868,7 @@
       ],
       "answer": "electroluminescence",
       "explanation_correct": "Electroluminescence is light emission caused by electrical excitation. In OLEDs, electrons and holes recombine in organic semiconductor layers.",
-      "explanation_incorrect": "Incandescence relies on heat, photoluminescence on light absorption, and triboluminescence on mechanical friction."
+      "explanation_incorrect": "Incandescence is light emission due to heat, photoluminescence follows light absorption, and triboluminescence can result from rubbing or fracturing a material."
     },
     {
       "id": "q_5daf0d361b734ee396f4ed36fc9681a6",
@@ -887,7 +887,7 @@
     {
       "id": "q_50046b6ea5084786b9814000c0044584",
       "subcategory": "Advanced Features",
-      "question": "Which standard-compliant variable refresh rate technology, developed by AMD, functions over the DisplayPort and HDMI protocols?",
+      "question": "What is AMD’s brand for variable refresh rate technology supported by compatible displays over DisplayPort or HDMI?",
       "options": [
         "FreeSync",
         "G-Sync",
@@ -895,7 +895,7 @@
         "DirectSync"
       ],
       "answer": "FreeSync",
-      "explanation_correct": "AMD FreeSync is a display certification and variable refresh rate technology that uses industry protocols, including DisplayPort Adaptive-Sync and HDMI variable refresh rate.",
+      "explanation_correct": "AMD FreeSync is a brand and certification program for variable refresh rate displays. The signaling used depends on the connection and the devices.",
       "explanation_incorrect": "G-SYNC is NVIDIA branding and can also work without a separate proprietary module; Fast Sync is a different synchronization feature."
     },
     {
@@ -909,7 +909,7 @@
         "interference"
       ],
       "answer": "polarization",
-      "explanation_correct": "Liquid crystal displays use polarizers to filter light orientation, allowing the crystals to block or pass light based on applied voltage.",
+      "explanation_correct": "An applied voltage changes the orientation of liquid-crystal molecules. This changes the polarization state of transmitted light and affects how much of it passes through the second polarizer.",
       "explanation_incorrect": "Diffraction, refraction, and interference are other optical properties that are not the primary mechanism for regulating transparency in a pixel-based layer.",
       "last_verified_at": "2026-06-12T16:39:01.720Z",
       "verifying_model": "google/gemini-3-flash-preview"
@@ -961,7 +961,7 @@
     {
       "id": "q_1114eb73e9eb4467984066e457e0b7d4",
       "subcategory": "Display Standards",
-      "question": "What is the industry-standard color space designed for digital images transmitted over the web?",
+      "question": "Which color space is the conventional default for standard web images without an embedded color profile?",
       "options": [
         "sRGB",
         "Adobe RGB",
@@ -970,7 +970,7 @@
       ],
       "answer": "sRGB",
       "explanation_correct": "sRGB is widely used as the default color space for the majority of web browsers and computer monitors.",
-      "explanation_incorrect": "Adobe RGB is for print preparation, while NTSC and PAL are historical analog broadcast standards.",
+      "explanation_incorrect": "Adobe RGB is a wider-gamut space used in workflows such as photography and print. NTSC and PAL are associated with analog television standards.",
       "last_verified_at": "2026-06-12T16:39:01.721Z",
       "verifying_model": "google/gemini-3-flash-preview"
     },
@@ -1005,7 +1005,7 @@
     {
       "id": "q_74be29c44a92467ea00ef1cb7b2d6d23",
       "subcategory": "Historical Formats",
-      "question": "Which numerical display structure was commonly used in primitive digital timekeeping devices due to its efficient use of seven distinct light-emitting bar elements?",
+      "question": "What display layout represents each digit using combinations of seven bar-shaped segments, as on many digital clocks?",
       "options": [
         "seven-segment",
         "dot-matrix",

@@ -57,7 +57,7 @@
     {
       "id": "q_d05d65ee57f14400b83832060cc0e77c",
       "subcategory": "Classic Games",
-      "question": "What was the name of the IBM computer that famously defeated world chess champion Garry Kasparov in 1997?",
+      "question": "Which IBM computer won a six-game chess match against reigning world champion Garry Kasparov in 1997?",
       "options": [
         "Deep Blue",
         "Watson",
@@ -65,7 +65,7 @@
         "Deep Fritz"
       ],
       "answer": "Deep Blue",
-      "explanation_correct": "Deep Blue was the specialized system built by IBM specifically to challenge and defeat the human chess champion.",
+      "explanation_correct": "Deep Blue won the 1997 rematch 3½–2½. Kasparov had won their first match in 1996 despite losing its opening game.",
       "explanation_incorrect": "Watson and Blue Gene are other IBM initiatives, while Deep Fritz is a separate chess engine software not associated with the historic 1997 match.",
       "last_verified_at": "2026-06-12T16:37:25.849Z",
       "verifying_model": "google/gemini-3-flash-preview"
@@ -193,7 +193,7 @@
     {
       "id": "q_ea631ac68a4d4622a4e3a91e7cddfbd2",
       "subcategory": "Alien: Isolation",
-      "question": "What specific two-part AI architecture was utilized to simulate the predatory behavior of the creature in Alien: Isolation?",
+      "question": "What term describes the arrangement in Alien: Isolation in which a director tracks the player while a separate creature controller handles the alien’s movements and searches?",
       "options": [
         "Dual-brain AI",
         "Hierarchical State System",
@@ -201,7 +201,7 @@
         "Manager-Agent Logic"
       ],
       "answer": "Dual-brain AI",
-      "explanation_correct": "Alien: Isolation utilized a dual-brain system where one AI knew the player's location and another executed the physical behavior.",
+      "explanation_correct": "The “dual-brain” description refers to a director that can guide the alien toward the player’s vicinity and a separate controller that governs what the alien does using its own local information.",
       "explanation_incorrect": "The other listed terms describe generic or alternative architecture styles not specific to the implementation in this game.",
       "last_verified_at": "2026-06-12T16:37:25.849Z",
       "verifying_model": "google/gemini-3-flash-preview"
@@ -331,7 +331,7 @@
     {
       "id": "q_5b144b382b3042a19db72499c91a6d9a",
       "subcategory": "Pac-Man",
-      "question": "What is the official character designation for the red ghost in the original Pac-Man?",
+      "question": "In the original English arcade roster for Pac-Man, what character name appears alongside Blinky, the nickname of the red ghost?",
       "options": [
         "Shadow",
         "Speedy",
@@ -339,13 +339,13 @@
         "Pokey"
       ],
       "answer": "Shadow",
-      "explanation_correct": "In the original English arcade character list, Blinky, the red ghost, has the nickname Shadow.",
+      "explanation_correct": "The English arcade roster displays the character name Shadow alongside the nickname Blinky.",
       "explanation_incorrect": "The other nicknames belong to the remaining ghosts; the names do not by themselves establish the details of the targeting algorithms."
     },
     {
       "id": "q_b32873616d0b45e1a2b6fb823d603f61",
       "subcategory": "Pac-Man",
-      "question": "What is the official character designation for the pink ghost in the original Pac-Man?",
+      "question": "In the original English arcade roster for Pac-Man, what character name appears alongside Pinky, the nickname of the pink ghost?",
       "options": [
         "Shadow",
         "Speedy",
@@ -353,13 +353,13 @@
         "Pokey"
       ],
       "answer": "Speedy",
-      "explanation_correct": "In the original English arcade character list, Pinky, the pink ghost, has the nickname Speedy.",
+      "explanation_correct": "The English arcade roster displays the character name Speedy alongside the nickname Pinky.",
       "explanation_incorrect": "The other nicknames belong to the remaining ghosts; the names do not by themselves establish the details of the targeting algorithms."
     },
     {
       "id": "q_621e3b37ef644044b79ac497c362ceac",
       "subcategory": "Pac-Man",
-      "question": "Which personality designation is given to Inky, the blue ghost, in the original arcade version of Pac-Man?",
+      "question": "In the original English arcade roster for Pac-Man, what character name appears alongside Inky, the nickname of the blue ghost?",
       "options": [
         "Bashful",
         "Shadow",
@@ -367,13 +367,13 @@
         "Pokey"
       ],
       "answer": "Bashful",
-      "explanation_correct": "In the original English arcade character list, Inky, the blue ghost, has the nickname Bashful.",
+      "explanation_correct": "The English arcade roster displays the character name Bashful alongside the nickname Inky.",
       "explanation_incorrect": "The other nicknames belong to the remaining ghosts; the names do not by themselves establish the details of the targeting algorithms."
     },
     {
       "id": "q_fbf74b1fb44a467f9b015c4396e0e1d2",
       "subcategory": "Pac-Man",
-      "question": "What is the official character designation for the orange ghost in the original Pac-Man?",
+      "question": "In the original English arcade roster for Pac-Man, what character name appears alongside Clyde, the nickname of the orange ghost?",
       "options": [
         "Shadow",
         "Speedy",
@@ -381,13 +381,13 @@
         "Pokey"
       ],
       "answer": "Pokey",
-      "explanation_correct": "In the original English arcade character list, Clyde, the orange ghost, has the nickname Pokey.",
+      "explanation_correct": "The English arcade roster displays the character name Pokey alongside the nickname Clyde.",
       "explanation_incorrect": "The other nicknames belong to the remaining ghosts; the names do not by themselves establish the details of the targeting algorithms."
     },
     {
       "id": "q_51815f16f6c243d987183803351652f0",
       "subcategory": "Procedural Content",
-      "question": "Which coherent gradient-noise function is often used to generate terrain height maps?",
+      "question": "Which coherent gradient-noise function, introduced by Ken Perlin in the 1980s, is often used to generate procedural textures and terrain?",
       "options": [
         "Perlin Noise",
         "Simplex Noise",
@@ -395,7 +395,7 @@
         "Bézier Curves"
       ],
       "answer": "Perlin Noise",
-      "explanation_correct": "Perlin Noise is a gradient noise function used to create coherent, natural-looking textures and landscapes.",
+      "explanation_correct": "Perlin noise uses gradients and interpolation to produce smoothly varying values. A terrain generator can use those values for elevation.",
       "explanation_incorrect": "Simplex noise can also generate terrain; Voronoi diagrams partition space and Bézier curves describe smooth paths or shapes."
     },
     {
@@ -409,7 +409,7 @@
         "Genetic Algorithms"
       ],
       "answer": "Cellular Automata",
-      "explanation_correct": "Cellular automata, such as Conway's Game of Life, are used to iteratively fill and carve cave structures based on neighbor density.",
+      "explanation_correct": "A cave generator can repeatedly update each grid cell according to how many neighboring cells are walls. Starting from a noisy grid, these updates can produce connected-looking caverns.",
       "explanation_incorrect": "L-systems and fractals are primarily focused on plant growth or self-similar geometry, not void-filling cave structures.",
       "last_verified_at": "2026-06-12T16:37:25.850Z",
       "verifying_model": "google/gemini-3-flash-preview"
@@ -425,7 +425,7 @@
         "Minimax"
       ],
       "answer": "Wave Function Collapse",
-      "explanation_correct": "Wave Function Collapse is an algorithm inspired by quantum mechanics used to create patterns that satisfy local adjacency constraints.",
+      "explanation_correct": "Wave Function Collapse maintains possible patterns at each location, selects one, and propagates adjacency constraints to neighboring locations. Its name borrows a term from quantum mechanics.",
       "explanation_incorrect": "Dijkstra and A* are pathfinding algorithms, while Minimax is used for combinatorial game trees.",
       "last_verified_at": "2026-06-12T16:37:25.850Z",
       "verifying_model": "google/gemini-3-flash-preview"
@@ -491,7 +491,7 @@
     {
       "id": "q_802900c48c8649869b735c87b06f3802",
       "subcategory": "NPC Senses",
-      "question": "What specific geometry is most often used to simulate an AI's field of detection in 3D gaming?",
+      "question": "What geometric region extending outward from an NPC is commonly used to test whether a target lies inside its field of view?",
       "options": [
         "Vision Cone",
         "Raycast Fan",
@@ -499,7 +499,7 @@
         "Sphere Projection"
       ],
       "answer": "Vision Cone",
-      "explanation_correct": "The vision cone represents the volumetric detection area within which an NPC senses the player.",
+      "explanation_correct": "A vision cone represents the directions in which the NPC can look. A separate visibility check can account for walls or other obstacles.",
       "explanation_incorrect": "The other terms describe alternate detection math or geometric primitives not typically used for simulating sight.",
       "last_verified_at": "2026-06-12T16:37:25.850Z",
       "verifying_model": "google/gemini-3-flash-preview"
@@ -523,7 +523,7 @@
     {
       "id": "q_f77980becb5d45ec8cbb33316925a0ca",
       "subcategory": "Pathfinding",
-      "question": "Which coordination model is used to simulate the movement of a group of NPCs behaving as a single unit?",
+      "question": "Which technique produces group motion through local rules such as separation, alignment, and cohesion?",
       "options": [
         "Flocking",
         "Waypoint Chaining",
@@ -531,7 +531,7 @@
         "Leader-Follower Rigs"
       ],
       "answer": "Flocking",
-      "explanation_correct": "Flocking is a behavioral model that allows individual entities to move in groups without colliding while following simple rules.",
+      "explanation_correct": "Flocking rules make agents steer away from close neighbors, align with their movement, and move toward the group. Coordinated motion emerges from these local decisions.",
       "explanation_incorrect": "These options are either non-standard or overly simplistic implementations that don't capture emergent group behavior.",
       "last_verified_at": "2026-06-12T16:37:25.850Z",
       "verifying_model": "google/gemini-3-flash-preview"
@@ -621,13 +621,13 @@
         "Pokibot"
       ],
       "answer": "Libratus",
-      "explanation_correct": "Libratus was developed by researchers at Carnegie Mellon University and convincingly defeated four top-tier poker professionals.",
+      "explanation_correct": "Libratus, developed by researchers at Carnegie Mellon, outscored four professional players in a 2017 match of heads-up no-limit Texas hold’em.",
       "explanation_incorrect": "DeepStack also achieved notable results against professional players, but Libratus was the CMU system in this specific competition."
     },
     {
       "id": "q_05a22bec6e28489b93f6ebd0fcd22837",
       "subcategory": "Poker",
-      "question": "What is the name of the Carnegie Mellon University AI architecture designed specifically to play six-player No-Limit Texas Hold'em at a superhuman level?",
+      "question": "Which poker AI developed by Carnegie Mellon and Facebook AI researchers defeated professionals in six-player no-limit Texas hold’em?",
       "options": [
         "Pluribus",
         "Libratus",
@@ -635,7 +635,7 @@
         "BabyTartanian"
       ],
       "answer": "Pluribus",
-      "explanation_correct": "Pluribus was the first AI to defeat professionals in multiplayer poker games.",
+      "explanation_correct": "Pluribus demonstrated superhuman play in six-player no-limit Texas hold’em. Libratus was tested against professionals in the two-player format.",
       "explanation_incorrect": "Libratus was engineered for heads-up, two-player matches, whereas Pluribus introduced techniques for multi-agent game dynamics.",
       "last_verified_at": "2026-06-12T16:38:33.347Z",
       "verifying_model": "google/gemini-3-flash-preview"
@@ -733,7 +733,7 @@
     {
       "id": "q_598f1dc42f3547499cd2b6458e255e12",
       "subcategory": "Strategy AI",
-      "question": "In strategy gaming, what term is used to describe the incomplete information mechanic that blocks an AI agent's knowledge of the map?",
+      "question": "In a strategy game, what mechanic conceals map areas and enemy activity outside the player’s current vision?",
       "options": [
         "Fog of War",
         "Line of Sight",
@@ -741,7 +741,7 @@
         "Hidden Map States"
       ],
       "answer": "Fog of War",
-      "explanation_correct": "The Fog of War limits AI vision to detected or explored areas, forcing the AI to deal with uncertainty.",
+      "explanation_correct": "Fog of war limits what the player can observe. In some games, previously explored terrain remains visible while units and events outside current vision are hidden.",
       "explanation_incorrect": "Visual occlusion is usually a local rendering effect, while Fog of War is the overarching strategic mechanic for information denial.",
       "last_verified_at": "2026-06-12T16:38:33.348Z",
       "verifying_model": "google/gemini-3-flash-preview"
@@ -787,7 +787,7 @@
         "ALICE"
       ],
       "answer": "ELIZA",
-      "explanation_correct": "Created by Joseph Weizenbaum, ELIZA is a historical foundation for conversational AI using simple script-based responses.",
+      "explanation_correct": "Joseph Weizenbaum’s ELIZA used pattern matching and scripted transformations. Its best-known script, DOCTOR, imitated the style of a nondirective psychotherapist.",
       "explanation_incorrect": "PARRY was a later experiment simulating a person with paranoia, while SHRDLU focused on block-world manipulation.",
       "last_verified_at": "2026-06-12T16:38:33.348Z",
       "verifying_model": "google/gemini-3-flash-preview"
@@ -809,7 +809,7 @@
     {
       "id": "q_e5e80954a3174ff5aa79e681d2310163",
       "subcategory": "Procedural content",
-      "question": "What text-based AI platform provides a platform for users to engage in dynamic, procedurally generated roleplaying adventures?",
+      "question": "Which text-based game uses a language model to continue an interactive story in response to free-form player input?",
       "options": [
         "AI Dungeon",
         "TextAdventureAI",
@@ -883,7 +883,7 @@
     {
       "id": "q_245a6d6ef46641deab964c02ac8153f0",
       "subcategory": "StarCraft II",
-      "question": "What metric is commonly used in StarCraft II to count a player’s actions per minute?",
+      "question": "Which StarCraft II metric counts player inputs over time without necessarily distinguishing useful commands from repeated clicks?",
       "options": [
         "APM",
         "FPS",
@@ -891,7 +891,7 @@
         "IPS"
       ],
       "answer": "APM",
-      "explanation_correct": "APM measures an action rate. A high value alone does not prove that those actions are strategically effective.",
+      "explanation_correct": "APM measures actions per minute. A high value may include repeated inputs and does not by itself tell you how well the player performed.",
       "explanation_incorrect": "FPS measures frames per second; the other abbreviations do not denote the standard actions-per-minute metric."
     },
     {
@@ -949,7 +949,7 @@
         "Genetic Programming"
       ],
       "answer": "Imitation Learning",
-      "explanation_correct": "Imitation learning involves an AI model training directly on datasets of expert human performance.",
+      "explanation_correct": "Imitation learning uses demonstrations to guide an agent’s policy. Behavior cloning, one common approach, trains the agent to predict the demonstrator’s actions.",
       "explanation_incorrect": "Reinforcement learning relies on rewards, unsupervised learning finds hidden patterns, and genetic programming evolves code through mutation.",
       "last_verified_at": "2026-06-12T16:38:33.349Z",
       "verifying_model": "google/gemini-3-flash-preview"
@@ -1031,7 +1031,7 @@
     {
       "id": "q_2c84fdb1fc2f4713b5cd66a099435d20",
       "subcategory": "Left 4 Dead",
-      "question": "Which specific metric does the Director AI in Left 4 Dead calculate to modulate the frequency and difficulty of upcoming enemy spawns?",
+      "question": "Which variable does the Left 4 Dead AI Director track to decide when to build up or ease off enemy pressure?",
       "options": [
         "Intensity",
         "Stress-Level",
@@ -1039,7 +1039,7 @@
         "Difficulty-Curve"
       ],
       "answer": "Intensity",
-      "explanation_correct": "Intensity is the dynamic variable tracked by the Director to determine when to trigger waves or provide resources.",
+      "explanation_correct": "The Director estimates survivor intensity from events during play and uses it to alternate periods of pressure and relief.",
       "explanation_incorrect": "Stress-level and engagement-score reflect user experience, while difficulty-curve is a general game design concept.",
       "last_verified_at": "2026-06-12T16:38:33.349Z",
       "verifying_model": "google/gemini-3-flash-preview"
@@ -1121,7 +1121,7 @@
     {
       "id": "q_ce1d5235566b4a2cb100c173d3e8abd0",
       "subcategory": "Chess AI",
-      "question": "What search technique is used by strong engines at the end of tactical variations to ensure the evaluation is stable and not captured by temporary blunders?",
+      "question": "Which technique extends a chess engine’s search beyond its normal depth at tactically unstable positions, typically by examining selected captures?",
       "options": [
         "Quiescence Search",
         "Horizon Logic",
@@ -1209,7 +1209,7 @@
     {
       "id": "q_516338351190491cbbaa3224487999d2",
       "subcategory": "Machine Learning",
-      "question": "Which open-source toolkit provided by Unity allows developers to integrate machine learning models into their gaming environments?",
+      "question": "Which Unity toolkit provides interfaces for training agents through reinforcement learning or imitation learning in Unity scenes?",
       "options": [
         "ML-Agents",
         "Sentis",
@@ -1287,13 +1287,13 @@
       "subcategory": "Spelunky",
       "question": "What specific generative technique does Spelunky use to maintain structural logic while refreshing the layout for every run?",
       "options": [
-        "Template-based shuffling",
+        "Room-template selection",
         "Perlin noise",
-        "L-Systems",
+        "L-systems",
         "Cellular automata"
       ],
-      "answer": "Template-based shuffling",
-      "explanation_correct": "Spelunky divides levels into a grid of 'tiles' or 'rooms' that are shuffled and connected in a valid path.",
+      "answer": "Room-template selection",
+      "explanation_correct": "Spelunky first lays out a route through a grid of rooms. It then chooses room templates with connections that support the route, giving each run a different layout.",
       "explanation_incorrect": "These are competing procedural generation methods typically used for terrain or organic shapes rather than structured level tiling.",
       "last_verified_at": "2026-06-12T16:38:41.981Z",
       "verifying_model": "google/gemini-3-flash-preview"
@@ -1315,7 +1315,7 @@
     {
       "id": "q_bbfae529b4c14153aa371f8431ea6e40",
       "subcategory": "Forza Motorsport",
-      "question": "What is the name of the cloud-based system that uses machine learning to simulate player behavior in Forza Motorsport?",
+      "question": "What is the name of the AI driver system that Forza Motorsport 5 used to bring modeled player driving behavior into other players’ races?",
       "options": [
         "Drivatar",
         "Autopilot",
@@ -1361,7 +1361,7 @@
     {
       "id": "q_67b2327d4215403e866833d655316863",
       "subcategory": "Stealth Games",
-      "question": "In stealth game AI, which state occurs when a guard notices a minor disturbance but is not yet fully engaged in pursuing the player?",
+      "question": "In a typical stealth-game state model, what state describes a guard noticing a disturbance without yet confirming the presence of an intruder?",
       "options": [
         "Suspicion",
         "Alert",
@@ -1437,7 +1437,7 @@
     {
       "id": "q_1d0a4685b73b4828952358f0beaf8c13",
       "subcategory": "Graphics AI",
-      "question": "Which Nvidia technology uses AI-driven deep learning to render games at a lower resolution and upscale the output?",
+      "question": "Which NVIDIA technology reconstructs higher-resolution game images from lower-resolution frames using a trained model?",
       "options": [
         "DLSS",
         "NIS",
@@ -1445,7 +1445,7 @@
         "Reflex"
       ],
       "answer": "DLSS",
-      "explanation_correct": "DLSS uses neural networks to reconstruct high-resolution images from lower input resolutions.",
+      "explanation_correct": "DLSS Super Resolution reconstructs higher-resolution frames from lower-resolution inputs. The broader DLSS brand also covers other rendering features.",
       "explanation_incorrect": "NIS is a spatial scaler, G-Sync handles monitor refresh rates, and Reflex manages input latency, not image upscaling.",
       "last_verified_at": "2026-06-12T16:38:41.981Z",
       "verifying_model": "google/gemini-3-flash-preview"
@@ -1469,7 +1469,7 @@
     {
       "id": "q_f4dc4184fdf94e138b4c13fb8b228f1c",
       "subcategory": "Graphics AI",
-      "question": "What is the name of the open-source upscaling technology developed by AMD as a competitor to hardware-locked solutions?",
+      "question": "What abbreviation identifies the FidelityFX upscaling technology that AMD first released with open-source code in 2021?",
       "options": [
         "FSR",
         "RSR",
@@ -1477,7 +1477,7 @@
         "XSR"
       ],
       "answer": "FSR",
-      "explanation_correct": "FSR stands for FidelityFX Super Resolution, which is AMD's platform-agnostic upscaling solution.",
+      "explanation_correct": "FSR stands for FidelityFX Super Resolution. The original FSR 1 upscaler used spatial information from the current frame.",
       "explanation_incorrect": "RSR is a driver-level upscaler and VSR is a real AMD feature for rendering at a higher virtual resolution; neither is the name FidelityFX Super Resolution."
     },
     {

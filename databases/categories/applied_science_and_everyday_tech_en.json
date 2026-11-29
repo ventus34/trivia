@@ -20,12 +20,12 @@
       ],
       "answer": "Multilateration",
       "explanation_correct": "GPS estimates position from signal timing measurements from multiple satellites, while also solving for receiver clock offset. The geometry is often described as trilateration or multilateration.",
-      "explanation_incorrect": "Triangulation uses angles, while thermometry and linear interpolation are not positioning methods. GPS positioning is also often described as trilateration."
+      "explanation_incorrect": "Triangulation determines position from angles. GPS instead uses range estimates obtained from signal travel times. Thermometry measures temperature, and linear interpolation estimates intermediate values."
     },
     {
       "id": "q_2bc09c4064724c28aeebe586d043e780",
       "subcategory": "Everyday Technology",
-      "question": "Which gallium-based semiconductor compound serves as a basis for light-emitting diodes (LEDs)?",
+      "question": "Which gallium compound is widely used in blue and violet LEDs?",
       "options": [
         "Gallium nitride",
         "Silicon",
@@ -33,7 +33,7 @@
         "Indium"
       ],
       "answer": "Gallium nitride",
-      "explanation_correct": "Gallium nitride (GaN) is a direct bandgap semiconductor widely used in LEDs because it emits light efficiently when current flows through it.",
+      "explanation_correct": "Gallium nitride is a wide-bandgap semiconductor used in blue and violet LEDs, often with related alloys such as indium gallium nitride.",
       "explanation_incorrect": "Silicon and germanium are not efficient light emitters for LEDs, and indium is typically part of compound semiconductors rather than the sole base material.",
       "last_verified_at": "2026-06-12T14:29:31.063Z",
       "verifying_model": "google/gemini-3.1-flash-lite"
@@ -87,14 +87,14 @@
       "subcategory": "Household Physics",
       "question": "Which electromagnetic phenomenon (generating eddy currents in the cookware's base) is the basis of induction cooktops?",
       "options": [
-        "Faraday's law of electromagnetic induction",
-        "Joule-Thomson effect",
+        "Electromagnetic induction",
+        "Joule–Thomson effect",
         "Seebeck effect",
         "Hall effect"
       ],
-      "answer": "Faraday's law of electromagnetic induction",
+      "answer": "Electromagnetic induction",
       "explanation_correct": "An induction stove uses a copper coil to create an oscillating magnetic field, inducing eddy currents in the cookware's base which release heat via resistive dissipation.",
-      "explanation_incorrect": "The Joule-Thomson effect covers gas expansion, the Seebeck effect creates thermoelectricity, and the Hall effect measures transverse voltage.",
+      "explanation_incorrect": "The Joule–Thomson effect concerns temperature changes as a gas expands through a restriction. The Seebeck effect converts a temperature difference to a voltage, and the Hall effect produces a transverse voltage in a current-carrying material in a magnetic field.",
       "last_verified_at": "2026-06-12T14:29:31.063Z",
       "verifying_model": "google/gemini-3.1-flash-lite"
     },
@@ -137,7 +137,7 @@
         "Amorphous solid"
       ],
       "answer": "Liquid crystal",
-      "explanation_correct": "Liquid crystals maintain structural orientation like solids but flow like liquids, twisting light paths under electric fields to control pixels.",
+      "explanation_correct": "An electric field reorients liquid-crystal molecules. This changes how the layer affects light polarization, allowing the display to control how much light passes through its polarizing filters.",
       "explanation_incorrect": "Plasma and Bose–Einstein condensates are different states of matter. Liquid crystals combine fluidity with molecular ordering; the other options do not describe the usual LCD material."
     },
     {
@@ -180,7 +180,7 @@
       ],
       "answer": "Destructive interference",
       "explanation_correct": "ANC generates a sound intended to interfere destructively with unwanted sound at the listener’s ear. Cancellation is imperfect and depends on frequency, delay and the acoustic environment.",
-      "explanation_incorrect": "Beats occur from slightly offset frequencies, diffraction bends waves around edges, and refraction changes wave direction at boundary lines."
+      "explanation_incorrect": "Beats result from combining waves with slightly different frequencies. Diffraction spreads waves around obstacles or through openings, and refraction changes their direction as their speed varies."
     },
     {
       "id": "q_7556d0959ccf4e309d385a50030bb3ae",
@@ -199,16 +199,16 @@
     {
       "id": "q_12c8c8f68bb043f9afbb81006ba7ac61",
       "subcategory": "Materials Science",
-      "question": "Which carbon structure, consisting of layered sheets with strong in-plane bonds, is found in many carbon fibers?",
+      "question": "What structure is characteristic of many carbon fibers?",
       "options": [
-        "Graphite",
-        "Diamond",
-        "Lonsdaleite",
-        "Fullerenes"
+        "Partly aligned graphitic carbon layers",
+        "Three-dimensional diamond lattice",
+        "Discrete fullerene cages",
+        "Isolated carbon atoms"
       ],
-      "answer": "Graphite",
+      "answer": "Partly aligned graphitic carbon layers",
       "explanation_correct": "Many carbon fibers contain carbon layers with graphene-like bonding, partly aligned with the fiber axis; their structure and degree of ordering depend on processing.",
-      "explanation_incorrect": "Diamond has a three-dimensional tetrahedral structure; lonsdaleite and fullerenes have different carbon arrangements."
+      "explanation_incorrect": "Diamond has a three-dimensional bonding network, and fullerenes form discrete cages. Carbon atoms in the fibers are bonded into extended structures."
     },
     {
       "id": "q_4549ed231d664bb39b11bb2980d453e1",
@@ -255,7 +255,7 @@
     {
       "id": "q_baf0080b9c5643718ffa1611320ef3eb",
       "subcategory": "Everyday Technology",
-      "question": "Which physical effect (deforming a crystal via electrical voltage) is used to eject ink droplets in piezoelectric inkjet printer heads?",
+      "question": "Which effect allows a ceramic actuator to deform under an applied voltage and squeeze an ink droplet out of a printer nozzle?",
       "options": [
         "Inverse piezoelectric effect",
         "Thermoelectric effect",
@@ -264,7 +264,7 @@
       ],
       "answer": "Inverse piezoelectric effect",
       "explanation_correct": "In piezoelectric printheads, electric pulses cause a piezoceramic plate to deflect, generating pressure to squeeze ink out.",
-      "explanation_incorrect": "Thermoelectricity relates to thermal gradients, photoelectric effect releases electrons from light, and magnetostriction deforms metals under magnetic fields.",
+      "explanation_incorrect": "Thermoelectric effects couple heat and electricity. The photoelectric effect can eject electrons when light strikes a material, and magnetostriction is deformation in response to a magnetic field.",
       "last_verified_at": "2026-06-12T14:29:31.063Z",
       "verifying_model": "google/gemini-3.1-flash-lite"
     },
@@ -323,7 +323,7 @@
         "Infrared (IrDA)"
       ],
       "answer": "NFC (Near Field Communication)",
-      "explanation_correct": "NFC operates at a very short range (typically under 10 cm) and uses electromagnetic coupling to securely transmit data.",
+      "explanation_correct": "NFC exchanges data over a few centimeters using magnetic coupling between antennas. Contactless payment systems use additional protocols to protect transactions.",
       "explanation_incorrect": "Bluetooth and Wi-Fi are designed for longer ranges, and infrared requires direct line-of-sight.",
       "last_verified_at": "2026-06-12T14:32:02.753Z",
       "verifying_model": "google/gemini-3.1-flash-lite"
@@ -359,7 +359,7 @@
     {
       "id": "q_5a2a819c1f274b81b1f4eb8941ce8edd",
       "subcategory": "Kitchen Science",
-      "question": "What dry acidic ingredient is added to baking soda to create a baking powder that reacts without the presence of acids in the dough?",
+      "question": "Which acidic potassium salt, also called potassium hydrogen tartrate, can be combined with baking soda to make baking powder?",
       "options": [
         "Cream of tartar",
         "Sodium carbonate",
@@ -368,7 +368,7 @@
       ],
       "answer": "Cream of tartar",
       "explanation_correct": "Cream of tartar is a dry acidic salt that reacts with sodium bicarbonate when moistened to produce CO2 gas.",
-      "explanation_incorrect": "The other listed compounds are not the dry acidic ingredient specified. Other acids, including solid citric acid, can also react with baking soda."
+      "explanation_incorrect": "Sodium carbonate and calcium carbonate are carbonates, and sodium chloride is table salt. Baking powder formulations can use other acidic compounds."
     },
     {
       "id": "q_7619acb3a15a41998d8a369faf91930a",
@@ -471,15 +471,15 @@
     {
       "id": "q_39ff2a839f3045cbb8dcd05756b11402",
       "subcategory": "Everyday Technology",
-      "question": "What is the name of the photosensitive drum in a laser printer upon which the laser beam forms an electrostatic latent image?",
+      "question": "What is the name of the light-sensitive drum on which a laser printer forms an electrostatic image?",
       "options": [
-        "Organic Photoconductor (OPC) drum",
+        "Photoconductor drum",
         "Fuser assembly",
         "Transfer roller",
         "Magnetic drum"
       ],
-      "answer": "Organic Photoconductor (OPC) drum",
-      "explanation_correct": "The OPC drum is charged and subsequently discharged by the laser in specific patterns, which then attract toner particles.",
+      "answer": "Photoconductor drum",
+      "explanation_correct": "The printer charges the drum and uses a laser to alter the charge in selected areas. The resulting electrostatic pattern controls where toner sticks.",
       "explanation_incorrect": "The fuser fixes toner to the paper, and a transfer roller assists transfer. Not every laser printer uses the same photoconductor material."
     },
     {
@@ -515,13 +515,13 @@
       "subcategory": "Kitchen Science",
       "question": "Why does food cook much faster in a pressure cooker than in a standard pot?",
       "options": [
-        "Increased pressure raises the boiling point of water above 100°C",
+        "Increased pressure raises the boiling point of water",
         "Pressure physically crushes the cell walls of the food",
         "Steam passes through pores of food and tears apart fibers",
         "The sealed lid acts as a thermal mirror reflecting infrared radiation"
       ],
-      "answer": "Increased pressure raises the boiling point of water above 100°C",
-      "explanation_correct": "By keeping steam contained, pressure cooker creates higher temperatures, which fundamentally speeds up chemical denaturing and softening of food.",
+      "answer": "Increased pressure raises the boiling point of water",
+      "explanation_correct": "A pressure cooker holds steam above ambient pressure, so water boils at a higher temperature than it would in an open pot. Food cooks faster at the higher temperature.",
       "explanation_incorrect": "Pressure cooking relies on thermodynamic shift, not mechanical crushing or infrared reflection.",
       "last_verified_at": "2026-06-12T14:32:02.753Z",
       "verifying_model": "google/gemini-3.1-flash-lite"
@@ -529,7 +529,7 @@
     {
       "id": "q_574222664a3144afaf53d7f065d07a61",
       "subcategory": "Atmospheric Phenomena",
-      "question": "What is the approximate temperature reached by the air channel during a lightning strike?",
+      "question": "What approximate peak temperature can the air in a lightning channel reach during a return stroke?",
       "options": [
         "Approximately 30,000 K",
         "Approximately 6,000 K",
@@ -537,13 +537,13 @@
         "Approximately 1,000 K"
       ],
       "answer": "Approximately 30,000 K",
-      "explanation_correct": "The extreme current density in a lightning channel heats the air to temperatures roughly five times hotter than the surface of the Sun.",
+      "explanation_correct": "The return stroke drives a large electric current through the channel. The air can briefly reach about 30,000 K, roughly five times the temperature of the Sun’s visible surface.",
       "explanation_incorrect": "The channel temperature varies with time and location; 30,000 K is a commonly cited approximate peak value."
     },
     {
       "id": "q_408eda452f1f4f0299a1c004494ff84d",
       "subcategory": "Everyday Technology",
-      "question": "Which semiconductor elements collect electrical charge under light exposure to form the CCD sensor matrix?",
+      "question": "In a traditional front-illuminated CCD, what structure uses a gate voltage to create a well that can store photo-generated charge?",
       "options": [
         "Metal-Oxide-Semiconductor (MOS) capacitors",
         "Resistors",
@@ -551,13 +551,13 @@
         "Vacuum tubes"
       ],
       "answer": "Metal-Oxide-Semiconductor (MOS) capacitors",
-      "explanation_correct": "CCD sensors use a series of MOS capacitors as pixels to accumulate photon-generated charge before transferring row by row.",
+      "explanation_correct": "The gate of a metal–oxide–semiconductor capacitor can create a potential well in the underlying semiconductor. A CCD shifts packets of charge by changing the voltages on successive gates.",
       "explanation_incorrect": "CCDs store and transfer photogenerated charge using semiconductor structures including MOS capacitors; resistors and vacuum tubes are not the described pixel array."
     },
     {
       "id": "q_668d8e13f9b24b449a212e4ce71e8ba1",
       "subcategory": "Everyday Technology",
-      "question": "In which radio frequency band does Bluetooth operate, shared partially with microwaves and Wi-Fi?",
+      "question": "In which frequency band does standard Bluetooth operate, alongside some Wi-Fi networks?",
       "options": [
         "2.4 GHz",
         "5 GHz",
@@ -566,12 +566,12 @@
       ],
       "answer": "2.4 GHz",
       "explanation_correct": "Bluetooth operates in the 2.4 GHz ISM band, which is shared with Wi-Fi and many microwave ovens. The permitted use of radio spectrum is regulated by jurisdiction.",
-      "explanation_incorrect": "5 GHz is primarily for newer high-speed Wi-Fi, while 433/868 MHz are for low-data rate industrial or home automation sensors."
+      "explanation_incorrect": "Wi-Fi can also use the 5 GHz band. Frequencies around 433 MHz and 868 MHz are used by some short-range devices, depending on local rules."
     },
     {
       "id": "q_8bb365e4bbf843b988a3ee29d8969d33",
       "subcategory": "Materials Science",
-      "question": "From which cholesterol derivative did Friedrich Reinitzer isolate the first liquid crystal in 1888?",
+      "question": "Which cholesterol derivative exhibited two thermal transitions in Friedrich Reinitzer’s 1888 experiments on what became known as liquid crystals?",
       "options": [
         "Cholesteryl benzoate",
         "Beta-carotene",
@@ -589,13 +589,13 @@
       "subcategory": "Kitchen Science",
       "question": "Which two types of compounds in food react in the Maillard reaction, creating aromas and a brown crust when baking bread?",
       "options": [
-        "Reducing sugars and amino acids",
+        "Reducing sugars and compounds with amino groups",
         "Fats and water",
         "Starch and organic acids",
         "Proteins and enzymes"
       ],
-      "answer": "Reducing sugars and amino acids",
-      "explanation_correct": "The Maillard reaction is a complex chemical process where reducing sugars combined with amino acids undergo browning under heat.",
+      "answer": "Reducing sugars and compounds with amino groups",
+      "explanation_correct": "The Maillard reaction begins when a reducing sugar reacts with an amino group, for example on an amino acid or protein. The subsequent reactions contribute to the color and aroma of baked bread.",
       "explanation_incorrect": "The reaction involves reducing sugars and amino groups, including those in amino acids or proteins. It can proceed at different rates depending on temperature and conditions."
     },
     {
@@ -615,16 +615,16 @@
     {
       "id": "q_a9e43acfd43c41389d51dd50f7cb84c1",
       "subcategory": "Everyday Technology",
-      "question": "Which polymer is the main binder of toner powder in laser printers, melting in the fuser unit using heat and pressure?",
+      "question": "Which pair lists two kinds of polymer resin commonly used as binders in laser-printer toner?",
       "options": [
-        "Polyester / styrene-acrylate copolymer",
-        "Polyethylene",
-        "Teflon",
-        "Polycarbonate"
+        "Polyester and styrene–acrylate copolymers",
+        "Polyethylene and polycarbonate",
+        "PTFE and silicone rubber",
+        "Nylon and polypropylene"
       ],
-      "answer": "Polyester / styrene-acrylate copolymer",
-      "explanation_correct": "These plastic resins are selected because they transition from solid to liquid at temperatures reachable by affordable heater elements (fusers).",
-      "explanation_incorrect": "Polyethylene is used for packaging, Teflon for non-stick surfaces, and polycarbonate for plastics needing toughness.",
+      "answer": "Polyester and styrene–acrylate copolymers",
+      "explanation_correct": "Toner particles contain a polymer binder, often a polyester or styrene–acrylate resin. The fuser uses heat and pressure to fix the toner to paper.",
+      "explanation_incorrect": "The other pairs contain polymers used in many applications. Polyester and styrene–acrylate resins are the two common toner-binder families being tested here.",
       "last_verified_at": "2026-06-12T14:32:02.753Z",
       "verifying_model": "google/gemini-3.1-flash-lite"
     },
@@ -687,7 +687,7 @@
     {
       "id": "q_fed139a932a445a3a75e892908d33610",
       "subcategory": "Everyday Technology",
-      "question": "What is the readout method of a CCD sensor where charges from pixel rows are shifted step-by-step into a single register?",
+      "question": "What is the CCD readout method in which packets of electrical charge are shifted from pixel to pixel toward an output register?",
       "options": [
         "Charge transfer",
         "Direct matrix addressing",
@@ -695,7 +695,7 @@
         "Random pixel sampling"
       ],
       "answer": "Charge transfer",
-      "explanation_correct": "The movement of accumulated charges across shift registers is the defining architectural feature of Charge-Coupled Devices.",
+      "explanation_correct": "Clock voltages shift packets of accumulated charge through the CCD. At an output, the transferred charge is converted into a voltage that can be measured.",
       "explanation_incorrect": "Direct addressing is standard for CMOS, while laser and random sampling are not applicable to standard image capture.",
       "last_verified_at": "2026-06-12T14:32:02.753Z",
       "verifying_model": "google/gemini-3.1-flash-lite"
@@ -789,7 +789,7 @@
     {
       "id": "q_30d226485a1f4c9ab6a926c6a74c7a34",
       "subcategory": "Materials Science",
-      "question": "What is the full chemical name of Teflon, abbreviated as PTFE?",
+      "question": "What is the full name of the polymer abbreviated PTFE and sold under the Teflon brand?",
       "options": [
         "Polytetrafluoroethylene",
         "Polyvinyl chloride",
@@ -797,7 +797,7 @@
         "Thermoplastic polyurethane"
       ],
       "answer": "Polytetrafluoroethylene",
-      "explanation_correct": "PTFE is composed of long chains of carbon atoms fully fluorinated, which makes it extremely inert and slippery.",
+      "explanation_correct": "Polytetrafluoroethylene has a carbon backbone with two fluorine atoms bound to each carbon in the repeating unit. This structure contributes to its low surface energy and chemical resistance.",
       "explanation_incorrect": "Polyvinyl chloride (PVC), Polyethylene terephthalate (PET), and Polyurethane are entirely different industrial polymers.",
       "last_verified_at": "2026-06-12T14:32:02.753Z",
       "verifying_model": "google/gemini-3.1-flash-lite"
@@ -847,7 +847,7 @@
     {
       "id": "q_20c81f9fb5e94574b1a739bff139cce7",
       "subcategory": "Materials Science",
-      "question": "What is the common liquid crystal phase used in LCDs where molecules are aligned parallel but their positions are random?",
+      "question": "Which liquid-crystal phase commonly used in LCDs has a preferred molecular orientation without positional order?",
       "options": [
         "Nematic phase",
         "Smectic phase",
@@ -855,7 +855,7 @@
         "Discotic phase"
       ],
       "answer": "Nematic phase",
-      "explanation_correct": "Nematic crystals exhibit directional order but lack positional order, which makes them highly responsive to mild electric fields.",
+      "explanation_correct": "Molecules in a nematic phase tend to point along a shared direction, while their positions remain disordered. An electric field can change that preferred direction.",
       "explanation_incorrect": "Smectic phases have layered positional order, while cholesteric phases have a helical arrangement. Liquid-crystal displays can use different liquid-crystal modes and materials."
     },
     {
@@ -870,7 +870,7 @@
       ],
       "answer": "Microwave power penetration depth",
       "explanation_correct": "Power penetration depth is defined as the depth at which power falls to 1/e of its surface value in a specified model. Field-amplitude penetration depth can use a different convention.",
-      "explanation_incorrect": "Thermal diffusivity is about slow heat spread; the other values are related to electromagnetics but do not represent internal heat decay depth."
+      "explanation_incorrect": "Thermal diffusivity describes how quickly temperature differences spread. Dielectric permittivity describes how a material responds to an electric field, and cutoff wavelength is associated with propagation in structures such as waveguides."
     },
     {
       "id": "q_27e60bff057c4f4da5391bc7a9d77dad",
@@ -905,14 +905,14 @@
       "subcategory": "Everyday Technology",
       "question": "Which electric motor type combines a synchronous rotating magnetic field with permanent magnets on the rotor?",
       "options": [
-        "Permanent Magnet Synchronous Motor",
+        "Permanent-magnet synchronous motor",
         "Asynchronous induction motor",
         "Brushed DC motor",
-        "Synchronic reluctance motor"
+        "Synchronous reluctance motor"
       ],
-      "answer": "Permanent Magnet Synchronous Motor",
+      "answer": "Permanent-magnet synchronous motor",
       "explanation_correct": "A permanent-magnet synchronous motor uses rotor magnets and a rotating stator field, and is used in many electric vehicles.",
-      "explanation_incorrect": "An induction motor induces rotor currents; the other options do not describe this permanent-magnet synchronous motor design."
+      "explanation_incorrect": "An induction motor uses currents induced in the rotor. A brushed DC motor switches current mechanically, and a conventional synchronous reluctance motor produces torque through the rotor’s directional magnetic reluctance."
     },
     {
       "id": "q_cdd06342a1094107bf45a5926d76e237",
@@ -973,7 +973,7 @@
     {
       "id": "q_4ce41b4c04c94f95adf5efbc66313eb5",
       "subcategory": "Everyday Technology",
-      "question": "What is the LED efficiency defined as the ratio of total radiant optical power to input electrical power?",
+      "question": "What is the ratio of an LED’s radiant optical output power to its electrical input power called?",
       "options": [
         "Wall-plug efficiency",
         "Internal quantum efficiency",
@@ -987,7 +987,7 @@
     {
       "id": "q_3fc0c93240e34467ac3750ec155949f0",
       "subcategory": "Everyday Technology",
-      "question": "Which acoustic wave traveling across the glass surface is damped by a finger touch in SAW touchscreens?",
+      "question": "Which type of surface wave is attenuated when a finger touches the glass in a conventional SAW touchscreen?",
       "options": [
         "Rayleigh waves",
         "Love waves",
@@ -1005,19 +1005,19 @@
       "subcategory": "Kitchen Science",
       "question": "Why do many microwave ovens rotate the food on a turntable?",
       "options": [
-        "The compartment forms standing waves, causing uneven hot and cold spots",
-        "Rotation helps evenly evaporate surface moisture",
-        "Centrifugal force distributes melted fat within the food mass",
-        "The rotating motor also drives the cooling fan"
+        "Rotation moves the food through areas of different microwave intensity",
+        "Rotation evenly evaporates surface moisture",
+        "Centrifugal force distributes melted fat throughout the food",
+        "The turntable motor also drives the cooling fan"
       ],
-      "answer": "The compartment forms standing waves, causing uneven hot and cold spots",
+      "answer": "Rotation moves the food through areas of different microwave intensity",
       "explanation_correct": "Moving food through the oven’s nonuniform microwave field helps reduce uneven heating, although it does not eliminate all hot and cold spots.",
       "explanation_incorrect": "Centrifugal forces in a microwave are negligible, and cooling fans are independent of interior turntable motion."
     },
     {
       "id": "q_3f2b90e9fcfa4dcfbf1a4512b6d356bd",
       "subcategory": "Atmospheric Phenomena",
-      "question": "What is the maximum constant speed reached by a falling raindrop when gravity is balanced by aerodynamic drag?",
+      "question": "What is the steady speed a raindrop approaches when the net force on it in still air is zero?",
       "options": [
         "Terminal velocity",
         "Critical velocity",
@@ -1039,8 +1039,8 @@
         "Sampling period"
       ],
       "answer": "Processing latency",
-      "explanation_correct": "Latency defines the lag between sensing the sound and the output pulse; if too high, noise cancellation will be out of phase with the actual noise.",
-      "explanation_incorrect": "Rise time describes signal speed, decoherence is a quantum phenomenon, and the sampling period is just one beat of data capture.",
+      "explanation_correct": "Processing latency is the time spent computing the cancellation signal from microphone data. Delay can make that signal arrive at the wrong phase and reduce cancellation.",
+      "explanation_incorrect": "Rise time measures how quickly a signal changes between two levels. The sampling period is the interval between measurements, and decoherence describes loss of quantum coherence.",
       "last_verified_at": "2026-06-12T14:32:02.753Z",
       "verifying_model": "google/gemini-3.1-flash-lite"
     },
@@ -1089,7 +1089,7 @@
     {
       "id": "q_aa957c5ad7344776b1cca6f3f263d9ce",
       "subcategory": "Atmospheric Phenomena",
-      "question": "Which cloud-to-ground lightning polarity is less common than negative cloud-to-ground lightning?",
+      "question": "Which type of lightning deposits net positive charge on the ground and is less common than its opposite-polarity counterpart?",
       "options": [
         "Positive cloud-to-ground lightning (+CG)",
         "Negative cloud-to-ground lightning (-CG)",
@@ -1105,12 +1105,12 @@
       "subcategory": "Everyday Technology",
       "question": "Why does a conventional stand-alone GPS receiver with an unknown clock offset need signals from at least four satellites to calculate a 3D position?",
       "options": [
-        "The fourth satellite allows for the calculation of the receiver's clock error",
-        "The fourth satellite measures the atmospheric pressure at the user's location",
-        "Satellites transmit signals in pairs to cancel out ionospheric delays",
-        "Three satellites are only sufficient at night due to solar radiation"
+        "The receiver solves for three position coordinates and one clock offset",
+        "The fourth satellite measures atmospheric pressure",
+        "Satellites transmit in pairs to cancel ionospheric delays",
+        "Three satellites are sufficient only at night"
       ],
-      "answer": "The fourth satellite allows for the calculation of the receiver's clock error",
+      "answer": "The receiver solves for three position coordinates and one clock offset",
       "explanation_correct": "A conventional receiver solves for three position coordinates and an unknown clock offset, requiring at least four suitably placed satellite measurements without additional information.",
       "explanation_incorrect": "Atmospheric pressure is not measured by the satellite, signals are not transmitted in pairs, and the diurnal cycle does not affect the necessity of the fourth satellite for time synchronization."
     },
@@ -1135,12 +1135,12 @@
       "options": [
         "Indium tin oxide",
         "Titanium dioxide",
-        "Zinc-doped aluminum oxide",
+        "Aluminum-doped zinc oxide",
         "Silicon dioxide"
       ],
       "answer": "Indium tin oxide",
       "explanation_correct": "Indium tin oxide is a transparent semiconductor that conducts electricity while allowing visible light to pass through, which is ideal for touchscreens.",
-      "explanation_incorrect": "Silicon dioxide is an insulator. The other oxides are not indium tin oxide; transparency and conductivity depend on the material and preparation."
+      "explanation_incorrect": "Aluminum-doped zinc oxide is another transparent conducting oxide. Titanium dioxide is used in applications such as pigments, and silicon dioxide is generally an electrical insulator."
     },
     {
       "id": "q_cd9ad3a0acc74f2483763ecb1f343a29",
@@ -1215,7 +1215,7 @@
     {
       "id": "q_997bccbc78e04d5fa3fa4fe9e9f19783",
       "subcategory": "Kitchen Science",
-      "question": "What physicochemical process, involving the swelling and bursting of starch granules in hot water, thickens sauces and puddings?",
+      "question": "What process thickens a sauce when starch granules absorb water, swell, and lose their internal order as they are heated?",
       "options": [
         "Starch gelatinization",
         "Coagulation",
@@ -1223,7 +1223,7 @@
         "Denaturation"
       ],
       "answer": "Starch gelatinization",
-      "explanation_correct": "Gelatinization occurs when heat forces water into starch granules, disrupting their internal structure and creating a viscous, thickened gel.",
+      "explanation_correct": "During gelatinization, water enters the starch granules as heating disrupts their ordered structure. Swollen granules and starch released into the liquid increase its viscosity.",
       "explanation_incorrect": "Caramelization is sugar browning due to heat. Coagulation and denaturation describe other structural changes and are not the starch-gelatinization process described."
     },
     {
@@ -1259,7 +1259,7 @@
     {
       "id": "q_f4d4417ef2c148e1a6e5937b2c1e8382",
       "subcategory": "Everyday Technology",
-      "question": "Which semiconductor nanocrystals are used in modern LED television screens to achieve highly saturated red and green colors?",
+      "question": "What are the semiconductor nanocrystals that convert blue light into narrow bands of red and green in some television displays?",
       "options": [
         "Quantum dots",
         "Organic phosphors",
@@ -1267,7 +1267,7 @@
         "Bulk quartz crystals"
       ],
       "answer": "Quantum dots",
-      "explanation_correct": "Quantum dots are nanometer-scale crystals that emit light at very precise wavelengths depending on their size, allowing for vivid color reproduction.",
+      "explanation_correct": "Quantum dots can absorb blue light and re-emit it. Their size and composition help determine the wavelengths they emit.",
       "explanation_incorrect": "The listed dyes, phosphors and bulk quartz are not the semiconductor quantum dots described; semiconductor nanocrystals can themselves be quantum dots."
     },
     {
@@ -1281,7 +1281,7 @@
         "Fused silica"
       ],
       "answer": "Aluminosilicate glass",
-      "explanation_correct": "Aluminosilicate glass contains aluminum oxide, which provides a more robust network for chemical strengthening processes like ion exchange.",
+      "explanation_correct": "Gorilla Glass is based on aluminosilicate glass. The strengthening treatment exchanges smaller ions near the surface for larger ones, creating a compressive surface layer.",
       "explanation_incorrect": "Soda-lime glass is standard window glass; borosilicate is for low thermal expansion, and fused silica is pure and difficult to manufacture.",
       "last_verified_at": "2026-06-12T14:32:02.753Z",
       "verifying_model": "google/gemini-3.1-flash-lite"
@@ -1289,7 +1289,7 @@
     {
       "id": "q_f73ffde2188047feb934a41a045cfa19",
       "subcategory": "Everyday Technology",
-      "question": "What are the rotating metal blades inside a microwave oven called, which help distribute waves in different directions?",
+      "question": "What is the rotating metal device that helps distribute microwave energy inside some ovens called?",
       "options": [
         "Mode stirrer",
         "Secondary magnetron",
@@ -1356,7 +1356,7 @@
       ],
       "answer": "1000–1500°C",
       "explanation_correct": "Carbonization in an inert atmosphere removes much of the non-carbon material and produces a carbon-rich fiber; the exact temperature range depends on the process.",
-      "explanation_incorrect": "100-300°C is the stabilization stage, while 3000°C+ is often used for subsequent graphitization, not initial carbonization."
+      "explanation_incorrect": "Stabilization occurs at a much lower temperature than high-temperature carbonization. Some fibers are subsequently heated to higher temperatures to increase the ordering of their carbon layers."
     },
     {
       "id": "q_2e215fb14017423980bfeff4db1016c3",

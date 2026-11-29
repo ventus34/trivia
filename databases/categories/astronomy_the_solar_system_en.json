@@ -49,7 +49,7 @@
         "Earth"
       ],
       "answer": "Jupiter",
-      "explanation_correct": "Jupiter rotates faster than any other planet, with its sidereal day lasting just 9 hours and 56 minutes.",
+      "explanation_correct": "Jupiter’s System III rotation period is about 9 hours and 55 minutes. Its cloud bands can rotate at different rates.",
       "explanation_incorrect": "Saturn takes about 10.7 hours, Neptune about 16 hours, and Earth 24 hours.",
       "last_verified_at": "2026-06-12T14:29:52.762Z",
       "verifying_model": "google/gemini-3.1-flash-lite"
@@ -65,7 +65,7 @@
         "Maat Mons"
       ],
       "answer": "Olympus Mons",
-      "explanation_correct": "Olympus Mons is a giant shield volcano over 21 kilometers high, making it nearly three times the height of Mount Everest.",
+      "explanation_correct": "Olympus Mons is a giant shield volcano on Mars. Its measured height depends on the reference level used.",
       "explanation_incorrect": "Arsia Mons and Pavonis Mons are smaller Martian volcanoes, while Maat Mons is on Venus.",
       "last_verified_at": "2026-06-12T14:29:52.762Z",
       "verifying_model": "google/gemini-3.1-flash-lite"
@@ -81,7 +81,7 @@
         "Callisto"
       ],
       "answer": "Io",
-      "explanation_correct": "Io has hundreds of active volcanoes due to the strong tidal forces of Jupiter and its neighboring moons.",
+      "explanation_correct": "Jupiter’s changing tidal pull flexes Io and heats its interior. An orbital resonance with Europa and Ganymede helps keep Io’s orbit slightly eccentric, sustaining that tidal heating.",
       "explanation_incorrect": "Europa has an ice crust and a subsurface ocean, Ganymede is the largest moon, and Callisto has a heavily cratered surface.",
       "last_verified_at": "2026-06-12T14:29:52.762Z",
       "verifying_model": "google/gemini-3.1-flash-lite"
@@ -141,7 +141,7 @@
         "Vega"
       ],
       "answer": "Proxima Centauri",
-      "explanation_correct": "Proxima Centauri is a red dwarf belonging to the Alpha Centauri triple star system, orbiting closest to our Sun.",
+      "explanation_correct": "Proxima Centauri is a red dwarf and the nearest member of the Alpha Centauri triple star system, approximately 4.24 light-years from Earth.",
       "explanation_incorrect": "Sirius is the brightest star of the night sky (8.6 light-years), Betelgeuse is a red supergiant, and Vega is over 25 light-years away.",
       "last_verified_at": "2026-06-12T14:29:52.762Z",
       "verifying_model": "google/gemini-3.1-flash-lite"
@@ -177,7 +177,7 @@
     {
       "id": "q_7f19dd4601f4491bb80f4f785a0004f7",
       "subcategory": "Stars and Galaxies",
-      "question": "What is the name of the dense remnant of a supernova built almost entirely of subatomic particles with no electrical charge?",
+      "question": "What type of compact stellar remnant can form in a core-collapse supernova and is composed largely of neutrons?",
       "options": [
         "Neutron star",
         "White dwarf",
@@ -213,7 +213,7 @@
         "Johannes Kepler"
       ],
       "answer": "Nicolaus Copernicus",
-      "explanation_correct": "Nicolaus Copernicus presented a mathematical heliocentric model, which launched the Scientific Revolution.",
+      "explanation_correct": "Copernicus set out a mathematical model in which Earth rotates on its axis and orbits the Sun. The book became a landmark in the history of astronomy.",
       "explanation_incorrect": "Hevelius mapped the Moon in the 17th century, Brahe collected observation data, and Kepler formulated the laws of planetary motion.",
       "last_verified_at": "2026-06-12T14:29:52.762Z",
       "verifying_model": "google/gemini-3.1-flash-lite"
@@ -284,11 +284,11 @@
         "Sputnik 1",
         "Vostok 1",
         "Explorer 1",
-        "Laika 1"
+        "Sputnik 2"
       ],
       "answer": "Sputnik 1",
       "explanation_correct": "Sputnik 1 transmitted a radio signal for 22 days, starting the Space Age and triggering the 'Sputnik crisis' in the US.",
-      "explanation_incorrect": "Vostok 1 carried Gagarin, Explorer 1 was the first US satellite, and Laika traveled in Sputnik 2.",
+      "explanation_incorrect": "Vostok 1 carried Yuri Gagarin, Explorer 1 was the first US satellite, and Sputnik 2 carried Laika.",
       "last_verified_at": "2026-06-12T14:29:52.762Z",
       "verifying_model": "google/gemini-3.1-flash-lite"
     },
@@ -303,7 +303,7 @@
         "Vladimir Komarov"
       ],
       "answer": "Yuri Gagarin",
-      "explanation_correct": "Gagarin orbited the Earth in 108 minutes on board the Vostok 1 spacecraft.",
+      "explanation_correct": "Gagarin completed one orbit of Earth aboard Vostok 1. The full flight lasted 108 minutes.",
       "explanation_incorrect": "Titov was the second human in orbit, Leonov performed the first spacewalk, and Komarov died during Soyuz 1 landing.",
       "last_verified_at": "2026-06-12T14:29:52.762Z",
       "verifying_model": "google/gemini-3.1-flash-lite"
@@ -320,14 +320,14 @@
       ],
       "answer": "Apollo 11",
       "explanation_correct": "The Lunar Module Eagle landed in the Sea of Tranquility on July 20, 1969, achieving President Kennedy's goal.",
-      "explanation_incorrect": "Apollo 8 only orbited the Moon, Apollo 13 had an explosion on the way, and Gemini 4 was an earlier test program.",
+      "explanation_incorrect": "Apollo 8 orbited the Moon without landing. Apollo 13 canceled its landing after an oxygen tank explosion, and Gemini 4 was an earlier Earth-orbit mission.",
       "last_verified_at": "2026-06-12T14:29:52.762Z",
       "verifying_model": "google/gemini-3.1-flash-lite"
     },
     {
       "id": "q_9a4cea8a183244c3bae136b4e7b5cf0a",
       "subcategory": "Space Missions",
-      "question": "Which two space probes, launched in 1977, have left the heliosphere and are exploring interstellar space?",
+      "question": "Which two probes launched in 1977 crossed the heliopause in 2012 and 2018, respectively?",
       "options": [
         "Voyager 1 and Voyager 2",
         "Pioneer 10 and Pioneer 11",
@@ -369,7 +369,7 @@
     {
       "id": "q_0a1e2079979d4f40aa0a9b0ec829dda6",
       "subcategory": "Astronomical Phenomena",
-      "question": "How many years does it take for Halley's Comet to reappear in the sky near Earth?",
+      "question": "What is the approximate average interval between successive perihelion passages of Halley’s Comet?",
       "options": [
         "75-76 years",
         "10 years",
@@ -377,7 +377,7 @@
         "400 years"
       ],
       "answer": "75-76 years",
-      "explanation_correct": "Halley's Comet is a short-period comet; its last passage was in 1986, and its next return will be in 2061.",
+      "explanation_correct": "Halley’s Comet returns to perihelion about every 76 years on average. It last passed perihelion in 1986, and the next passage is predicted for 2061.",
       "explanation_incorrect": "Other comets have periods of thousands of years, but Halley returns every 75-76 years.",
       "last_verified_at": "2026-06-12T14:29:52.762Z",
       "verifying_model": "google/gemini-3.1-flash-lite"
@@ -413,16 +413,16 @@
     {
       "id": "q_3c071b742ae7478e8cc07575abb5ebe3",
       "subcategory": "Planets and Moons",
-      "question": "What is the name of the largest impact crater on Earth's Moon, located on its far side?",
+      "question": "What is the name of the vast impact basin on the Moon’s far side that extends from near the south pole toward the crater Aitken?",
       "options": [
-        "Aitken Basin",
-        "Tycho Crater",
-        "Copernicus Crater",
-        "Mare Imbrium"
+        "South Pole–Aitken Basin",
+        "Orientale Basin",
+        "Imbrium Basin",
+        "Serenitatis Basin"
       ],
-      "answer": "Aitken Basin",
+      "answer": "South Pole–Aitken Basin",
       "explanation_correct": "The South Pole-Aitken Basin is one of the largest impact craters in the Solar System, with a diameter of about 2,500 km.",
-      "explanation_incorrect": "Tycho Crater is famous for its bright rays, Copernicus is on the near side, and Mare Imbrium is a lava-filled basin.",
+      "explanation_incorrect": "Orientale, Imbrium, and Serenitatis are separate lunar impact basins. The South Pole–Aitken Basin stretches across much of the Moon’s southern far side.",
       "last_verified_at": "2026-06-12T14:29:52.762Z",
       "verifying_model": "google/gemini-3.1-flash-lite"
     },
@@ -445,7 +445,7 @@
     {
       "id": "q_ed51933f898644429c7ef5d2d4fc232e",
       "subcategory": "Stars and Galaxies",
-      "question": "What is the name of the bright, distant object powered by a supermassive black hole, emitting extreme energy from a galactic center?",
+      "question": "What is the name for an exceptionally luminous active galactic nucleus powered by accretion onto a supermassive black hole?",
       "options": [
         "Quasar",
         "Pulsar",
@@ -453,7 +453,7 @@
         "Dwarf nova"
       ],
       "answer": "Quasar",
-      "explanation_correct": "Quasars are the most luminous objects in the universe, visible from billions of light-years away.",
+      "explanation_correct": "A quasar shines as matter accretes around a supermassive black hole. Quasars can be bright enough to outshine their host galaxies.",
       "explanation_incorrect": "Pulsars are rotating neutron stars, magnetars have extreme magnetic fields, and dwarf novae are binary stars.",
       "last_verified_at": "2026-06-12T14:29:52.762Z",
       "verifying_model": "google/gemini-3.1-flash-lite"
@@ -491,7 +491,7 @@
     {
       "id": "q_f37a784a1f2d4e7ea25fe048583577d1",
       "subcategory": "Astronomical Phenomena",
-      "question": "What is the name of the phenomenon caused by solar wind particles colliding with gases in Earth's atmosphere near the poles?",
+      "question": "What are the lights produced when charged particles excite gases in Earth’s upper atmosphere, usually near the magnetic poles?",
       "options": [
         "Auroras",
         "Zodiacal light",
@@ -499,7 +499,7 @@
         "Ball lightning"
       ],
       "answer": "Auroras",
-      "explanation_correct": "Auroras (aurora borealis and australis) occur in the thermosphere as charged particles are guided by Earth's magnetic field.",
+      "explanation_correct": "In auroras, charged particles guided by Earth’s magnetic field collide with atmospheric gases. Excited atoms and molecules emit light as they lose energy.",
       "explanation_incorrect": "Zodiacal light is sunlight scattered by dust, noctilucent clouds form in the mesosphere, and ball lightning is a rare electrical storm phenomenon.",
       "last_verified_at": "2026-06-12T14:29:52.762Z",
       "verifying_model": "google/gemini-3.1-flash-lite"
@@ -515,7 +515,7 @@
         "Neptune"
       ],
       "answer": "Saturn",
-      "explanation_correct": "Saturn's density is only 0.69 g/cm³, meaning it would float on water if a large enough body of water existed.",
+      "explanation_correct": "Saturn’s mean density is about 0.69 g/cm³, lower than that of liquid water under ordinary conditions.",
       "explanation_incorrect": "Uranus's density is 1.27 g/cm³, Jupiter's is 1.33 g/cm³, and Neptune's is 1.64 g/cm³.",
       "last_verified_at": "2026-06-12T14:29:52.762Z",
       "verifying_model": "google/gemini-3.1-flash-lite"
@@ -537,7 +537,7 @@
     {
       "id": "q_bc214b1e4fa3433db26d22850b9c113e",
       "subcategory": "Planets and Moons",
-      "question": "Which planet in the Solar System has its axis of rotation tilted by nearly 98 degrees, causing it to 'roll' on its side?",
+      "question": "Which planet has a rotation axis tilted about 98 degrees from the perpendicular to its orbital plane?",
       "options": [
         "Uranus",
         "Neptune",
@@ -545,7 +545,7 @@
         "Venus"
       ],
       "answer": "Uranus",
-      "explanation_correct": "Uranus's extreme axial tilt means its poles are located where other planets have their equators.",
+      "explanation_correct": "Uranus’s spin axis lies nearly in its orbital plane. As Uranus travels around the Sun, each pole in turn is tilted toward the Sun for an extended period.",
       "explanation_incorrect": "Neptune has a tilt of 28 degrees, Saturn 26, and Venus rotates nearly vertically (though retrograde).",
       "last_verified_at": "2026-06-12T14:29:52.762Z",
       "verifying_model": "google/gemini-3.1-flash-lite"
@@ -576,7 +576,7 @@
       ],
       "answer": "Mercury",
       "explanation_correct": "Mercury has a thin exosphere rather than a substantial atmosphere; its surface experiences extreme temperature swings between sunlight and darkness.",
-      "explanation_incorrect": "Venus has a thick atmosphere and uniform temperature, Mars is much colder, and Earth has a moderate climate."
+      "explanation_incorrect": "Venus has a dense atmosphere and a hot surface. Mars and Earth orbit farther from the Sun than Mercury does."
     },
     {
       "id": "q_a7de6ba52b384999af3093a265f40d5b",
@@ -605,7 +605,7 @@
         "Ton 618"
       ],
       "answer": "Sagittarius A*",
-      "explanation_correct": "Sagittarius A* has a mass of about 4 million Suns, and its event horizon environment was imaged by the Event Horizon Telescope in 2022.",
+      "explanation_correct": "Sagittarius A* has a mass of about four million Suns. The Event Horizon Telescope collaboration published its image of the region around the black hole in 2022.",
       "explanation_incorrect": "M87* was the first black hole to be imaged (in galaxy M87), Cygnus X-1 is a stellar-mass black hole, and Ton 618 is a massive quasar.",
       "last_verified_at": "2026-06-12T14:29:52.762Z",
       "verifying_model": "google/gemini-3.1-flash-lite"
@@ -697,7 +697,7 @@
     {
       "id": "q_ee625fc0d8744020bd6973e6fe5f27f5",
       "subcategory": "History of Astronomy",
-      "question": "Which female astronomer first discovered pulsars in 1967, although the Nobel Prize went to her advisor?",
+      "question": "Which astronomer identified the signal of the first known pulsar in radio telescope data in 1967?",
       "options": [
         "Jocelyn Bell Burnell",
         "Vera Rubin",
@@ -705,7 +705,7 @@
         "Annie Jump Cannon"
       ],
       "answer": "Jocelyn Bell Burnell",
-      "explanation_correct": "Jocelyn Bell noticed a repeating radio signal every 1.33 seconds, which was initially designated LGM-1 (Little Green Men).",
+      "explanation_correct": "Jocelyn Bell Burnell identified a signal that repeated about every 1.33 seconds. Antony Hewish and Martin Ryle shared the 1974 Nobel Prize in Physics.",
       "explanation_incorrect": "Rubin’s galaxy-rotation studies provided strong evidence for dark matter; Leavitt studied Cepheids and Cannon classified stellar spectra."
     },
     {
@@ -733,7 +733,7 @@
         "Cassini"
       ],
       "answer": "New Horizons",
-      "explanation_correct": "New Horizons sent back spectacular images of Pluto, revealing its heart-shaped nitrogen ice plain (Tombaugh Regio).",
+      "explanation_correct": "New Horizons photographed Pluto’s heart-shaped Tombaugh Regio. Its western lobe contains Sputnik Planitia, a broad plain rich in nitrogen ice.",
       "explanation_incorrect": "Voyager 2 flew by Neptune, Dawn studied Ceres and Vesta, and Cassini orbited Saturn.",
       "last_verified_at": "2026-06-12T14:29:52.762Z",
       "verifying_model": "google/gemini-3.1-flash-lite"
@@ -749,7 +749,7 @@
         "Stardust"
       ],
       "answer": "Rosetta",
-      "explanation_correct": "The Rosetta spacecraft orbited the comet for over two years, studying its gas and dust activity.",
+      "explanation_correct": "Rosetta arrived at the comet in 2014, deployed the Philae lander, and studied the comet’s gas and dust activity until the mission ended in 2016.",
       "explanation_incorrect": "Giotto studied Halley in 1986, Deep Impact launched an impactor at Tempel 1, and Stardust collected comet dust.",
       "last_verified_at": "2026-06-12T14:29:52.762Z",
       "verifying_model": "google/gemini-3.1-flash-lite"
@@ -757,7 +757,7 @@
     {
       "id": "q_59d9fd1c03184b6c8ff234620b38dec2",
       "subcategory": "Space Missions",
-      "question": "Which American probe studied Saturn from 2004 to 2017, releasing the Huygens lander onto Titan?",
+      "question": "Which orbiter studied Saturn from 2004 to 2017 and carried the Huygens lander to the Saturn system?",
       "options": [
         "Cassini",
         "Galileo",
@@ -765,15 +765,15 @@
         "Pioneer 11"
       ],
       "answer": "Cassini",
-      "explanation_correct": "The Cassini-Huygens mission was a joint NASA-ESA venture, ending with a plunge into Saturn's atmosphere.",
-      "explanation_incorrect": "Galileo studied Jupiter in the 90s, Juno orbits Jupiter now, and Pioneer 11 only made a flyby.",
+      "explanation_correct": "NASA, ESA, and the Italian Space Agency collaborated on Cassini–Huygens. The Huygens probe landed on Titan in 2005, and the Cassini orbiter entered Saturn’s atmosphere at the end of its mission.",
+      "explanation_incorrect": "Galileo and Juno were sent to orbit Jupiter. Pioneer 11 flew past Saturn without entering orbit.",
       "last_verified_at": "2026-06-12T14:29:52.762Z",
       "verifying_model": "google/gemini-3.1-flash-lite"
     },
     {
       "id": "q_40ea58ce359a4dc582ae8f51619cf3d8",
       "subcategory": "Space Missions",
-      "question": "What is the name of the American rover that landed in Jezero Crater on Mars in 2021 alongside the Ingenuity helicopter?",
+      "question": "Which Mars rover carried the Ingenuity helicopter when it landed in Jezero Crater in 2021?",
       "options": [
         "Perseverance",
         "Curiosity",
@@ -781,7 +781,7 @@
         "Spirit"
       ],
       "answer": "Perseverance",
-      "explanation_correct": "Perseverance searches for signs of ancient microbial life and caches Martian soil samples for future retrieval.",
+      "explanation_correct": "Perseverance carried Ingenuity beneath its chassis during landing. The rover studies evidence of ancient habitable environments and collects samples including rock cores.",
       "explanation_incorrect": "Curiosity landed in Gale Crater in 2012. Opportunity and Spirit launched in 2003 and landed in 2004."
     },
     {
@@ -893,7 +893,7 @@
     {
       "id": "q_2d9f9fe4d7c9407fa5ee6e8ef8cf1cec",
       "subcategory": "Planets and Moons",
-      "question": "Which body in the Solar System has the most prominent and extensive ring system, first observed by Galileo?",
+      "question": "Which planet has broad, bright rings that Galileo first observed telescopically in 1610?",
       "options": [
         "Saturn",
         "Jupiter",
@@ -901,7 +901,7 @@
         "Neptune"
       ],
       "answer": "Saturn",
-      "explanation_correct": "Saturn's rings are 99% water ice with minor dust, extending thousands of kilometers while being only about 10 meters thick.",
+      "explanation_correct": "Saturn’s main rings consist predominantly of water ice. They extend tens of thousands of kilometers radially and form a thin disk.",
       "explanation_incorrect": "Jupiter, Uranus, and Neptune also have rings, but they are very dark and faint.",
       "last_verified_at": "2026-06-12T14:29:52.763Z",
       "verifying_model": "google/gemini-3.1-flash-lite"
@@ -909,7 +909,7 @@
     {
       "id": "q_fdd1a216759b4bfc891e611406ed5692",
       "subcategory": "Planets and Moons",
-      "question": "Which moon of Uranus has the most extreme surface topography with canyons up to 20 km deep, looking like a jigsaw puzzle?",
+      "question": "Which moon of Uranus has a large cliff known as Verona Rupes?",
       "options": [
         "Miranda",
         "Ariel",
@@ -937,7 +937,7 @@
     {
       "id": "q_9c16845425364f29b3a70c0c1d024743",
       "subcategory": "Planets and Moons",
-      "question": "What is the largest dwarf planet in the asteroid belt, first discovered in 1801?",
+      "question": "Which object, discovered in 1801, is the largest body in the main asteroid belt and is classified as a dwarf planet?",
       "options": [
         "Ceres",
         "Vesta",
@@ -946,7 +946,7 @@
       ],
       "answer": "Ceres",
       "explanation_correct": "Ceres contains roughly a quarter to a third of the asteroid belt’s mass and is classified as a dwarf planet. Vesta also has a broadly rounded shape but is not classified as a dwarf planet.",
-      "explanation_incorrect": "Vesta and Pallas are irregular asteroids, and Hygiea is the fourth-largest asteroid."
+      "explanation_incorrect": "Vesta, Pallas, and Hygiea are smaller main-belt asteroids. None is officially classified as a dwarf planet."
     },
     {
       "id": "q_3ff39dd2141e48f3bb1c60e93a8f7254",
@@ -1009,7 +1009,7 @@
     {
       "id": "q_a5f49821f9dc4edcb0a53eeb2a0ac468",
       "subcategory": "Stars and Galaxies",
-      "question": "Which blue supergiant, the brightest star in Orion, marks the left foot of the hunter?",
+      "question": "Which blue supergiant in Orion is designated Beta Orionis?",
       "options": [
         "Rigel",
         "Betelgeuse",
@@ -1017,7 +1017,7 @@
         "Saiph"
       ],
       "answer": "Rigel",
-      "explanation_correct": "Rigel is a multiple star system whose main component emits 120,000 times more light than the Sun.",
+      "explanation_correct": "Rigel is a multiple star system. Its dominant component, Rigel A, is a luminous blue supergiant.",
       "explanation_incorrect": "Betelgeuse is a red supergiant, Bellatrix a blue giant (left shoulder), and Saiph the right knee of Orion.",
       "last_verified_at": "2026-06-12T14:29:52.763Z",
       "verifying_model": "google/gemini-3.1-flash-lite"
@@ -1025,7 +1025,7 @@
     {
       "id": "q_3c856bcdefcf4d18a1fcc880fa057d1f",
       "subcategory": "Stars and Galaxies",
-      "question": "Which brightest star in Scorpius is often confused with Mars due to its red color?",
+      "question": "What is the brightest star in Scorpius, whose reddish color is reflected in a Greek name meaning “rival of Ares”?",
       "options": [
         "Antares",
         "Aldebaran",
@@ -1033,7 +1033,7 @@
         "Arcturus"
       ],
       "answer": "Antares",
-      "explanation_correct": "The name Antares comes from Greek, meaning 'rival of Ares' (rival of Mars) due to its similar color and brightness.",
+      "explanation_correct": "Antares is a red supergiant. Ares was the Greek counterpart of Mars, which also appears reddish in the night sky.",
       "explanation_incorrect": "Aldebaran is in Taurus, Betelgeuse in Orion, and Arcturus in Boötes.",
       "last_verified_at": "2026-06-12T14:29:52.763Z",
       "verifying_model": "google/gemini-3.1-flash-lite"
@@ -1055,7 +1055,7 @@
     {
       "id": "q_9295405c4f134d9b9f2e7fd89314245b",
       "subcategory": "Stars and Galaxies",
-      "question": "What is the name of the prominent globular cluster in Hercules, containing hundreds of thousands of old stars?",
+      "question": "Which globular cluster was the target of the 1974 Arecibo message?",
       "options": [
         "M13",
         "M45",
@@ -1063,7 +1063,7 @@
         "M1"
       ],
       "answer": "M13",
-      "explanation_correct": "In 1974, the Arecibo message was beamed towards M13 to contact potential extraterrestrial civilizations.",
+      "explanation_correct": "The Arecibo Observatory transmitted a coded radio message toward the globular cluster M13 in 1974 as part of a demonstration of its upgraded radio telescope.",
       "explanation_incorrect": "M45 is the Pleiades open cluster, M51 is the Whirlpool Galaxy, and M1 is the Crab Nebula.",
       "last_verified_at": "2026-06-12T14:29:52.763Z",
       "verifying_model": "google/gemini-3.1-flash-lite"
@@ -1131,7 +1131,7 @@
     {
       "id": "q_d64ae89c67684f468f28c06586917da7",
       "subcategory": "History of Astronomy",
-      "question": "Which Danish astronomer in the 16th century made highly precise observations without a telescope and lost his nose in a duel?",
+      "question": "Which Danish astronomer made precise pre-telescopic measurements of stars and planets from the observatory of Uraniborg?",
       "options": [
         "Tycho Brahe",
         "Johannes Kepler",
@@ -1140,7 +1140,7 @@
       ],
       "answer": "Tycho Brahe",
       "explanation_correct": "Brahe built the Uraniborg observatory, and his data allowed Kepler to discover the laws of planetary motion.",
-      "explanation_incorrect": "Kepler was his assistant, Rømer measured the speed of light, and Snell formulated the law of refraction.",
+      "explanation_incorrect": "Kepler used Brahe’s observations. Rømer showed that light travels at a finite speed, and Snell formulated the law of refraction.",
       "last_verified_at": "2026-06-12T14:29:54.405Z",
       "verifying_model": "google/gemini-3.1-flash-lite"
     },
@@ -1155,7 +1155,7 @@
         "Giovanni Cassini"
       ],
       "answer": "Ole Rømer",
-      "explanation_correct": "Rømer noticed that the time between Io's eclipses changed depending on the distance between Earth and Jupiter.",
+      "explanation_correct": "Rømer found that Io’s eclipses appeared later than predicted as Earth moved away from Jupiter, and earlier as it moved closer. He explained the difference by the time light took to travel the changing distance.",
       "explanation_incorrect": "Brahe lived earlier, Huygens supported his wave theory, and Cassini initially rejected Rømer's discovery.",
       "last_verified_at": "2026-06-12T14:29:54.405Z",
       "verifying_model": "google/gemini-3.1-flash-lite"
@@ -1209,7 +1209,7 @@
     {
       "id": "q_131740dce88f4b26bd58448cd534db12",
       "subcategory": "Space Missions",
-      "question": "What was the name of the Soviet space station launched in 1986, the first multi-modular station?",
+      "question": "Which Soviet space station began with a core module launched in 1986 and expanded as new modules were added in orbit?",
       "options": [
         "Mir",
         "Salyut 7",
@@ -1241,7 +1241,7 @@
     {
       "id": "q_3e9474130b2b40189ab83e3d969af227",
       "subcategory": "Space Missions",
-      "question": "Which private space company founded by Elon Musk in 2002 created the reusable Falcon 9 rocket?",
+      "question": "Which company developed Falcon 9, a launch vehicle whose first stage can land and fly again?",
       "options": [
         "SpaceX",
         "Blue Origin",
@@ -1279,7 +1279,7 @@
         "Libration"
       ],
       "answer": "Retrograde motion",
-      "explanation_correct": "Retrograde motion makes a planet look like it is drawing a loop, which was difficult to explain in geocentrism.",
+      "explanation_correct": "As Earth overtakes a slower outer planet, the changing line of sight can make that planet appear to move backward against the background stars for a time.",
       "explanation_incorrect": "Precession is the slow movement of Earth's axis, nutation is a small wobble of that axis, and libration is a lunar wobble.",
       "last_verified_at": "2026-06-12T14:29:54.405Z",
       "verifying_model": "google/gemini-3.1-flash-lite"
@@ -1303,7 +1303,7 @@
     {
       "id": "q_c7ef721c07d04b739efba1bb4a06c163",
       "subcategory": "Astronomical Phenomena",
-      "question": "What is the term for the small, periodic wobbles in Earth's axis with an 18.6-year cycle, superimposed on precession?",
+      "question": "What is the term for the periodic changes in the orientation of Earth’s spin axis superimposed on precession, the largest of which has an 18.6-year period?",
       "options": [
         "Nutation",
         "Precession",
@@ -1342,7 +1342,7 @@
       ],
       "answer": "Herschel",
       "explanation_correct": "The Herschel crater is 130 km wide, representing about a third of Mimas's total diameter.",
-      "explanation_incorrect": "Cassini and Huygens are craters on Mars or the Moon, and Tycho is a prominent lunar crater.",
+      "explanation_incorrect": "Herschel is the large impact crater that gives Mimas its distinctive appearance. Tycho, by comparison, is a prominent crater on Earth’s Moon.",
       "last_verified_at": "2026-06-12T14:29:54.405Z",
       "verifying_model": "google/gemini-3.1-flash-lite"
     },
@@ -1371,7 +1371,7 @@
         "Jupiter"
       ],
       "answer": "Earth",
-      "explanation_correct": "Earth is the densest planet, largely due to its large metallic iron-nickel core.",
+      "explanation_correct": "Earth’s mean density reflects both its composition, including its iron-rich core, and the compression of its interior under gravity.",
       "explanation_incorrect": "Mercury's density is 5.42 g/cm³, Venus's is 5.24 g/cm³, and Jupiter's is 1.33 g/cm³.",
       "last_verified_at": "2026-06-12T14:29:54.405Z",
       "verifying_model": "google/gemini-3.1-flash-lite"
@@ -1435,7 +1435,7 @@
     {
       "id": "q_dcd946902be54185bf8f77553ef278b4",
       "subcategory": "Stars and Galaxies",
-      "question": "What is the term for an active galaxy whose relativistic jet is pointed directly towards Earth?",
+      "question": "What is the term for an active galactic nucleus viewed nearly along the axis of its relativistic jet?",
       "options": [
         "Blazar",
         "Globular cluster",
@@ -1449,7 +1449,7 @@
     {
       "id": "q_75fbd4bd996147ff848e72174b5fa21a",
       "subcategory": "Stars and Galaxies",
-      "question": "What is the maximum mass limit for a stable white dwarf, equal to about 1.44 solar masses?",
+      "question": "What is the approximate upper mass limit, around 1.4 solar masses, for a nonrotating white dwarf supported by electron degeneracy pressure?",
       "options": [
         "Chandrasekhar limit",
         "Tolman-Oppenheimer-Volkoff limit",
@@ -1457,7 +1457,7 @@
         "Event horizon"
       ],
       "answer": "Chandrasekhar limit",
-      "explanation_correct": "The Chandrasekhar limit is set by electron degeneracy pressure, which cannot balance gravity above 1.44 solar masses.",
+      "explanation_correct": "The Chandrasekhar limit gives the maximum mass that electron degeneracy pressure can support in an idealized nonrotating white dwarf. Its precise value depends on the star’s composition and other assumptions.",
       "explanation_incorrect": "The TOV limit concerns nonrotating neutron stars and depends on the equation of state; the Roche limit concerns tides, and the event horizon bounds a black hole."
     },
     {
@@ -1527,7 +1527,7 @@
         "Supernova remnant"
       ],
       "answer": "Bok globule",
-      "explanation_correct": "Bok globules are dense, cold clouds where protostellar systems form.",
+      "explanation_correct": "Bok globules are small, dense clouds of cold gas and dust. They can appear as dark patches against a bright background, and some contain protostars.",
       "explanation_incorrect": "An H II region contains ionized hydrogen; an open cluster is a group of stars, and a supernova remnant is expanding debris. A Bok globule is a type of dark nebula."
     },
     {
@@ -1593,7 +1593,7 @@
     {
       "id": "q_5d4f9206492c4081bc10b27873a97010",
       "subcategory": "History of Astronomy",
-      "question": "Which astronomer formulated the equation in 1961 to estimate the number of active technological civilizations in the Milky Way?",
+      "question": "Who presented an equation in 1961 for estimating the number of civilizations in the Milky Way that might be detectable through communication signals?",
       "options": [
         "Frank Drake",
         "Carl Sagan",
@@ -1601,7 +1601,7 @@
         "Freeman Dyson"
       ],
       "answer": "Frank Drake",
-      "explanation_correct": "The Drake Equation estimates factors like star formation rate, planetary systems, and civilization lifespans.",
+      "explanation_correct": "The Drake equation combines factors such as star formation, the prevalence of planetary systems, and the duration of a civilization’s detectable emissions.",
       "explanation_incorrect": "Sagan popularized SETI, Fermi formulated the paradox 'Where is everybody?', and Dyson described megastructures.",
       "last_verified_at": "2026-06-12T14:29:54.406Z",
       "verifying_model": "google/gemini-3.1-flash-lite"
@@ -1617,8 +1617,8 @@
         "Frank Drake"
       ],
       "answer": "Enrico Fermi",
-      "explanation_correct": "The Fermi Paradox highlights the contradiction between high estimates of alien life and the complete lack of evidence.",
-      "explanation_incorrect": "Einstein did not research this, Feynman was a quantum physicist, and Drake formulated the estimation equation.",
+      "explanation_correct": "The Fermi paradox asks why we have no confirmed evidence of extraterrestrial civilizations if assumptions about their abundance and detectability suggest we might expect to find them.",
+      "explanation_incorrect": "Drake developed an equation for estimating the number of detectable civilizations. The question “Where is everybody?” is associated with Fermi.",
       "last_verified_at": "2026-06-12T14:29:54.406Z",
       "verifying_model": "google/gemini-3.1-flash-lite"
     },
@@ -1669,7 +1669,7 @@
     {
       "id": "q_89b09abc56534c98bef6f0543325f6a1",
       "subcategory": "Space Missions",
-      "question": "What is the first uncrewed mission of NASA's program that orbited the Moon in November 2022 to test the Orion capsule?",
+      "question": "What was the name of NASA’s 2022 uncrewed test flight that sent the Orion spacecraft into orbit around the Moon?",
       "options": [
         "Artemis I",
         "Apollo 17",
@@ -1678,7 +1678,7 @@
       ],
       "answer": "Artemis I",
       "explanation_correct": "Artemis I used the SLS rocket and paved the way for human return flights to the Moon.",
-      "explanation_incorrect": "Apollo 17 was the last Moon landing (1972), Constellation was cancelled, and SLS-1 is the rocket name.",
+      "explanation_incorrect": "Apollo 17 was a crewed lunar landing mission in 1972, Constellation was a canceled program, and the launch vehicle for Orion was the Space Launch System (SLS).",
       "last_verified_at": "2026-06-12T14:29:54.406Z",
       "verifying_model": "google/gemini-3.1-flash-lite"
     },
@@ -1693,7 +1693,7 @@
         "Juno"
       ],
       "answer": "Dawn",
-      "explanation_correct": "The Dawn spacecraft had previously orbited the asteroid Vesta, making it the first probe to orbit two separate extraterrestrial bodies.",
+      "explanation_correct": "Dawn orbited Vesta before reaching Ceres in March 2015. It was the first spacecraft to orbit two different destinations beyond the Earth–Moon system.",
       "explanation_incorrect": "New Horizons studied Pluto, Cassini studied Saturn, and Juno studies Jupiter.",
       "last_verified_at": "2026-06-12T14:29:54.406Z",
       "verifying_model": "google/gemini-3.1-flash-lite"
@@ -1709,7 +1709,7 @@
         "Stellar parallax"
       ],
       "answer": "Gravitational lensing",
-      "explanation_correct": "Gravitational lensing acts as a natural cosmic magnifying glass, allowing astronomers to see the oldest structures in the universe.",
+      "explanation_correct": "Gravity bends light from a background source as it passes a foreground mass. With near alignment, the distorted image can form an Einstein ring.",
       "explanation_incorrect": "Redshift and Doppler shift alter observed wavelengths, while stellar parallax is an apparent positional shift. Microlensing is a type of gravitational lensing."
     },
     {
@@ -1771,7 +1771,7 @@
         "Umbriel"
       ],
       "answer": "Oberon",
-      "explanation_correct": "Oberon orbits near the edge of Uranus's magnetosphere and is covered with dark space dust.",
+      "explanation_correct": "Oberon is the outermost of Uranus’s five major moons. Voyager 2 images show a heavily cratered surface with patches of dark material.",
       "explanation_incorrect": "Titania orbits closer and is the largest, and Ariel and Umbriel were discovered in the 19th century.",
       "last_verified_at": "2026-06-12T14:29:54.406Z",
       "verifying_model": "google/gemini-3.1-flash-lite"
@@ -1802,12 +1802,12 @@
       ],
       "answer": "Sedna",
       "explanation_correct": "Sedna follows a highly eccentric orbit, coming to roughly 76 AU from the Sun and traveling hundreds of AU away. Its orbital estimates and distance ranking can change as observations improve.",
-      "explanation_incorrect": "Eris orbits closer (97 AU at aphelion), Gonggong is a smaller dwarf planet, and Orcus is in resonance with Neptune."
+      "explanation_incorrect": "Eris, Gonggong, and Orcus also orbit beyond Neptune. The roughly 11,000-year period and highly elongated orbit described here are characteristic of Sedna."
     },
     {
       "id": "q_d6545217d278476c99aec6f9ea09b2a6",
       "subcategory": "Planets and Moons",
-      "question": "What is the name of Pluto's largest moon, forming a binary system with it?",
+      "question": "What is the name of Pluto’s largest moon, which is mutually tidally locked with Pluto?",
       "options": [
         "Charon",
         "Styx",
@@ -1823,7 +1823,7 @@
     {
       "id": "q_0a2260896be240cebd454a0067a6b8ef",
       "subcategory": "Stars and Galaxies",
-      "question": "What are the most common stars in the universe, characterized by low mass, low temperature, and lifespans of trillions of years?",
+      "question": "Which common, cool main-sequence stars have such low masses that the lightest among them are predicted to live for trillions of years?",
       "options": [
         "Red dwarfs",
         "Brown dwarfs",
@@ -1831,7 +1831,7 @@
         "White dwarfs"
       ],
       "answer": "Red dwarfs",
-      "explanation_correct": "Red dwarfs make up about 75% of the stars in our Galaxy, fusing hydrogen so slowly they haven't left the main sequence yet.",
+      "explanation_correct": "Red dwarfs consume their hydrogen slowly. Models predict that the least massive red dwarfs can remain on the main sequence far longer than the current age of the universe.",
       "explanation_incorrect": "Brown dwarfs are substellar, yellow dwarfs (like the Sun) live 10 billion years, and white dwarfs are dead remnants.",
       "last_verified_at": "2026-06-12T14:29:54.406Z",
       "verifying_model": "google/gemini-3.1-flash-lite"
@@ -1869,7 +1869,7 @@
     {
       "id": "q_a6076d0fb302485f872a91c4e412a893",
       "subcategory": "Stars and Galaxies",
-      "question": "Which blue star in Lyra was the first star other than the Sun to be photographed and serves as a baseline zero for magnitude?",
+      "question": "Which bright star in Lyra forms one vertex of the Summer Triangle and serves as a photometric reference?",
       "options": [
         "Vega",
         "Sirius",
@@ -1877,7 +1877,7 @@
         "Deneb"
       ],
       "answer": "Vega",
-      "explanation_correct": "Vega was the zero point of the classic UBV photometric system and belongs to the Summer Triangle.",
+      "explanation_correct": "Vega is the brightest star in Lyra. Vega-based photometric systems use its brightness as a reference.",
       "explanation_incorrect": "Sirius lies in the southern sky, and Altair and Deneb are the other vertices of the Summer Triangle.",
       "last_verified_at": "2026-06-12T14:29:54.406Z",
       "verifying_model": "google/gemini-3.1-flash-lite"
@@ -1917,7 +1917,7 @@
     {
       "id": "q_0a3dda59e68141dc8e7f158a913804af",
       "subcategory": "Stars and Galaxies",
-      "question": "Which bright star in Aquila, the lowest vertex of the Summer Triangle, is known for its rapid rotation flattening its poles?",
+      "question": "Which bright star in Aquila forms part of the Summer Triangle and is visibly flattened by rapid rotation?",
       "options": [
         "Altair",
         "Deneb",
@@ -1925,7 +1925,7 @@
         "Fomalhaut"
       ],
       "answer": "Altair",
-      "explanation_correct": "Altair rotates so fast (once every 9 hours) that its equatorial diameter is 20% wider than its polar diameter.",
+      "explanation_correct": "Altair forms the Summer Triangle with Vega and Deneb. Its rapid rotation gives it a larger diameter at the equator than at the poles.",
       "explanation_incorrect": "Vega is also a rapid rotator; Deneb is in Cygnus and Fomalhaut in Piscis Austrinus. Altair is the bright Aquila vertex of the Summer Triangle."
     },
     {
@@ -1969,7 +1969,7 @@
         "Superior mirage"
       ],
       "answer": "Sundogs",
-      "explanation_correct": "Sundogs (parhelia) occur when light refracts through flat, hexagonal ice crystals drifting horizontally in the air.",
+      "explanation_correct": "Sundogs, or parhelia, form when sunlight refracts through flat, hexagonal ice crystals whose broad faces are mostly horizontal.",
       "explanation_incorrect": "Light pillars are vertical bands of light, a green flash is seen at sunset, and a mirage is temperature-induced."
     },
     {
@@ -2305,7 +2305,7 @@
         "They must have rings to transit"
       ],
       "answer": "The planet’s orbit may be misaligned with the observer’s line of sight",
-      "explanation_correct": "A transit is visible only when orbital geometry places the planet in front of the star from the observer’s perspective.",
+      "explanation_correct": "The orbit must be viewed nearly edge-on. If the plane is tilted too far from the line of sight, the planet appears to pass above or below the star’s disk.",
       "explanation_incorrect": "A planet does not need rings or to stop moving during a transit, and orbiting a star does not prevent a transit."
     },
     {
@@ -2403,7 +2403,7 @@
         "Vera Rubin"
       ],
       "answer": "Henrietta Swan Leavitt",
-      "explanation_correct": "Leavitt identified the relationship between a Cepheid’s pulsation period and luminosity, making these stars valuable distance indicators.",
+      "explanation_correct": "Henrietta Swan Leavitt found that Cepheids in the Small Magellanic Cloud with longer periods appeared brighter. Because the stars are at roughly the same distance from Earth, the result showed a relationship between period and intrinsic brightness.",
       "explanation_incorrect": "Bell Burnell discovered pulsars, Cannon classified stellar spectra, and Rubin studied galactic rotation."
     },
     {
@@ -2423,7 +2423,7 @@
     {
       "id": "q_92b6471a8e734324ae3361cad40e874f",
       "subcategory": "Stars and Galaxies",
-      "question": "What orientation-related effect can make a blazar appear especially bright and rapidly variable?",
+      "question": "How is a blazar’s jet oriented relative to Earth, causing relativistic beaming to boost its apparent brightness?",
       "options": [
         "Its relativistic jet points close to our line of sight",
         "Its jet lies exactly in the plane of the sky",
@@ -2577,7 +2577,7 @@
     {
       "id": "q_17331a1ed3854b6a93ed4bf94e338b0e",
       "subcategory": "Space Missions",
-      "question": "Which NASA space telescope monitored a field of stars for small brightness dips to discover exoplanets?",
+      "question": "Which NASA telescope spent its original four-year survey monitoring a single star field in the direction of Cygnus and Lyra for planetary transits?",
       "options": [
         "COBE",
         "Kepler",
@@ -2585,7 +2585,7 @@
         "Compton Gamma Ray Observatory"
       ],
       "answer": "Kepler",
-      "explanation_correct": "Kepler monitored many stars for transits, which produce slight periodic dips in brightness.",
+      "explanation_correct": "Kepler monitored the brightness of stars in a fixed field during its original mission. Repeated dips could indicate a planet passing in front of its star.",
       "explanation_incorrect": "Chandra studies X-rays, Compton studied gamma rays, and COBE mapped cosmic background radiation."
     },
     {
@@ -2605,7 +2605,7 @@
     {
       "id": "q_840670f693064d47af65756319a09f5a",
       "subcategory": "Space Missions",
-      "question": "How did ESA’s Huygens probe slow its descent through Titan’s atmosphere in 2005?",
+      "question": "What did ESA’s Huygens probe deploy after atmospheric entry to slow its descent to Titan’s surface?",
       "options": [
         "It used wings for a sustained gliding descent",
         "It remained in orbit rather than descending",
@@ -2613,7 +2613,7 @@
         "It deployed parachutes"
       ],
       "answer": "It deployed parachutes",
-      "explanation_correct": "Huygens deployed parachutes during its descent and transmitted measurements of Titan’s atmosphere.",
+      "explanation_correct": "A heat shield protected Huygens during entry. The probe then used a sequence of parachutes to slow and control its descent.",
       "explanation_incorrect": "Huygens separated from Cassini, entered Titan’s atmosphere and used parachutes; it did not remain in orbit or glide on wings."
     },
     {
@@ -2767,7 +2767,7 @@
         "The time light takes to travel from the Sun to Earth"
       ],
       "answer": "The distance light travels in vacuum in one year",
-      "explanation_correct": "A light-year is a unit of distance, defined by the distance light travels in vacuum in a year.",
+      "explanation_correct": "A light-year is the distance light travels in vacuum in one Julian year of 365.25 days, about 9.46 trillion kilometers.",
       "explanation_incorrect": "An astronomical unit is approximately Earth’s average distance from the Sun; neither a day’s light-travel distance nor a travel time is a light-year."
     },
     {

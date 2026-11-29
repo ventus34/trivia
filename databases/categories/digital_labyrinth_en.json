@@ -80,7 +80,7 @@
       ],
       "answer": "Backrooms",
       "explanation_correct": "The Backrooms are an internet horror concept about endless liminal spaces. The myth grew from online creepypasta and collaborative storytelling.",
-      "explanation_incorrect": "The other options are also internet myths or horror legends, but they are not the endless maze-like setting described here.",
+      "explanation_incorrect": "Slenderman is a fictional figure, Candle Cove is a story about a disturbing television show, and Polybius is a legend about a mysterious arcade game.",
       "last_verified_at": "2026-06-12T14:34:39.407Z",
       "verifying_model": "google/gemini-3.1-flash-lite"
     },
@@ -177,7 +177,7 @@
     {
       "id": "q_49870d6e305848adbb095ee9433e1d4b",
       "subcategory": "Robotics",
-      "question": "Which term names a technique for mapping an environment while moving through it?",
+      "question": "Which robotics technique builds a map of an environment while estimating the robot’s position within that map?",
       "options": [
         "SLAM",
         "PID control",
@@ -195,14 +195,14 @@
       "subcategory": "Cinema",
       "question": "Which film follows programmer Kevin Flynn into a computer world where programs compete in deadly games?",
       "options": [
-        "Tron",
         "Blade Runner",
         "The Matrix",
-        "Neuromancer"
+        "Tron",
+        "WarGames"
       ],
       "answer": "Tron",
       "explanation_correct": "In Tron, Kevin Flynn is transported into a computer world and encounters programs controlled by the Master Control Program.",
-      "explanation_incorrect": "The other works also feature science-fiction settings, but Kevin Flynn is the protagonist of Tron."
+      "explanation_incorrect": "Blade Runner follows a hunter of replicants, The Matrix follows Neo, and WarGames follows a teenager who accesses a military computer."
     },
     {
       "id": "q_74a0e19fe60f4c23bd8b59e086abee79",
@@ -359,7 +359,7 @@
     {
       "id": "q_b6a5218834d548c4af9e44d0132bd47e",
       "subcategory": "Virtual Reality",
-      "question": "Which novel by Neal Stephenson is often cited for popularizing a fully immersive digital environment?",
+      "question": "Which Neal Stephenson novel depicts an immersive shared virtual world called the Metaverse?",
       "options": [
         "Snow Crash",
         "Neuromancer",
@@ -399,22 +399,22 @@
         "Floyd-Warshall"
       ],
       "answer": "Kruskal",
-      "explanation_correct": "Kruskal's algorithm can be adapted to carve mazes by selecting edges without creating cycles. This produces a perfect maze when applied to a grid of cells.",
+      "explanation_correct": "A maze generator can process the walls of a connected grid in random order, removing a wall when it joins two previously separate groups of cells. When all cells are connected, the passages form a spanning tree with exactly one path between each pair of cells.",
       "explanation_incorrect": "Prim's algorithm can also generate mazes using a spanning tree, but it grows a single tree from a starting vertex. Dijkstra and Floyd-Warshall address shortest paths."
     },
     {
       "id": "q_057a3c8017d847b7a6d6d80191560731",
       "subcategory": "Ancient Myth",
-      "question": "In Greek mythology, who is said to have constructed the labyrinth for King Minos?",
+      "question": "In Greek mythology, who gave Theseus the thread he used to find his way out of the Labyrinth?",
       "options": [
-        "Daedalus",
         "Hermes",
-        "Hephaestus",
-        "Perseus"
+        "Ariadne",
+        "Perseus",
+        "Minos"
       ],
-      "answer": "Daedalus",
-      "explanation_correct": "Daedalus is the mythic inventor and craftsman who built the labyrinth for Minos. The story is central to the Cretan labyrinth tradition.",
-      "explanation_incorrect": "The other choices are mythological figures, but they are not the labyrinth's builder in the tradition referenced here.",
+      "answer": "Ariadne",
+      "explanation_correct": "Ariadne gave Theseus a thread that let him retrace his route after facing the Minotaur.",
+      "explanation_incorrect": "Minos was king of Crete. Hermes and Perseus are associated with other episodes of Greek mythology.",
       "last_verified_at": "2026-06-12T14:34:39.408Z",
       "verifying_model": "google/gemini-3.1-flash-lite"
     },
@@ -527,16 +527,16 @@
     {
       "id": "q_77a2bece8b644f2e88f4be93eb2786a9",
       "subcategory": "Web Design",
-      "question": "What is the specific name of the UI element consisting of three horizontal lines, often used to toggle a sidebar?",
+      "question": "Which common UI icon consists of three vertically stacked dots and often opens a menu of additional actions?",
       "options": [
         "tab icon",
-        "hamburger icon",
         "search icon",
-        "close icon"
+        "close icon",
+        "vertical ellipsis"
       ],
-      "answer": "hamburger icon",
-      "explanation_correct": "The hamburger icon is a common name for the menu button that looks like a stack of three lines.",
-      "explanation_incorrect": "Other icons refer to different functionalities like searching, closing a window, or switching tabs.",
+      "answer": "vertical ellipsis",
+      "explanation_correct": "A vertical ellipsis is a stack of three dots commonly used for a menu of additional actions.",
+      "explanation_incorrect": "Search is usually represented by a magnifying glass, and closing a panel is often represented by an X.",
       "last_verified_at": "2026-06-12T14:34:39.409Z",
       "verifying_model": "google/gemini-3.1-flash-lite"
     },
@@ -603,16 +603,16 @@
     {
       "id": "q_5878c8589fc147648393a07638665e54",
       "subcategory": "Mathematics",
-      "question": "What is the standard mathematical term for a set of vertices connected by edges?",
+      "question": "What type of graph allows more than one edge between the same pair of vertices?",
       "options": [
-        "graph",
         "matrix",
         "field",
-        "vector"
+        "vector",
+        "multigraph"
       ],
-      "answer": "graph",
-      "explanation_correct": "A graph is the standard mathematical structure consisting of a set of vertices (or nodes) and the edges that connect them.",
-      "explanation_incorrect": "Matrices and vectors are linear algebraic structures, while field theory is a branch of algebra. None of these describe a set of connected nodes and edges.",
+      "answer": "multigraph",
+      "explanation_correct": "A multigraph allows parallel edges, meaning two or more edges can join the same pair of vertices.",
+      "explanation_incorrect": "A matrix is a rectangular array, a vector is an element of a vector space, and a field is an algebraic structure with addition, multiplication and division by nonzero elements.",
       "last_verified_at": "2026-06-12T14:35:52.145Z",
       "verifying_model": "google/gemini-3.1-flash-lite"
     },
@@ -683,7 +683,7 @@
     {
       "id": "q_595731c10ae24887993324dd07842c27",
       "subcategory": "Artificial Intelligence",
-      "question": "Which search strategy expands the most promising node first using a heuristic?",
+      "question": "Which search strategy selects the next node from the frontier according to an evaluation function rather than depth or arrival order?",
       "options": [
         "best-first search",
         "depth-first search",
@@ -699,7 +699,7 @@
     {
       "id": "q_ab515491f8b941a7be03490340fdf192",
       "subcategory": "Video Games",
-      "question": "Which arcade character is known for hopping across isometric platforms while avoiding enemies in a maze-like setting?",
+      "question": "Which arcade character changes the color of cubes by hopping around an isometric pyramid while dodging enemies?",
       "options": [
         "Q*bert",
         "Pac-Man",
@@ -708,7 +708,7 @@
       ],
       "answer": "Q*bert",
       "explanation_correct": "Q*bert is the orange arcade character from the classic game of the same name. He moves across an isometric pyramid while dodging foes.",
-      "explanation_incorrect": "The other characters come from different arcade games with different movement styles and goals. They are not the maze-hopping mascot described here.",
+      "explanation_incorrect": "Pac-Man navigates mazes, Frogger crosses roads and rivers, and Dig Dug digs tunnels.",
       "last_verified_at": "2026-06-12T14:34:39.409Z",
       "verifying_model": "google/gemini-3.1-flash-lite"
     },
@@ -821,7 +821,7 @@
     {
       "id": "q_05abace735c546b8ac5d5b4c210148a2",
       "subcategory": "Computer Graphics",
-      "question": "Which rendering method is commonly used to create a first-person view of a maze in early computer graphics?",
+      "question": "Which technique renders walls in early first-person maze games by casting a ray through a two-dimensional map for each vertical screen column?",
       "options": [
         "raycasting",
         "rasterization",
@@ -830,7 +830,7 @@
       ],
       "answer": "raycasting",
       "explanation_correct": "Raycasting is a classic technique used in early first-person maze games to simulate 3D from a 2D grid. It became famous in titles with corridor-like environments.",
-      "explanation_incorrect": "Rasterization, path tracing, and subdivision are graphics methods too, but they are not the specific classic maze-view technique described here. The clue points to raycasting.",
+      "explanation_incorrect": "Rasterization draws projected primitives, path tracing samples light transport, and subdivision refines geometry. The grid-based technique described here is raycasting.",
       "last_verified_at": "2026-06-12T14:34:39.410Z",
       "verifying_model": "google/gemini-3.1-flash-lite"
     },
@@ -895,7 +895,7 @@
     {
       "id": "q_af0af99d55e44ec6937df5f86ca1bff5",
       "subcategory": "Internet Culture",
-      "question": "Which term describes the unsettling aesthetic of transitional, empty locations like hallways or shopping malls at night?",
+      "question": "What term describes empty transitional locations, such as deserted corridors, that can feel eerie or suspended between uses?",
       "options": [
         "liminal spaces",
         "cyberpunk",
@@ -904,7 +904,7 @@
       ],
       "answer": "liminal spaces",
       "explanation_correct": "Liminal spaces refer to 'between' places that feel eerie or surreal when devoid of people.",
-      "explanation_incorrect": "Vaporwave is a musical/visual genre, and Cyberpunk and Brutalism are broader architectural and sci-fi styles.",
+      "explanation_incorrect": "Vaporwave is a music and visual aesthetic, cyberpunk is a science-fiction genre, and brutalism is an architectural style.",
       "last_verified_at": "2026-06-12T14:34:39.410Z",
       "verifying_model": "google/gemini-3.1-flash-lite"
     },
@@ -927,7 +927,7 @@
     {
       "id": "q_064b7736cde8417a9b2937965ea31195",
       "subcategory": "Video Games",
-      "question": "In which 1982 Sega arcade game do players control a tuxedo-wearing bird that pushes ice blocks to crush enemies?",
+      "question": "In which 1982 arcade game published by Sega does a penguin push ice blocks to crush enemies?",
       "options": [
         "Pengo",
         "Q*bert",
@@ -936,7 +936,7 @@
       ],
       "answer": "Pengo",
       "explanation_correct": "Pengo is a classic maze-action game where the player controls a penguin in an Antarctic setting.",
-      "explanation_incorrect": "Q*bert involves jumping on cubes, BurgerTime is about making sandwiches, and Dig Dug involves digging underground.",
+      "explanation_incorrect": "Q*bert jumps on cubes, BurgerTime involves assembling hamburgers, and Dig Dug involves digging underground.",
       "last_verified_at": "2026-06-12T14:34:39.410Z",
       "verifying_model": "google/gemini-3.1-flash-lite"
     },
@@ -1017,7 +1017,7 @@
     {
       "id": "q_4837fac4d55c41bc8c1b529b691e8641",
       "subcategory": "Science Fiction",
-      "question": "Which novel is set in a virtual world and written by Ernest Cline?",
+      "question": "Which Ernest Cline novel follows a contest for control of the virtual world known as the OASIS?",
       "options": [
         "Ready Player One",
         "Snow Crash",
@@ -1123,7 +1123,7 @@
     {
       "id": "q_caac9b3953a847a493e34bb0f7718bd1",
       "subcategory": "Artificial Intelligence",
-      "question": "Which pathfinding algorithm family chooses the most promising next step based on an evaluation function rather than guaranteed optimality?",
+      "question": "Which search strategy expands the frontier node with the lowest estimated remaining cost to the goal, ignoring the cost already incurred?",
       "options": [
         "greedy search",
         "breadth-first search",
@@ -1131,7 +1131,7 @@
         "depth-first search"
       ],
       "answer": "greedy search",
-      "explanation_correct": "Greedy search expands the node that appears best according to a heuristic estimate. It prioritizes immediate promise over guaranteed shortest paths.",
+      "explanation_correct": "Greedy best-first search orders frontier nodes by their heuristic estimate of the remaining cost. It can find a route quickly, but it does not guarantee a shortest path.",
       "explanation_incorrect": "The other options are search or optimization methods, but they do not match this heuristic-driven pathfinding family.",
       "last_verified_at": "2026-06-12T14:34:39.411Z",
       "verifying_model": "google/gemini-3.1-flash-lite"
@@ -1271,7 +1271,7 @@
     {
       "id": "q_8f9ffb4a462f4af7850a2189ad9917c8",
       "subcategory": "Algorithms",
-      "question": "Which heuristic search method deepens an A* search with iterative cost limits?",
+      "question": "Which heuristic search method repeats depth-first searches with increasing limits on the estimated total path cost?",
       "options": [
         "IDA*",
         "Dijkstra's algorithm",
@@ -1437,7 +1437,7 @@
     {
       "id": "q_d7540d71385b434698598cb52b093761",
       "subcategory": "Interactive Fiction",
-      "question": "What is the seminal text adventure game released by Infocom called?",
+      "question": "Which early Infocom text adventure lets the player explore the Great Underground Empire?",
       "options": [
         "Zork",
         "Colossal Cave",

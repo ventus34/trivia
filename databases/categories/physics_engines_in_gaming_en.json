@@ -25,7 +25,7 @@
     {
       "id": "q_4e6a5510fd3547c8a9816314ba7e3525",
       "subcategory": "Software Engines",
-      "question": "Which software engine became famous for powering the realistic physics interactions found in Half-Life 2?",
+      "question": "Which physics middleware did Valve incorporate into Source for Half-Life 2?",
       "options": [
         "PhysX",
         "Havok",
@@ -109,7 +109,7 @@
     {
       "id": "q_c06b6f1cfaf14348a896c791f266152f",
       "subcategory": "Software Engines",
-      "question": "Which physics engine was developed as the successor for advanced destruction systems in Unreal Engine 4 and 5?",
+      "question": "Which physics and destruction system developed by Epic Games became the default physics system in Unreal Engine 5?",
       "options": [
         "Chaos",
         "Havok",
@@ -118,7 +118,7 @@
       ],
       "answer": "Chaos",
       "explanation_correct": "Chaos is Epic Games' custom-built physics engine designed for modern destruction and simulation in Unreal Engine.",
-      "explanation_incorrect": "Havok, PhysX, and Bullet are external or older alternative frameworks within the Unreal workflow.",
+      "explanation_incorrect": "Unreal Engine 4 used PhysX by default. Havok and Bullet are separate physics technologies.",
       "last_verified_at": "2026-06-12T16:35:25.107Z",
       "verifying_model": "google/gemini-3-flash-preview"
     },
@@ -321,16 +321,16 @@
     {
       "id": "q_ddf7a71392db4e52ab8abfa6080554bd",
       "subcategory": "Hardware Integration",
-      "question": "Which company marketed the AGEIA PhysX dedicated physics accelerator card?",
+      "question": "Which company first marketed dedicated PhysX accelerator cards before NVIDIA acquired it in 2008?",
       "options": [
-        "Ageia",
-        "NVIDIA",
+        "AGEIA",
+        "ATI Technologies",
         "Havok",
-        "PhysX"
+        "Matrox"
       ],
-      "answer": "Ageia",
+      "answer": "AGEIA",
       "explanation_correct": "AGEIA marketed PhysX accelerator hardware before being acquired by NVIDIA in 2008.",
-      "explanation_incorrect": "NVIDIA later acquired AGEIA; Havok is a physics middleware company and PhysX is a product name."
+      "explanation_incorrect": "NVIDIA acquired AGEIA in 2008. ATI Technologies and Matrox made graphics hardware, and Havok is known for physics middleware."
     },
     {
       "id": "q_bfcc03601d664fd693a6fd0e3efb0b54",
@@ -809,13 +809,13 @@
       "subcategory": "Vehicle Physics",
       "question": "In automotive simulation, what term denotes the total vertical range of motion for a wheel system?",
       "options": [
-        "Travel",
+        "Suspension travel",
         "Camber",
         "Toe",
         "Caster"
       ],
-      "answer": "Travel",
-      "explanation_correct": "Travel describes the upper and lower limits of the wheel's vertical suspension movement.",
+      "answer": "Suspension travel",
+      "explanation_correct": "Suspension travel is the range through which a wheel can move between full compression and full extension.",
       "explanation_incorrect": "Camber, toe, and caster are suspension geometry alignment settings, not vertical motion measurements.",
       "last_verified_at": "2026-06-12T16:35:33.389Z",
       "verifying_model": "google/gemini-3-flash-preview"
@@ -913,14 +913,14 @@
       "subcategory": "Vehicle Physics",
       "question": "What is the industry term for the property describing the mismatch between wheel rotation speed and actual ground speed?",
       "options": [
-        "Slip",
+        "Longitudinal slip",
         "Camber",
         "Toe",
         "Caster"
       ],
-      "answer": "Slip",
+      "answer": "Longitudinal slip",
       "explanation_correct": "Longitudinal slip measures a mismatch between a tire’s circumferential speed and its speed relative to the road. Some slip can occur while producing traction.",
-      "explanation_incorrect": "Camber, toe, and caster are geometric wheel alignment settings rather than a measurement of traction loss."
+      "explanation_incorrect": "Camber, toe, and caster describe wheel alignment or steering geometry."
     },
     {
       "id": "q_2a1ba9faaebf43b3a86e35c116bc687f",

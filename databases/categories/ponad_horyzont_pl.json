@@ -267,7 +267,7 @@
     {
       "id": "q_01f8353082af465894ec2e4609db8070",
       "subcategory": "Eksploracja kosmosu",
-      "question": "Która prywatna korporacja lotnicza jako pierwsza w historii z powodzeniem wysłała astronautów na niską orbitę okołoziemską w 2020 roku?",
+      "question": "Która firma wystrzeliła w 2020 roku statek Crew Dragon z astronautami NASA w ramach misji Demo-2?",
       "options": [
         "Blue Origin",
         "Virgin Galactic",
@@ -276,7 +276,7 @@
       ],
       "answer": "SpaceX",
       "explanation_correct": "W misji Demo-2 statek Crew Dragon firmy SpaceX dostarczył dwóch astronautów NASA na orbitę i na ISS w 2020 roku.",
-      "explanation_incorrect": "Blue Origin i Virgin Galactic skupiały się głównie na lotach suborbitalnych, a załogowy program Boeinga zanotował liczne opóźnienia.",
+      "explanation_incorrect": "Blue Origin i Virgin Galactic nie brały udziału w misji Demo-2. Boeing rozwijał własny statek załogowy Starliner.",
       "last_verified_at": "2026-06-12T15:33:15.574Z",
       "verifying_model": "google/gemini-3-flash-preview"
     },
@@ -491,15 +491,15 @@
     {
       "id": "q_70332003db7e48b1bc0ba7a17992c7a7",
       "subcategory": "Astronomia radiowa",
-      "question": "Jakie oznaczenie seryjne nosi pierwszy odkryty w 1967 roku pulsar?",
+      "question": "Które oznaczenie katalogowe nosi pierwszy pulsar odkryty w 1967 roku?",
       "options": [
         "PSR B1919+21",
         "PSR B1257+12",
-        "Hulse-Taylor",
-        "Crab Pulsar"
+        "PSR B1913+16",
+        "PSR B0531+21"
       ],
       "answer": "PSR B1919+21",
-      "explanation_correct": "Objekt ten początkowo żartobliwie nazywano LGM-1 (Little Green Men), zanim zrozumiano, że to rotująca gwiazda neutronowa.",
+      "explanation_correct": "PSR B1919+21 to pulsar odkryty w 1967 roku. Sygnał żartobliwie nazwano początkowo LGM-1.",
       "explanation_incorrect": "PSR B1257+12 to pulsar, przy którym odkryto pierwsze planety pozasłoneczne, a Pulsar w Krabie jest jednym z najsłynniejszych, ale nie pierwszym odkrytym.",
       "last_verified_at": "2026-06-12T15:33:15.577Z",
       "verifying_model": "google/gemini-3-flash-preview"
@@ -507,7 +507,7 @@
     {
       "id": "q_161ab4f5eea443ecad42b0eaa2fe7054",
       "subcategory": "Eksploracja kosmosu",
-      "question": "Który lądownik w ramach misji Rosetta dokonał pierwszego w historii osadzenia urządzenia na powierzchni komety?",
+      "question": "Który lądownik odłączył się od sondy Rosetta i w 2014 roku jako pierwszy wylądował na jądrze komety?",
       "options": [
         "Schiaparelli",
         "Philae",
@@ -603,7 +603,7 @@
     {
       "id": "q_05b228dc16b143d2a070cf9c0d599b0d",
       "subcategory": "Meteorytka",
-      "question": "Jaką nazwę nosi największy znany meteoryt znaleziony na powierzchni Ziemi, znajdujący się w Namibii?",
+      "question": "Jak nazywa się najcięższy znany pojedynczy meteoryt, znaleziony w Namibii?",
       "options": [
         "Willamette",
         "Hoba",
@@ -795,12 +795,12 @@
     {
       "id": "q_31efb15f879f4c9cbeb6168982b21410",
       "subcategory": "Egzoplanetologia",
-      "question": "Który obiekt astronomiczny był pierwszą odkrytą planetą krążącą wokół gwiazdy podobnej do Słońca poza naszym układem?",
+      "question": "Która egzoplaneta, odkryta w 1995 roku, była pierwszą potwierdzoną planetą krążącą wokół gwiazdy podobnej do Słońca?",
       "options": [
+        "51 Pegasi b",
         "Proxima Centauri b",
         "Kepler-186f",
-        "51 Pegasi b",
-        "Trappist-1e"
+        "TRAPPIST-1e"
       ],
       "answer": "51 Pegasi b",
       "explanation_correct": "Odkryta w 1995 roku planeta jest typem gorącego jowisza o bardzo krótkim okresie orbitalnym.",
@@ -973,14 +973,14 @@
       "subcategory": "Astrobiologia",
       "question": "Który księżyc Saturna wyrzuca w przestrzeń pióropusze lodu i pary wodnej z okolic bieguna południowego?",
       "options": [
-        "Europa",
-        "Tytan",
         "Enceladus",
-        "Ganimedes"
+        "Dione",
+        "Tytan",
+        "Rea"
       ],
       "answer": "Enceladus",
       "explanation_correct": "Enceladus wyrzuca pióropusze z pęknięć lodowej skorupy. Dane sondy Cassini wskazują na ocean ciekłej wody pod powierzchnią.",
-      "explanation_incorrect": "Europa i Ganimedes krążą wokół Jowisza. Tytan jest księżycem Saturna i również ma dowody na podpowierzchniowy ocean, lecz opisane pióropusze dotyczą Enceladusa.",
+      "explanation_incorrect": "Dione, Tytan i Rea także krążą wokół Saturna. Sonda Cassini zaobserwowała opisane pióropusze na Enceladusie.",
       "last_verified_at": "2026-06-12T15:33:15.583Z",
       "verifying_model": "google/gemini-3-flash-preview"
     },
@@ -1140,7 +1140,7 @@
       ],
       "answer": "Izogona",
       "explanation_correct": "Izogony są kluczowe w nawigacji, ponieważ pozwalają określić różnicę między północą magnetyczną a geograficzną.",
-      "explanation_incorrect": "Izobary łączą punkty o równej presji, izotermy o równej temperaturze, a izohiety o równej sumie opadów.",
+      "explanation_incorrect": "Izobary łączą punkty o równym ciśnieniu, izotermy o równej temperaturze, a izohiety o równej sumie opadów.",
       "last_verified_at": "2026-06-12T15:33:15.585Z",
       "verifying_model": "google/gemini-3-flash-preview"
     },
@@ -1156,7 +1156,7 @@
       ],
       "answer": "Columbia",
       "explanation_correct": "Wahadłowiec Columbia jako pierwszy z floty NASA poleciał w kosmos 12 kwietnia 1981 roku w ramach misji STS-1.",
-      "explanation_incorrect": "Enterprise był pełnowymiarowym orbiterem testowym do lotów atmosferycznych, lecz nie latał w kosmos; Discovery i Challenger odbyły loty orbitalne później.",
+      "explanation_incorrect": "Challenger, Discovery i Endeavour wykonały pierwsze loty orbitalne po Columbii.",
       "last_verified_at": "2026-06-12T15:33:15.585Z",
       "verifying_model": "google/gemini-3-flash-preview"
     },
@@ -1211,7 +1211,7 @@
     {
       "id": "q_66116fd7e8b44d6ab14fdd9e5ea94bb9",
       "subcategory": "Astronautyka",
-      "question": "Która radziecka sonda kosmiczna była pierwszym ziemskim obiektem, który celowo uderzył w powierzchnię Księżyca?",
+      "question": "Która sonda jako pierwsza dotarła do powierzchni Księżyca, celowo uderzając w nią w 1959 roku?",
       "options": [
         "Sputnik 1",
         "Łuna 2",
@@ -1219,7 +1219,7 @@
         "Pioneer 4"
       ],
       "answer": "Łuna 2",
-      "explanation_correct": "Misja Łuna 2 zakończyła się sukcesem 14 września 1959 roku, dostarczając radzieckie proporce na Księżyc.",
+      "explanation_correct": "Radziecka Łuna 2 dotarła do powierzchni Księżyca we wrześniu 1959 roku. Był to pierwszy wykonany przez człowieka obiekt, który osiągnął powierzchnię Księżyca.",
       "explanation_incorrect": "Sputnik 1 był pierwszym sztucznym satelitą Ziemi, a Wostok 1 wyniósł pierwszego człowieka w kosmos.",
       "last_verified_at": "2026-06-12T15:33:15.586Z",
       "verifying_model": "google/gemini-3-flash-preview"

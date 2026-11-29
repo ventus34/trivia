@@ -111,7 +111,7 @@
     {
       "id": "q_89c2b5cbb62242aea7f334dcad52ac0b",
       "subcategory": "Kuchnia tajska",
-      "question": "Która ostra tajska zupa jest przygotowywana z krewetkami, trawą cytrynową oraz liśćmi kafiru?",
+      "question": "Jak nazywa się tajska ostro-kwaśna zupa doprawiana trawą cytrynową i liśćmi limonki makrut, często podawana z krewetkami?",
       "options": [
         "Tom Kha Kai",
         "Pad Thai",
@@ -135,7 +135,7 @@
         "Succotash"
       ],
       "answer": "Clam Chowder",
-      "explanation_correct": "New England Clam Chowder to kremowa zupa na bazie śmietany, boczku i owoców morza.",
+      "explanation_correct": "Zupa z małży w stylu Nowej Anglii ma mleczną lub śmietanową bazę i zwykle zawiera ziemniaki. Niektóre przepisy dodają boczek lub soloną wieprzowinę.",
       "explanation_incorrect": "Gumbo i Jambalaya to dania kuchni kreolskiej, a Succotash to potrawa z kukurydzy i fasoli.",
       "last_verified_at": "2026-06-12T14:59:45.294Z",
       "verifying_model": "google/gemini-3-flash-preview"
@@ -203,14 +203,14 @@
     {
       "id": "q_4f71efe63cca45f48aadafeece70ec6a",
       "subcategory": "Kuchnia koreańska",
-      "question": "Jak nazywa się koreański gulasz z dojrzałego kimchi, często z tofu i wieprzowiną, odróżniany od budae jjigae?",
+      "question": "Jak nazywa się koreańskie danie jednogarnkowe z dojrzałej fermentowanej kapusty, często gotowane z tofu i wieprzowiną?",
       "options": [
         "Bulgogi",
-        "Kimchijigae",
+        "Kimchi-jjigae",
         "Bibimbap",
         "Budae Jjigae"
       ],
-      "answer": "Kimchijigae",
+      "answer": "Kimchi-jjigae",
       "explanation_correct": "Kimchi-jjigae to gulasz z kimchi, często z dodatkiem tofu i wieprzowiny.",
       "explanation_incorrect": "Budae jjigae również może zawierać kimchi, ale kojarzy się także z dodatkami takimi jak mielonka i parówki; bulgogi i bibimbap to inne potrawy."
     },
@@ -256,7 +256,7 @@
       ],
       "answer": "Samgyetang",
       "explanation_correct": "Samgyetang to koreańska zupa drobiowa z żeń-szeniem.",
-      "explanation_incorrect": "Pozostałe odpowiedzi nie pasują do opisu podanego w pytaniu."
+      "explanation_incorrect": "Bibimbap to ryż z dodatkami, bulgogi to marynowane mięso, a gimbap to zawijany w wodorosty ryż z nadzieniem."
     },
     {
       "id": "q_4f6ffb27f42d45f786bb659cc6f18bf5",
@@ -371,8 +371,8 @@
         "Yukgaejang"
       ],
       "answer": "Yukgaejang",
-      "explanation_correct": "Yukgaejang to zupa z wołowiną, warzywami i ostrą przyprawą.",
-      "explanation_incorrect": "Pozostałe odpowiedzi nie pasują do opisu podanego w pytaniu."
+      "explanation_correct": "Yukgaejang to ostra koreańska zupa z rozdrobnioną wołowiną i warzywami.",
+      "explanation_incorrect": "Gimbap to rolki ryżowe, bibimbap to ryż mieszany z dodatkami, a bulgogi to potrawa z marynowanego mięsa."
     },
     {
       "id": "q_d9203f06a0ab4528a4794c9b4ea88d82",
@@ -391,7 +391,7 @@
     {
       "id": "q_5f9eda5944d54ac8a0bc4225e0ec3aa6",
       "subcategory": "Kuchnia meksykańska",
-      "question": "Która meksykańska zupa o przedkolumbijskim rodowodzie bazuje na specjalnie przygotowanych ziarnach kukurydzy i mięsie?",
+      "question": "Która meksykańska zupa o przedkolumbijskim rodowodzie bazuje na nixtamalizowanej kukurydzy i jest często podawana z wieprzowiną, rzodkiewką i limonką?",
       "options": [
         "Birria",
         "Pozole",
@@ -446,7 +446,7 @@
       ],
       "answer": "Zupa pekińska",
       "explanation_correct": "W zachodnich restauracjach chińskich mianem zupy pekińskiej określa się wariant zupy ostro-kwaśnej.",
-      "explanation_incorrect": "Wonton to zupa z pierożkami, a Laksa to zupa kokosowa popularna w Malezji.",
+      "explanation_incorrect": "Wonton to pierożki, często podawane w bulionie. Congee to kleik ryżowy, a laksa to rodzina południowo-wschodnioazjatyckich zup z makaronem.",
       "last_verified_at": "2026-06-12T14:59:45.295Z",
       "verifying_model": "google/gemini-3-flash-preview"
     },
@@ -456,12 +456,12 @@
       "question": "Pod jaką nazwą znana jest klasyczna francuska zupa cebulowa podawana z zapieczonym serem i grzanką?",
       "options": [
         "Vichyssoise",
-        "Soupe à l'oignon",
+        "Soupe à l’oignon gratinée",
         "Bouillabaisse",
         "Pot-au-feu"
       ],
-      "answer": "Soupe à l'oignon",
-      "explanation_correct": "Soupe à l'oignon bazuje na skarmelizowanej cebuli i dekorowana jest serem Gruyère.",
+      "answer": "Soupe à l’oignon gratinée",
+      "explanation_correct": "Soupe à l’oignon gratinée to zupa z cebuli podawana z grzanką i serem zapieczonym z wierzchu. Można użyć np. sera Gruyère.",
       "explanation_incorrect": "Vichyssoise to zimna zupa z porów, a Bouillabaisse to zupa rybna z Marsylii.",
       "last_verified_at": "2026-06-12T14:59:45.295Z",
       "verifying_model": "google/gemini-3-flash-preview"
@@ -506,7 +506,7 @@
       ],
       "answer": "Halászlé",
       "explanation_correct": "Halászlé, czyli zupa rybacka, gotowana jest z karpia, szczupaka lub sumu w kociołku nad ogniem.",
-      "explanation_incorrect": "Bogracz i Goulash to dania mięsne, a Pörkölt to rodzaj gulaszu bez dużej ilości płynu.",
+      "explanation_incorrect": "Bogracz to nazwa kociołka, a w polskim użyciu także potrawy gulaszowej. Goulash i pörkölt to węgierskie potrawy zwykle przygotowywane z mięsa.",
       "last_verified_at": "2026-06-12T14:59:45.296Z",
       "verifying_model": "google/gemini-3-flash-preview"
     },
@@ -651,7 +651,7 @@
     {
       "id": "q_ce0331607c7b4f398ab8e90ce349748a",
       "subcategory": "Kuchnia amerykańska",
-      "question": "Pod jaką nazwą występuje gęsta zupa rybna, będąca kulinarnym symbolem San Francisco?",
+      "question": "Jak nazywa się potrawa z San Francisco, w której ryby i owoce morza gotuje się w pomidorowym wywarze?",
       "options": [
         "Clam Chowder",
         "Cioppino",
@@ -676,7 +676,7 @@
       ],
       "answer": "Cassoulet",
       "explanation_correct": "Cassoulet to francuskie danie z fasoli i mięs, przygotowywane w różnych regionalnych wersjach.",
-      "explanation_incorrect": "Pozostałe odpowiedzi nie pasują do opisu podanego w pytaniu."
+      "explanation_incorrect": "Ratatouille to duszone warzywa, crêpe to cienki naleśnik, a tarte Tatin to odwrócona tarta, tradycyjnie z jabłkami."
     },
     {
       "id": "q_0a004dd4048540908551c65ccee5b2f4",
@@ -695,7 +695,7 @@
     {
       "id": "q_8d316a9e597942edbf679c7d2870490f",
       "subcategory": "Kuchnia indyjska",
-      "question": "Które indyjskie danie przygotowuje się z długo gotowanego uradu (czarnej fasoli mungo) i często fasoli kidney, z dodatkiem masła i śmietany?",
+      "question": "Które indyjskie danie przygotowuje się z długo gotowanego uradu (Vigna mungo), często z czerwoną fasolą, masłem i śmietaną?",
       "options": [
         "Tarka Dal",
         "Chana Masala",
@@ -959,7 +959,7 @@
         "Dal"
       ],
       "answer": "Biryani",
-      "explanation_correct": "Biryani to technika warstwowego gotowania ryżu i przyprawionego mięsa, popularna na całym subkontynencie indyjskim.",
+      "explanation_correct": "Biryani to aromatyczna potrawa z ryżu i przypraw, popularna na subkontynencie indyjskim. W wielu przepisach ryż układa się warstwami z mięsem lub warzywami.",
       "explanation_incorrect": "Korma i Vindaloo to rodzaje curry serwowane z osobnym ryżem, a Dal to potrawa z roślin strączkowych.",
       "last_verified_at": "2026-06-12T14:59:58.748Z",
       "verifying_model": "google/gemini-3-flash-preview"
@@ -1011,16 +1011,16 @@
     {
       "id": "q_532ce80f052045a19ec13b30321558e6",
       "subcategory": "Kuchnia kreolska",
-      "question": "Jak nazywa się tradycyjne danie kuchni kreolskiej, łączące ryż z mięsem, warzywami i często owocami morza?",
+      "question": "W którym daniu z Luizjany ryż gotuje się razem z mięsem, warzywami, a czasem także owocami morza?",
       "options": [
         "Gumbo",
         "Jambalaya",
-        "Etouffee",
+        "Étouffée",
         "Paella"
       ],
       "answer": "Jambalaya",
-      "explanation_correct": "Jambalaya wywodzi się z Luizjany i stanowi fuzję wpływów hiszpańskich oraz francuskich.",
-      "explanation_incorrect": "Gumbo to rodzaj gęstej zupy serwowanej z ryżem obok, Etouffee to potrawa duszona, a Paella pochodzi z Hiszpanii.",
+      "explanation_correct": "W jambalayi ryż gotuje się z pozostałymi składnikami. W zależności od wariantu mogą to być m.in. kiełbasa, kurczak lub krewetki.",
+      "explanation_incorrect": "Gumbo i étouffée zwykle podaje się z ryżem gotowanym osobno. Paella to danie ryżowe pochodzące z Hiszpanii.",
       "last_verified_at": "2026-06-12T14:59:58.748Z",
       "verifying_model": "google/gemini-3-flash-preview"
     },
@@ -1057,7 +1057,7 @@
     {
       "id": "q_ef5bfa7ce3324bbb99cb7c1d09affae0",
       "subcategory": "Kuchnia śląska",
-      "question": "Z jakiego siemienia przyrządza się konopną odmianę śląskiej zupy wigilijnej nazywanej siemieniotką?",
+      "question": "Z jakich nasion przyrządza się tradycyjną śląską zupę wigilijną zwaną siemieniotką?",
       "options": [
         "Z ziaren kawy",
         "Z nasion konopi",
@@ -1079,7 +1079,7 @@
         "Vichyssoise"
       ],
       "answer": "Ajo Blanco",
-      "explanation_correct": "Ajo Blanco jest starszą wersją chłodnika niż Gazpacho, opartą na składnikach dostępnych przed sprowadzeniem pomidorów do Europy.",
+      "explanation_correct": "Ajoblanco to andaluzyjski chłodnik z migdałów, chleba, czosnku i oliwy. Podaje się go m.in. z winogronami.",
       "explanation_incorrect": "Gazpacho i Salmorejo bazują na pomidorach, a Vichyssoise to francuski chłodnik z porów i ziemniaków.",
       "last_verified_at": "2026-06-12T14:59:58.748Z",
       "verifying_model": "google/gemini-3-flash-preview"
@@ -1145,7 +1145,7 @@
     {
       "id": "q_39cd40333f2d4885b83f2a465d94d33c",
       "subcategory": "Kuchnia koreańska",
-      "question": "Jak nazywa się popularna w Korei, bardzo ostra zupa z dodatkiem miękkiego, niesprasowanego tofu?",
+      "question": "Jak nazywa się koreańskie danie jednogarnkowe, często pikantne, którego podstawowym składnikiem jest miękkie, niesprasowane tofu?",
       "options": [
         "Doenjang-jjigae",
         "Sundubu-jjigae",
@@ -1242,7 +1242,7 @@
       ],
       "answer": "Ají de gallina",
       "explanation_correct": "Ají de gallina to klasyczny peruwiański gulasz, którego bazę stanowi papryka ají amarillo, nadająca potrawie żółty kolor. Często podaje się go z ryżem, gotowanymi ziemniakami i oliwkami.",
-      "explanation_incorrect": "Lomo Saltado to miedzy innymi polędwica z woka, Ceviche to surowa ryba w limonce, a Papas a la Huancaína to ziemniaki w sosie serowym.",
+      "explanation_incorrect": "Lomo saltado to potrawa ze smażonej wołowiny i warzyw. Ceviche przyrządza się m.in. z surowej ryby marynowanej w soku z limonki, a papas a la huancaína to ziemniaki w kremowym sosie z serem i papryką ají amarillo.",
       "last_verified_at": "2026-06-12T14:59:58.748Z",
       "verifying_model": "google/gemini-3-flash-preview"
     },
@@ -1257,8 +1257,8 @@
         "Rosół"
       ],
       "answer": "Krupnik",
-      "explanation_correct": "Krupnik jest zupą z kaszą; w niwiskiej wersji wykorzystuje się kaszę jęczmienną.",
-      "explanation_incorrect": "Pozostałe odpowiedzi nie pasują do opisu podanego w pytaniu."
+      "explanation_correct": "Krupnik to zupa z kaszą, najczęściej jęczmienną, gotowana z warzywami na wywarze.",
+      "explanation_incorrect": "Czerninę przyrządza się z dodatkiem krwi, żurek na zakwasie, a rosół to wywar podawany często z makaronem."
     },
     {
       "id": "q_7bc0ba618c4b4bbf92ab68991993e594",
@@ -1305,7 +1305,7 @@
     {
       "id": "q_d54535c16db642ceacfe4994e68278dc",
       "subcategory": "Kuchnia ormiańska",
-      "question": "Jak nazywa się tradycyjna ormiańska zupa przygotowywana przez wielogodzinne gotowanie nóżek wołowych, spożywana zazwyczaj o świcie?",
+      "question": "Jak nazywa się tradycyjna ormiańska zupa przygotowywana przez wielogodzinne gotowanie nóżek wołowych i podawana zwykle rano?",
       "options": [
         "Chaczapuri",
         "Chasz",
@@ -1313,7 +1313,7 @@
         "Bozbasz"
       ],
       "answer": "Chasz",
-      "explanation_correct": "Chasz to sycąca, tłusta zupa o właściwościach regenerujących, jadana z dużą ilością czosnku i suchym chlebem lawasz. Jest to danie obrzędowe, spożywane najczęściej w chłodne miesiące.",
+      "explanation_correct": "Chasz to tradycyjna ormiańska zupa z długo gotowanych nóżek wołowych. Często podaje się ją z czosnkiem i suchym lawaszem, zwłaszcza w chłodne miesiące.",
       "explanation_incorrect": "Chaczapuri to wypiek z serem, Harczo to zupa gruzińska, a Bozbasz to rodzaj zupy z jagnięciny.",
       "last_verified_at": "2026-06-12T14:59:58.749Z",
       "verifying_model": "google/gemini-3-flash-preview"
@@ -1379,7 +1379,7 @@
     {
       "id": "q_1837f8f7e86846e7b092243a397fa3f0",
       "subcategory": "Kuchnia indyjska",
-      "question": "Jak nazywa się popularna w południowych Indiach gęsta zupa na bazie soczewicy i warzyw, doprawiana tamaryndowcem i podawana do placków dosa?",
+      "question": "Jak nazywa się popularna w południowych Indiach gęsta zupa z toor dal i warzyw, doprawiana tamaryndowcem i podawana do placków dosa?",
       "options": [
         "Sambar",
         "Dal Makhani",
@@ -1387,7 +1387,7 @@
         "Vindaloo"
       ],
       "answer": "Sambar",
-      "explanation_correct": "Sambar to podstawowe danie kuchni tamilskiej i keralczykańskiej, łączące białko z soczewicy (toor dal) z kwasowością tamaryndowca. Jest nieodłącznym elementem śniadań w Indiach Południowych.",
+      "explanation_correct": "Sambar przyrządza się zwykle z toor dal, czyli łuskanych i dzielonych nasion nikli indyjskiej. Kwaśny smak nadaje mu tamaryndowiec. W południowych Indiach podaje się go m.in. do dosa i idli.",
       "explanation_incorrect": "Dal Makhani pochodzi z północy, Mulligatawny to zupa zbliżona do zachodniego gustu, a Vindaloo to ostre danie mięsne.",
       "last_verified_at": "2026-06-12T14:59:58.749Z",
       "verifying_model": "google/gemini-3-flash-preview"
@@ -1481,7 +1481,7 @@
     {
       "id": "q_4716054d6dc946ddbfbb76a60c0a8280",
       "subcategory": "Kuchnia rumuńska",
-      "question": "Jak w kuchni rumuńskiej określa się grupę charakterystycznych kwaśnych zup przygotowywanych na zakwasie z otrąb pszennych (borș)?",
+      "question": "Jak w kuchni rumuńskiej nazywa się grupę zup o kwaśnym smaku, które można zakwaszać m.in. za pomocą borșu, czyli fermentowanego płynu na bazie otrąb pszennych?",
       "options": [
         "Ciorbă",
         "Sarmale",
@@ -1489,7 +1489,7 @@
         "Zacusca"
       ],
       "answer": "Ciorbă",
-      "explanation_correct": "Ciorbă to termin odnoszący się do zup zakwaszanych, które stanowią fundament rumuńskiego obiadu. Różnią się od 'supă', która jest zazwyczaj słodka i niezakwaszana.",
+      "explanation_correct": "Ciorbă to rumuńska nazwa grupy zup o kwaśnym smaku. Do zakwaszania używa się m.in. borșu, soku z cytryny lub octu.",
       "explanation_incorrect": "Sarmale to gołąbki, Mămăligă to odpowiednik polenty, a Zacusca to pasta warzywna.",
       "last_verified_at": "2026-06-12T14:59:58.749Z",
       "verifying_model": "google/gemini-3-flash-preview"

@@ -191,7 +191,7 @@
     {
       "id": "q_f68041b6cf824c0ca11cb7feff3563b0",
       "subcategory": "Streaming Metrics",
-      "question": "Which metric measures the total amount of time it takes to send a data packet from client to server and receive an acknowledgment?",
+      "question": "Which metric measures elapsed time from sending a packet until the corresponding reply or acknowledgment is received?",
       "options": [
         "Latency",
         "Jitter",
@@ -199,7 +199,7 @@
         "Throughput"
       ],
       "answer": "Round Trip Time",
-      "explanation_correct": "RTT measures the complete transit time for a packet travel cycle in a network connection.",
+      "explanation_correct": "Round-trip time measures elapsed time for a request and its return response. Depending on how it is measured, it can include time spent at the responding endpoint.",
       "explanation_incorrect": "These are related network variables but do not specifically measure the full client-server transit verification cycle.",
       "last_verified_at": "2026-06-12T16:35:25.106Z",
       "verifying_model": "google/gemini-3-flash-preview"
@@ -718,7 +718,7 @@
       ],
       "answer": "Packet loss",
       "explanation_correct": "Packet loss occurs when packets fail to reach their destination. Depending on the protocol and application, losses can cause artifacts or be recovered.",
-      "explanation_incorrect": "Latency measures delay, jitter is the variation in delay, and throughput relates to total data transfer capacity."
+      "explanation_incorrect": "Latency measures delay, jitter measures variation in delay, and throughput is the rate at which data is successfully transferred."
     },
     {
       "id": "q_651ec31c31794512994b8be7921891a9",
@@ -1361,7 +1361,7 @@
     {
       "id": "q_dea1a79ccf264eb4a96c47e322a066f8",
       "subcategory": "Container Formats",
-      "question": "Which container format is the standard for uncompressed audio on the Windows platform?",
+      "question": "Which audio container, was developed by Microsoft and IBM and commonly stores uncompressed PCM?",
       "options": [
         "WAV",
         "MP3",
