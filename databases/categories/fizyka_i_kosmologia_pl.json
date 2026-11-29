@@ -52,7 +52,7 @@
       ],
       "answer": "Zasada nieoznaczoności",
       "explanation_correct": "Zasada nieoznaczoności Heisenberga to fundamentalna cecha fizyki kwantowej, a nie niedoskonałość aparatury pomiarowej.",
-      "explanation_incorrect": "Zasada Pauliego zabrania dwóm fermionom znajdować się w tym samym stanie kwantowym, zachowanie pędu to klasyczne prawo fizyki, a de Broglie opisał fale materii.",
+      "explanation_incorrect": "Zakaz Pauliego dotyczy identycznych fermionów. Zasada zachowania pędu opisuje całkowity pęd układu izolowanego, a de Broglie wiązał fale z materią.",
       "last_verified_at": "2026-06-12T15:02:37.935Z",
       "verifying_model": "google/gemini-3-flash-preview"
     },
@@ -155,7 +155,7 @@
     {
       "id": "q_79f43d272e7d4aed858354aae73e8a9b",
       "subcategory": "Kosmologia",
-      "question": "Jak nazywa się hipotetyczna forma materii, która nie emituje ani nie odbija światła, ale jej istnienie zdradzają efekty grawitacyjne wpływające na ruch galaktyk, stanowiąca około 27% wszechświata?",
+      "question": "Jak nazywa się hipotetyczna materia wykrywana przede wszystkim przez oddziaływanie grawitacyjne, stanowiąca około 27% całkowitej gęstości energii we współczesnym modelu kosmologicznym?",
       "options": [
         "Ciemna materia",
         "Ciemna energia",
@@ -164,7 +164,7 @@
       ],
       "answer": "Ciemna materia",
       "explanation_correct": "Ciemna materia wyjaśnia anomalie w prędkościach obrotowych gwiazd na obrzeżach galaktyk spiralnych.",
-      "explanation_incorrect": "Ciemna energia odpowiada za przyspieszanie rozszerzania się wszechświata, antymateria składa się z antycząstek, a materia barionowa to zwykła widzialna materia.",
+      "explanation_incorrect": "Ciemna energia wiąże się z przyspieszoną ekspansją wszechświata, antymateria składa się z antycząstek, a materia barionowa obejmuje m.in. protony i neutrony, również w niewidocznych obłokach gazu.",
       "last_verified_at": "2026-06-12T15:02:37.936Z",
       "verifying_model": "google/gemini-3-flash-preview"
     },
@@ -211,7 +211,7 @@
         "Kosmiczne promieniowanie gamma"
       ],
       "answer": "Kosmiczne mikrofalowe promieniowanie tła",
-      "explanation_correct": "Promieniowanie tła (CMB) odkryli Penzias i Wilson, co ostatecznie potwierdziło teorię Wielkiego Wybuchu.",
+      "explanation_correct": "Promieniowanie tła odkryli Arno Penzias i Robert Wilson. Jego istnienie stanowi silne potwierdzenie modelu gorącego wczesnego wszechświata.",
       "explanation_incorrect": "Promieniowanie Hawkinga to parowanie czarnych dziur, rentgenowskie i gamma to rodzaje promieniowania o wysokiej energii.",
       "last_verified_at": "2026-06-12T15:02:37.936Z",
       "verifying_model": "google/gemini-3-flash-preview"
@@ -251,16 +251,16 @@
     {
       "id": "q_806b107aa05947e4bfec6976f28fab8a",
       "subcategory": "Teoria względności",
-      "question": "Jak nazywa się zjawisko dylatacji czasu przewidziane przez teorię względności Einsteina?",
+      "question": "Co opisuje dylatacja czasu w szczególnej teorii względności?",
       "options": [
-        "Spowolnienie biegu czasu dla obserwatora poruszającego się względem układu odniesienia",
-        "Przyspieszenie czasu w silnym polu grawitacyjnym",
-        "Skrócenie odległości w kierunku ruchu",
-        "Zmiana kierunku biegu czasu pod wpływem prędkości"
+        "W danym układzie zegar poruszający się względem niego odmierza wolniej czas",
+        "Każdy zegar poruszający się względem Ziemi zatrzymuje się",
+        "Długość każdego ciała zwiększa się w kierunku ruchu",
+        "Czas zawsze płynie wstecz przy dużej prędkości"
       ],
-      "answer": "Spowolnienie biegu czasu dla obserwatora poruszającego się względem układu odniesienia",
-      "explanation_correct": "Czas płynie wolniej w zegarach poruszających się z dużą prędkością oraz w silniejszych polach grawitacyjnych (dylatacja grawitacyjna).",
-      "explanation_incorrect": "Grawitacja spowalnia czas (a nie przyspiesza), skrócenie odległości to kontrakcja Lorentza, a kierunek czasu pozostaje stały.",
+      "answer": "W danym układzie zegar poruszający się względem niego odmierza wolniej czas",
+      "explanation_correct": "W inercjalnym układzie odniesienia poruszający się względem niego zegar odmierza między porównywanymi zdarzeniami mniej czasu własnego niż zegary spoczywające w tym układzie.",
+      "explanation_incorrect": "Dylatacja nie oznacza zatrzymania ani odwrócenia czasu. Skrócenie długości w kierunku ruchu jest odrębnym efektem relatywistycznym.",
       "last_verified_at": "2026-06-12T15:02:37.936Z",
       "verifying_model": "google/gemini-3-flash-preview"
     },
@@ -331,7 +331,7 @@
     {
       "id": "q_3214a217478b4f3f874be95d6714882a",
       "subcategory": "Fizyka kwantowa",
-      "question": "Jak nazywa się koncepcja, według której obiekty kwantowe (np. światło lub elektrony) wykazują jednocześnie właściwości falowe oraz korpuskularne (cząsteczkowe)?",
+      "question": "Jak nazywa się koncepcja, według której obiekty kwantowe, takie jak elektrony i światło, mogą wykazywać cechy falowe lub cząstkowe zależnie od doświadczenia?",
       "options": [
         "Dualizm falowo-korpuskularny",
         "Superpozycja kwantowa",
@@ -340,7 +340,7 @@
       ],
       "answer": "Dualizm falowo-korpuskularny",
       "explanation_correct": "Dualizm ten ilustruje klasyczny eksperyment Younga z dwiema szczelinami, w którym pojedyncze elektrony tworzą prążki interferencyjne.",
-      "explanation_incorrect": "Superpozycja to stan bycia w wielu stanach naraz, splątanie to korelacja stanów cząstek na odległość, a kwantowanie to dyskretność poziomów energetycznych.",
+      "explanation_incorrect": "Superpozycja to liniowa kombinacja stanów kwantowych. Splątanie dotyczy nierozdzielnych stanów układu złożonego, a kwantowanie oznacza występowanie dyskretnych wartości pewnych wielkości.",
       "last_verified_at": "2026-06-12T15:02:37.936Z",
       "verifying_model": "google/gemini-3-flash-preview"
     },
@@ -355,7 +355,7 @@
         "Promieniowanie reliktowe"
       ],
       "answer": "Ciemna energia",
-      "explanation_correct": "Ciemna energia działa jak grawitacja odpychająca i dominuje w wielkoskalowej strukturze wszechświata.",
+      "explanation_correct": "Ciemna energia to nazwa składnika lub mechanizmu używanego do opisu obserwowanego przyspieszenia ekspansji kosmicznej. W modelu standardowym odpowiada za około 68% obecnej gęstości energii.",
       "explanation_incorrect": "Ciemna materia to niewidoczna masa przyciągająca grawitacyjnie, eter to obalona koncepcja nośnika światła, a promieniowanie reliktowe to mikrofale tła.",
       "last_verified_at": "2026-06-12T15:02:37.937Z",
       "verifying_model": "google/gemini-3-flash-preview"
@@ -443,16 +443,16 @@
     {
       "id": "q_a58cd453388a4b60a9c6f39ed7655c5d",
       "subcategory": "Teoria względności",
-      "question": "Jak według ogólnej teorii względności grawitacja wpływa na bieg czasu?",
+      "question": "Jak porównuje się tempo identycznych zegarów spoczywających na różnych wysokościach nad Ziemią według ogólnej teorii względności?",
       "options": [
-        "Czas płynie wolniej w silniejszym polu grawitacyjnym",
-        "Czas płynie szybciej w silniejszym polu grawitacyjnym",
-        "Grawitacja nie ma wpływu na czas, wpływa tylko na przestrzeń",
-        "Bieg czasu zatrzymuje się całkowicie w każdym polu grawitacyjnym"
+        "Zegar niżej odmierza wolniej czas niż zegar wyżej",
+        "Zegar niżej odmierza szybciej czas niż zegar wyżej",
+        "Oba zegary zawsze odmierzają czas identycznie",
+        "Każdy zegar przy powierzchni Ziemi zatrzymuje się"
       ],
-      "answer": "Czas płynie wolniej w silniejszym polu grawitacyjnym",
-      "explanation_correct": "Zjawisko to (dylatacja grawitacyjna) jest uwzględniane np. w systemach nawigacji satelitarnej GPS, gdzie czas płynie szybciej niż na Ziemi.",
-      "explanation_incorrect": "Pozostałe odpowiedzi zaprzeczają prawom dylatacji grawitacyjnej.",
+      "answer": "Zegar niżej odmierza wolniej czas niż zegar wyżej",
+      "explanation_correct": "Przy porównaniu zegarów spoczywających względem Ziemi niżej położony zegar odmierza czas wolniej wskutek grawitacyjnej dylatacji czasu.",
+      "explanation_incorrect": "Grawitacyjna dylatacja nie zatrzymuje zegara przy powierzchni Ziemi. W systemie GPS uwzględnia się zarówno efekty grawitacyjne, jak i wynikające z ruchu satelitów.",
       "last_verified_at": "2026-06-12T15:02:37.937Z",
       "verifying_model": "google/gemini-3-flash-preview"
     },
@@ -499,8 +499,8 @@
         "Rozpraszanie Rayleigha"
       ],
       "answer": "Przesunięcie ku czerwieni (redshift)",
-      "explanation_correct": "Redshift galaktyk dowodzi, że oddalają się one od nas, a im dalej leżą, tym przesunięcie jest większe.",
-      "explanation_incorrect": "Blueshift oznacza zbliżanie się ciał, efekt Zeemana to rozszczepienie linii w polu magnetycznym, a rozpraszanie Rayleigha odpowiada za błękit nieba.",
+      "explanation_correct": "Kosmologiczne przesunięcie ku czerwieni jest związane z rozszerzaniem przestrzeni. Obserwowane widmo może zawierać także wkład ruchu galaktyki względem otoczenia.",
+      "explanation_incorrect": "Przesunięcie ku niebieskiemu oznacza przesunięcie linii ku krótszym falom. Efekt Zeemana rozszczepia linie w polu magnetycznym, a rozpraszanie Rayleigha przyczynia się do błękitu nieba.",
       "last_verified_at": "2026-06-12T15:02:37.937Z",
       "verifying_model": "google/gemini-3-flash-preview"
     },
@@ -676,14 +676,14 @@
       ],
       "answer": "Pierwsza zasada termodynamiki",
       "explanation_correct": "Pierwsza zasada termodynamiki (dQ = dU + dW) wyklucza istnienie perpetuum mobile I rodzaju.",
-      "explanation_incorrect": "Druga zasada wprowadza entropię, trzecia określa temperaturę zera, a zerowa definiuje równowagę termiczną.",
+      "explanation_incorrect": "Druga zasada ogranicza kierunek przemian i dotyczy entropii. Trzecia opisuje jej zachowanie w granicy zera bezwzględnego, a zerowa dotyczy równowagi cieplnej.",
       "last_verified_at": "2026-06-12T15:02:37.938Z",
       "verifying_model": "google/gemini-3-flash-preview"
     },
     {
       "id": "q_f61759295f504a7aaefbf5ed79dcd8c9",
       "subcategory": "Teoria względności",
-      "question": "Jak według szczególnej teorii względności zmienia się energia całkowita i pęd ciała, gdy jego prędkość zbliża się do prędkości światła?",
+      "question": "Jak zachowują się energia i pęd ciała o dodatniej masie spoczynkowej w danym układzie inercjalnym, gdy jego prędkość dąży do prędkości światła?",
       "options": [
         "Energia i pęd rosną do nieskończoności",
         "Energia i pęd maleją do zera",
@@ -915,7 +915,7 @@
         "Przemiana adiabatyczna"
       ],
       "answer": "Przemiana izochoryczna",
-      "explanation_correct": "W przemianie izochorycznej gaz nie wykonuje pracy objętościowej (dW = 0), a całe ciepło zwiększa jego energię wewnętrzną.",
+      "explanation_correct": "W zamkniętym układzie bez pracy innej niż objętościowa przemiana przy stałej objętości nie wykonuje pracy pV. Wymienione ciepło zmienia wówczas energię wewnętrzną.",
       "explanation_incorrect": "Izobaryczna to stałe ciśnienie, izotermiczna stała temperatura, a adiabatyczna to brak wymiany ciepła.",
       "last_verified_at": "2026-06-12T15:02:49.883Z",
       "verifying_model": "google/gemini-3-flash-preview"
@@ -1044,14 +1044,14 @@
       ],
       "answer": "Zjawisko fotoelektryczne zewnętrzne",
       "explanation_correct": "Einstein wyjaśnił efekt fotoelektryczny w 1905 roku, zakładając, że światło składa się z porcji energii – fotonów, co dało impuls rozwojowi mechaniki kwantowej.",
-      "explanation_incorrect": "Teorie względności, mimo swojej rewolucyjności, były wówczas uważane przez Komitet Noblowski za zbyt kontrowersyjne lub niepotwierdzone.",
+      "explanation_incorrect": "Nagrodę przyznano za wkład Einsteina w fizykę teoretyczną, zwłaszcza za odkrycie prawa efektu fotoelektrycznego. Teorie względności i ruch Browna nie były wskazanym szczególnie osiągnięciem w uzasadnieniu.",
       "last_verified_at": "2026-06-12T15:02:49.884Z",
       "verifying_model": "google/gemini-3-flash-preview"
     },
     {
       "id": "q_fa986826eedd4152ab616547e4bc91b8",
       "subcategory": "Mechanika klasyczna",
-      "question": "Które prawo fizyki mówi, że odkształcenie ciała sprężystego jest wprost proporcjonalne do przyłożonej do niego siły deformującej?",
+      "question": "Które prawo opisuje liniową zależność odkształcenia sprężyny od działającej siły w zakresie proporcjonalności?",
       "options": [
         "Prawo Hooke'a",
         "Prawo Pascala",
@@ -1059,7 +1059,7 @@
         "Prawo powszechnego ciążenia"
       ],
       "answer": "Prawo Hooke'a",
-      "explanation_correct": "Prawo Hooke'a (F = -kx) opisuje zachowanie sprężyn i materiałów elastycznych w zakresie ich sprężystości.",
+      "explanation_correct": "Prawo Hooke’a w modelu liniowej sprężyny ma postać F = −kx. Opis obowiązuje w zakresie proporcjonalnej odpowiedzi materiału.",
       "explanation_incorrect": "Prawo Pascala opisuje rozchodzenie się ciśnienia w płynach, Bernoulliego przepływ płynów, a powszechnego ciążenia siłę grawitacji.",
       "last_verified_at": "2026-06-12T15:02:49.884Z",
       "verifying_model": "google/gemini-3-flash-preview"
@@ -1179,7 +1179,7 @@
     {
       "id": "q_55f97cef5c204029be14519c7561547c",
       "subcategory": "Mechanika klasyczna",
-      "question": "Jak nazywa się minimalna prędkość początkowa, jaką należy nadać ciału, aby opuściło pole grawitacyjne danego ciała niebieskiego bez dodatkowego napędu?",
+      "question": "Jak nazywa się minimalna prędkość, która w idealnym modelu izolowanego ciała niebieskiego pozwala oddalić się do nieskończoności bez dalszego napędu?",
       "options": [
         "Prędkość ucieczki",
         "Pierwsza prędkość kosmiczna",
@@ -1187,7 +1187,7 @@
         "Prędkość graniczna"
       ],
       "answer": "Prędkość ucieczki",
-      "explanation_correct": "Dla Ziemi prędkość ucieczki wynosi około 11,2 km/s, a jej wartość zależy od masy i promienia ciała niebieskiego.",
+      "explanation_correct": "W idealnym modelu bez oporu atmosfery prędkość ucieczki z powierzchni Ziemi wynosi około 11,2 km/s. Zależy od masy ciała i odległości od jego środka.",
       "explanation_incorrect": "Pierwsza prędkość kosmiczna pozwala orbitować wokół ciała, prędkość relatywistyczna to prędkość bliska c, a graniczna to stała prędkość spadku w atmosferze.",
       "last_verified_at": "2026-06-12T15:02:49.884Z",
       "verifying_model": "google/gemini-3-flash-preview"
@@ -1195,23 +1195,23 @@
     {
       "id": "q_469f74cd33dd4dcdbd517566ca1f448a",
       "subcategory": "Teoria względności",
-      "question": "Które zjawisko fizyczne leży u podstaw Szczególnej Teorii Względności jako postulat o stałości i niezależności od układu odniesienia?",
+      "question": "Która prędkość ma według szczególnej teorii względności tę samą wartość w każdym inercjalnym układzie odniesienia?",
       "options": [
         "Prędkość światła w próżni",
         "Prędkość dźwięku w powietrzu",
-        "Przyspieszenie ziemskie",
-        "Stała grawitacji"
+        "Prędkość samolotu względem ziemi",
+        "Prędkość poruszającego się obserwatora"
       ],
       "answer": "Prędkość światła w próżni",
       "explanation_correct": "Postulat stałości prędkości światła (c ≈ 300 000 km/s) w każdym inercjalnym układzie odniesienia doprowadził do odrzucenia absolutnego czasu i przestrzeni.",
-      "explanation_incorrect": "Prędkość dźwięku zależy od ośrodka, a przyspieszenie grawitacyjne g i stała grawitacji G to stałe niezwiązane bezpośrednio z postulatami STW.",
+      "explanation_incorrect": "Prędkość dźwięku, samolotu i obserwatora zależy od przyjętego układu odniesienia. Prędkość światła w próżni ma tę samą wartość we wszystkich układach inercjalnych.",
       "last_verified_at": "2026-06-12T15:02:49.884Z",
       "verifying_model": "google/gemini-3-flash-preview"
     },
     {
       "id": "q_ef96fd45412b4392adc15131be084bbc",
       "subcategory": "Kosmologia",
-      "question": "Jak nazywa się punkt w czasoprzestrzeni (np. w centrum czarnej dziury), w którym grawitacja i gęstość materii stają się nieskończone, a znane prawa fizyki przestają obowiązywać?",
+      "question": "Jak nazywa się w ogólnej teorii względności granica opisu czasoprzestrzeni związana w klasycznych modelach czarnych dziur z osobliwym zachowaniem krzywizny?",
       "options": [
         "Osobliwość",
         "Horyzont zdarzeń",
@@ -1219,7 +1219,7 @@
         "Punkt krytyczny"
       ],
       "answer": "Osobliwość",
-      "explanation_correct": "Osobliwość grawitacyjna to obszar, gdzie ogólna teoria względności przewiduje nieskończoną krzywiznę czasoprzestrzeni.",
+      "explanation_correct": "Osobliwość grawitacyjna w klasycznych modelach wskazuje na granicę stosowalności opisu ogólnej teorii względności. Nie musi oznaczać dosłownie punktu w przestrzeni.",
       "explanation_incorrect": "Horyzont zdarzeń to granica bez powrotu, ergosfera to strefa rotacji wokół horyzontu, a punkt krytyczny dotyczy przejść fazowych.",
       "last_verified_at": "2026-06-12T15:02:49.884Z",
       "verifying_model": "google/gemini-3-flash-preview"
@@ -1268,7 +1268,7 @@
       ],
       "answer": "Siła Lorentza",
       "explanation_correct": "Magnetyczna część siły Lorentza q(v × B) jest prostopadła do prędkości i pola magnetycznego. Pełny wzór q(E + v × B) obejmuje także siłę elektryczną.",
-      "explanation_incorrect": "Siła Coulomba działa na ładunki w spoczynku, Ampera to siła działająca na przewodnik z prądem w polu magnetycznym, a Coriolisa to siła bezwładności w układzie obracającym się.",
+      "explanation_incorrect": "Prawo Coulomba opisuje oddziaływanie elektrostatyczne ładunków punktowych, siła Ampera działa na przewodnik z prądem, a siła Coriolisa pojawia się w obracającym się układzie odniesienia.",
       "last_verified_at": "2026-06-12T15:02:49.885Z",
       "verifying_model": "google/gemini-3-flash-preview"
     },
@@ -1323,7 +1323,7 @@
     {
       "id": "q_a00925ed33de4b9ab473c4e6301b34dc",
       "subcategory": "Teoria względności",
-      "question": "Jak nazywa się niezwykle gęsta pozostałość po supernowej, złożona głównie ze zdegenerowanych neutronów, której grawitacja jest tak silna, że tylko czarne dziury ją przewyższają?",
+      "question": "Jak nazywa się zwarta pozostałość po niektórych supernowych, zbudowana głównie z bardzo gęstej materii neutronowej?",
       "options": [
         "Gwiazda neutronowa",
         "Biały karzeł",
@@ -1331,8 +1331,8 @@
         "Czarne dziury"
       ],
       "answer": "Gwiazda neutronowa",
-      "explanation_correct": "Gwiazdy neutronowe mają masę większą od Słońca skompresowaną do kuli o średnicy zaledwie kilkunastu kilometrów.",
-      "explanation_incorrect": "Biały karzeł to mniej gęsta pozostałość po mniejszych gwiazdach (ze zdegenerowanymi elektronami), czerwony olbrzym to faza aktywna, a czarna dziura to obiekt jeszcze gęstszy.",
+      "explanation_correct": "Gwiazda neutronowa jest zwartą pozostałością po kolapsie jądra masywnej gwiazdy. Jej masa może być porównywalna z masą Słońca, a średnica wynosić kilkadziesiąt kilometrów.",
+      "explanation_incorrect": "Biały karzeł jest innym rodzajem zwartej pozostałości, czerwony olbrzym jest etapem ewolucji gwiazdy, a czarna dziura ma horyzont zdarzeń.",
       "last_verified_at": "2026-06-12T15:02:49.885Z",
       "verifying_model": "google/gemini-3-flash-preview"
     },
@@ -1419,7 +1419,7 @@
     {
       "id": "q_5294f1fd06c44c4db9d3aff29fa438bf",
       "subcategory": "Fizyka kwantowa",
-      "question": "Jak nazywa się zjawisko polegające na przenikaniu cząstki przez barierę potencjału o energii wyższej niż energia kinetyczna cząstki, zakazane na gruncie mechaniki klasycznej?",
+      "question": "Jak nazywa się kwantowe przenikanie cząstki przez barierę potencjału, której wysokość przekracza jej energię całkowitą w modelu jednowymiarowym?",
       "options": [
         "Tunelowanie kwantowe",
         "Superpozycja kwantowa",
@@ -1428,7 +1428,7 @@
       ],
       "answer": "Tunelowanie kwantowe",
       "explanation_correct": "Tunelowanie kwantowe leży u podstaw np. rozpadu alfa jąder atomowych, działania diod tunelowych oraz mikroskopów tunelowych (STM).",
-      "explanation_incorrect": "Superpozycja to bycie w wielu stanach na raz, splątanie to korelacja cząstek, a efekt naskórkowy to zjawisko klasycznego prądu zmiennego.",
+      "explanation_incorrect": "Superpozycja to liniowa kombinacja stanów kwantowych, splątanie dotyczy nierozdzielnego stanu układu, a efekt naskórkowy dotyczy rozkładu prądu zmiennego.",
       "last_verified_at": "2026-06-12T15:02:49.885Z",
       "verifying_model": "google/gemini-3-flash-preview"
     },
@@ -1459,7 +1459,7 @@
         "Dylatacja prędkościowa"
       ],
       "answer": "Grawitacyjne przesunięcie ku czerwieni",
-      "explanation_correct": "Zjawisko to wynika z faktu, że foton tracąc energię w polu grawitacyjnym zmniejsza swoją częstotliwość, czyli zwiększa długość fali.",
+      "explanation_correct": "Obserwatorzy spoczywający na różnych wysokościach w polu grawitacyjnym mierzą różne częstotliwości tego samego sygnału. Foton wysłany z niższego poziomu ma dla wyższego obserwatora mniejszą częstotliwość.",
       "explanation_incorrect": "Soczewkowanie to skupianie światła przez grawitację, a dylatacja prędkościowa to spowolnienie czasu w ruchu.",
       "last_verified_at": "2026-06-12T15:02:49.885Z",
       "verifying_model": "google/gemini-3-flash-preview"
@@ -1515,7 +1515,7 @@
     {
       "id": "q_f8968141a38a4252995b10a0ee6f4c5e",
       "subcategory": "Elektromagnetyzm",
-      "question": "Które prawo fizyki mówi, że natężenie prądu płynącego przez przewodnik jest wprost proporcjonalne do napięcia przyłożonego do jego końców, przy stałej temperaturze?",
+      "question": "Które prawo opisuje proporcjonalność natężenia prądu do napięcia w przewodniku omowym przy stałych warunkach fizycznych?",
       "options": [
         "Prawo Ohma",
         "Prawo Kirchhoffa",
@@ -1579,7 +1579,7 @@
     {
       "id": "q_246b96326410452daf08cbacc5b91ee1",
       "subcategory": "Kosmologia",
-      "question": "Jak nazywa się w kosmologii fizycznej granica obserwowalnego wszechświata, określona przez odległość, z której promieniowanie elektromagnetyczne zdążyło dotrzeć do obserwatora od początku ekspansji?",
+      "question": "Jak nazywa się w kosmologii granica oddzielająca obszary, z których jakikolwiek sygnał mógł dotrzeć do obserwatora od początku modelowanego wszechświata?",
       "options": [
         "Horyzont cząstek",
         "Horyzont zdarzeń czarnej dziury",
@@ -1587,7 +1587,7 @@
         "Ergosfera"
       ],
       "answer": "Horyzont cząstek",
-      "explanation_correct": "Horyzont cząstek wyznacza granicę naszego widzialnego wszechświata. Z powodu rozszerzania się przestrzeni obiekty na horyzoncie leżą dziś dalej niż 13,8 mld lat świetlnych.",
+      "explanation_correct": "Horyzont cząstek wyznacza granicę obszaru pozostającego w przyczynowym kontakcie z obserwatorem od początku rozważanego modelu. Powierzchnia emisji CMB leży wewnątrz tej granicy.",
       "explanation_incorrect": "Horyzont zdarzeń czarnej dziury to granica bez powrotu dla obiektów wciąganych przez czarną dziurę, sfera Schwarzschilda to obszar pod tym promieniem, a ergosfera leży na zewnątrz czarnej dziury wirującej.",
       "last_verified_at": "2026-06-12T15:02:49.886Z",
       "verifying_model": "google/gemini-3-flash-preview"

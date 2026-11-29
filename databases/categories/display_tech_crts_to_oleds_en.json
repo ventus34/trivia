@@ -1027,8 +1027,8 @@
         "inverter"
       ],
       "answer": "display driver",
-      "explanation_correct": "The display driver is the gatekeeper that addresses each pixel row/column to project the signal onto the screen.",
-      "explanation_incorrect": "The GPU processes the frames, the scaler adjusts resolution, and the inverter powers backlights; none manage the pixel voltages directly.",
+      "explanation_correct": "Display driver circuits provide control signals and voltages to the rows and columns of the panel, allowing its pixels or subpixels to be addressed.",
+      "explanation_incorrect": "The GPU renders image data, the scaler processes the video signal, and an inverter supplies power to certain fluorescent backlights.",
       "last_verified_at": "2026-06-12T16:39:01.721Z",
       "verifying_model": "google/gemini-3-flash-preview"
     },
@@ -1119,7 +1119,7 @@
     {
       "id": "q_7bd56867a2e74909be17ba5bac9c3d5e",
       "subcategory": "CRT Components",
-      "question": "What conductive substance was historically painted inside the glass bulb of a cathode ray tube to create a high-voltage anode connection?",
+      "question": "What graphite-based conductive coating was historically applied inside the funnel of a CRT to connect its high-voltage anode?",
       "options": [
         "aquadag",
         "tin oxide",
@@ -1200,7 +1200,7 @@
       ],
       "answer": "heated cathode",
       "explanation_correct": "Thermionic emission occurs when a cathode is heated, causing it to release electrons into the vacuum.",
-      "explanation_incorrect": "The other components are involved in steering, focusing, or containing the beam rather than emitting the initial electrons.",
+      "explanation_incorrect": "A deflection yoke steers the beam. A vacuum tube contains electrodes in an evacuated enclosure, while a fluorescent grid is not the electron source.",
       "last_verified_at": "2026-06-12T16:39:01.723Z",
       "verifying_model": "google/gemini-3-flash-preview"
     },
@@ -1221,7 +1221,7 @@
     {
       "id": "q_150b7b72dfdc46e7befc2db670abb3db",
       "subcategory": "CRT Optics",
-      "question": "Which specific metal structure is positioned behind the phosphor screen to ensure electrons hit the correct color phosphors?",
+      "question": "What perforated metal sheet in a color CRT helps guide electron beams to the correct phosphor dots?",
       "options": [
         "shadow mask",
         "magnetic ring",
@@ -1361,7 +1361,7 @@
         "field emitter array"
       ],
       "answer": "light emitting diode",
-      "explanation_correct": "LEDs provide higher efficiency, better color gamut, and slim form factors compared to traditional tubes.",
+      "explanation_correct": "LED backlights allow slim designs and are often more energy-efficient than CCFL backlights. Color gamut depends on the LEDs, filters, and other display components.",
       "explanation_incorrect": "These components are either high-intensity light sources for specialized use or experimental alternatives not utilized as common backlights.",
       "last_verified_at": "2026-06-12T16:39:01.724Z",
       "verifying_model": "google/gemini-3-flash-preview"

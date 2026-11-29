@@ -101,7 +101,7 @@
     {
       "id": "q_05ae9fb3ad184b33998d4dc56a21856f",
       "subcategory": "Maszyny proste",
-      "question": "Jak nazywa się mechaniczne urządzenie wykorzystujące gwint do podnoszenia dużych obciążeń o dużej masie?",
+      "question": "Jak nazywa się mechaniczne urządzenie wykorzystujące gwint do podnoszenia dużych ciężarów?",
       "options": [
         "podnośnik śrubowy",
         "lewarek hydrauliczny",
@@ -276,7 +276,7 @@
       ],
       "answer": "sprężyna śrubowa",
       "explanation_correct": "Sprężyna śrubowa absorbuje energię z nierówności drogi, skracając się i wydłużając.",
-      "explanation_incorrect": "Pozostałe elementy przenoszą siły, ale nie posiadają cech elementów resorujących.",
+      "explanation_incorrect": "Wahacz prowadzi koło, sworzeń umożliwia ruch przegubowy, a drążek reakcyjny przenosi siły. Elementy te mogą się odkształcać, ale nie są tu główną sprężyną zawieszenia.",
       "last_verified_at": "2026-06-12T17:09:29.980Z",
       "verifying_model": "google/gemini-3-flash-preview"
     },
@@ -305,7 +305,7 @@
         "wydech"
       ],
       "answer": "skrzynia biegów",
-      "explanation_correct": "Skrzynia biegów wykorzystuje zestawy kół zębatych do zmiany momentu obrotowego i prędkości obrotowej.",
+      "explanation_correct": "Skrzynia biegów zmienia przełożenie między silnikiem a kołami. W zależności od konstrukcji wykorzystuje np. koła zębate lub przekładnię bezstopniową.",
       "explanation_incorrect": "Most i piasta przenoszą napęd, ale nie oferują zmiennego przełożenia.",
       "last_verified_at": "2026-06-12T17:09:29.980Z",
       "verifying_model": "google/gemini-3-flash-preview"
@@ -313,16 +313,16 @@
     {
       "id": "q_32efb87f4b3c4317ae48f8c12018be11",
       "subcategory": "Optyka",
-      "question": "Jak nazywa się rodzaj zwierciadła o zmiennym promieniu krzywizny, stosowany w lusterkach samochodowych w celu poszerzenia pola widzenia?",
+      "question": "Jak nazywa się samochodowe lusterko, którego część zewnętrzna ma silniejszą krzywiznę niż część wewnętrzna, aby poszerzyć pole widzenia?",
       "options": [
         "lusterko asferyczne",
-        "lusterko sferyczne",
-        "lustro płaskie",
-        "lustro cylindryczne"
+        "lusterko płaskie",
+        "lusterko sferyczne o stałej krzywiźnie",
+        "lusterko płaskie z przyciemnieniem"
       ],
       "answer": "lusterko asferyczne",
       "explanation_correct": "Lusterko asferyczne ma fragmenty o różnej krzywiźnie, dzięki czemu poszerza pole widzenia i ogranicza martwe pole.",
-      "explanation_incorrect": "Zwierciadło sferyczne ma stały promień krzywizny, płaskie nie ma krzywizny, a cylindryczne ma inną geometrię powierzchni."
+      "explanation_incorrect": "Lusterka płaskie i sferyczne o stałej krzywiźnie nie mają opisanej zmiany krzywizny między częściami powierzchni."
     },
     {
       "id": "q_05935406f6fc4c31a4d4aedc714724f7",
@@ -368,7 +368,7 @@
       ],
       "answer": "drogomierz",
       "explanation_correct": "Drogomierz (odometr) zlicza pokonany dystans, najczęściej poprzez zliczanie obrotów koła samochodu.",
-      "explanation_incorrect": "Pozostałe mierniki badają prędkość chwiliową, prędkość obrotową silnika lub przyspieszenie.",
+      "explanation_incorrect": "Prędkościomierz wskazuje prędkość chwilową, obrotomierz prędkość obrotową silnika, a akcelerometr przyspieszenie.",
       "last_verified_at": "2026-06-12T17:09:29.980Z",
       "verifying_model": "google/gemini-3-flash-preview"
     },
@@ -465,7 +465,7 @@
     {
       "id": "q_e5631fd7b151497a8d7b98624944ba8e",
       "subcategory": "Materiały",
-      "question": "Który metal stanowi główny składnik powszechnych samochodowych felg aluminiowych?",
+      "question": "Który lekki metal o liczbie atomowej 13 jest głównym składnikiem popularnych stopowych felg samochodowych?",
       "options": [
         "aluminium",
         "magnez",
@@ -473,7 +473,7 @@
         "cynk"
       ],
       "answer": "aluminium",
-      "explanation_correct": "Aluminium jest podstawą tzw. stopów lekkich, zapewniających dobry stosunek wytrzymałości do masy.",
+      "explanation_correct": "Aluminium, pierwiastek o liczbie atomowej 13, jest głównym składnikiem wielu stopów stosowanych do produkcji felg.",
       "explanation_incorrect": "Felgi lekkie mogą być także wykonane ze stopów magnezu; pytanie dotyczy felg aluminiowych."
     },
     {
@@ -617,7 +617,7 @@
     {
       "id": "q_ebb2a6c2e0e540c6a71bc3163ee27f93",
       "subcategory": "Akustyka",
-      "question": "Jak nazywa się element układu wydechowego pojazdu, którego głównym zadaniem fizycznym jest wygaszanie drgań fal dźwiękowych fali spalin?",
+      "question": "Jak nazywa się element układu wydechowego pojazdu, którego głównym zadaniem jest ograniczanie hałasu spalin?",
       "options": [
         "katalizator",
         "tłumik",
@@ -686,7 +686,7 @@
       ],
       "answer": "koło zamachowe",
       "explanation_correct": "Koło zamachowe gromadzi energię kinetyczną podczas suwu pracy i oddaje ją w pozostałych suwach.",
-      "explanation_incorrect": "Pozostałe elementy służą do przekazywania napędu lub synchronizacji procesów, a nie do akumulacji bezwładnościowej.",
+      "explanation_incorrect": "Koło pasowe przekazuje napęd, a rozrząd steruje fazami pracy zaworów. Choć inne wirujące części także mają bezwładność, koło zamachowe służy m.in. do jej zwiększenia.",
       "last_verified_at": "2026-06-12T17:09:42.931Z",
       "verifying_model": "google/gemini-3-flash-preview"
     },
@@ -937,7 +937,7 @@
         "przecinak"
       ],
       "answer": "pilnik",
-      "explanation_correct": "Pilnik jest narzędziem wieloostrzowym służącym do obróbki wykańczającej poprzez ścieranie małych wiórów materiału.",
+      "explanation_correct": "Pilnik jest narzędziem wieloostrzowym. Jego nacięte zęby skrawają niewielkie ilości materiału podczas wygładzania powierzchni.",
       "explanation_incorrect": "Dłuto, hebel i przecinak służą głównie do cięcia lub fazowania, a nie do precyzyjnego wygładzania powierzchni metalu.",
       "last_verified_at": "2026-06-12T17:09:42.931Z",
       "verifying_model": "google/gemini-3-flash-preview"
@@ -997,7 +997,7 @@
         "dozownik"
       ],
       "answer": "smarownica",
-      "explanation_correct": "Smarownica posiada pompę tłokową, która generuje ciśnienie niezbędne do pokonania oporów smarowniczki.",
+      "explanation_correct": "Ręczna smarownica może wykorzystywać pompę tłokową do wtłaczania gęstego smaru przez smarowniczkę.",
       "explanation_incorrect": "Pozostałe wymienione narzędzia nie są przystosowane do pracy z gęstymi środkami smarnymi wymagającymi wysokiego ciśnienia.",
       "last_verified_at": "2026-06-12T17:09:42.931Z",
       "verifying_model": "google/gemini-3-flash-preview"
@@ -1181,7 +1181,7 @@
     {
       "id": "q_42d078dae38d462da15964399446a41a",
       "subcategory": "Hydraulika",
-      "question": "Jak nazywa się przezroczysty element układu chłodniczego, w którym zbiera się nadmiar płynu oraz obserwuje jego stan?",
+      "question": "Jak nazywa się zbiornik układu chłodzenia, który kompensuje zmiany objętości płynu pod wpływem temperatury?",
       "options": [
         "chłodnica główna",
         "zbiorniczek wyrównawczy",
@@ -1190,7 +1190,7 @@
       ],
       "answer": "zbiorniczek wyrównawczy",
       "explanation_correct": "Zbiorniczek wyrównawczy kompensuje zmiany objętości płynu chłodniczego wynikające z jego rozszerzalności cieplnej.",
-      "explanation_incorrect": "Chłodnica służy wyłącznie do odbioru ciepła, a korek i odpowietrznik pełnią inne funkcje techniczne w układzie.",
+      "explanation_incorrect": "Chłodnica oddaje ciepło do otoczenia, odpowietrznik umożliwia usuwanie powietrza, a korek zamyka odpowiedni otwór układu.",
       "last_verified_at": "2026-06-12T17:09:42.931Z",
       "verifying_model": "google/gemini-3-flash-preview"
     },
@@ -1301,7 +1301,7 @@
     {
       "id": "q_be53148e8710419291582704f426fd18",
       "subcategory": "Materiały",
-      "question": "Jaki materiał naprawczy na bazie żywicy jest najczęściej wykorzystywany do wypełniania ubytków i wyrównywania powierzchni karoserii?",
+      "question": "Jak nazywa się wypełniacz karoseryjny na bazie żywicy poliestrowej, używany do wyrównywania niewielkich ubytków?",
       "options": [
         "szpachla poliestrowa",
         "masa epoksydowa",
@@ -1309,8 +1309,8 @@
         "żywica fenolowa"
       ],
       "answer": "szpachla poliestrowa",
-      "explanation_correct": "Szpachla poliestrowa to najpopularniejszy wypełniacz karoseryjny wiążący po stwardnieniu.",
-      "explanation_incorrect": "Inne substancje wymagają innych warunków utwardzania lub stosowane są do łączenia elementów.",
+      "explanation_correct": "Szpachla poliestrowa jest popularnym materiałem do wypełniania i wyrównywania powierzchni karoserii.",
+      "explanation_incorrect": "Szpachla epoksydowa jest oparta na innej żywicy, cyna jest stopem lutowniczym, a żywica fenolowa jest innym materiałem polimerowym.",
       "last_verified_at": "2026-06-12T17:09:42.931Z",
       "verifying_model": "google/gemini-3-flash-preview"
     },
@@ -1385,7 +1385,7 @@
         "tłok"
       ],
       "answer": "wał rozrządu",
-      "explanation_correct": "Krzywki na wale rozrządu fizycznie naciskają na popychacze zaworów w odpowiednich momentach cyklu.",
+      "explanation_correct": "Krzywki wału rozrządu sterują otwieraniem zaworów bezpośrednio lub za pośrednictwem elementów takich jak popychacze i dźwigienki.",
       "explanation_incorrect": "Wał korbowy przetwarza pracę tłoków, nie steruje bezpośrednio zaworami.",
       "last_verified_at": "2026-06-12T17:09:42.931Z",
       "verifying_model": "google/gemini-3-flash-preview"
@@ -1477,7 +1477,7 @@
         "łącznik stabilizatora"
       ],
       "answer": "silentblock",
-      "explanation_correct": "Silentblock (tuleja wahacza) wykorzystuje gumę do wygaszania wibracji przenoszonych z jezdni.",
+      "explanation_correct": "Silentblock jest tuleją metalowo-gumową stosowaną w różnych połączeniach zawieszenia. Umożliwia ograniczony ruch i tłumi przenoszenie drgań.",
       "explanation_incorrect": "Sworzeń umożliwia obrót, odbojnik ogranicza ugięcie zawieszenia, a łącznik stabilizuje auto.",
       "last_verified_at": "2026-06-12T17:09:42.931Z",
       "verifying_model": "google/gemini-3-flash-preview"
