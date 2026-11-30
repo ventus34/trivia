@@ -255,12 +255,12 @@
       "options": [
         "puzon",
         "suzafon",
-        "tuba",
+        "flet",
         "kornet"
       ],
       "answer": "suzafon",
       "explanation_correct": "Suzafon ma dużą, okrągłą rurę otaczającą ciało muzyka, umożliwiającą granie w marszu.",
-      "explanation_incorrect": "Puzon, tuba i kornet nie są przeznaczone do noszenia wokół tułowia.",
+      "explanation_incorrect": "Puzon, flet i kornet nie są instrumentami o charakterystycznej rurze suzafonu otaczającej tułów muzyka.",
       "last_verified_at": "2026-06-12T15:08:42.742Z",
       "verifying_model": "google/gemini-3-flash-preview"
     },
@@ -281,16 +281,16 @@
     {
       "id": "q_8956e9ccf260493fb2d2d0289dc7d6fd",
       "subcategory": "Instrumenty strunowe",
-      "question": "Który instrument smyczkowy trzyma się między kolanami?",
+      "question": "Który instrument z rodziny skrzypiec jest zwykle oparty na nóżce i trzymany między kolanami siedzącego muzyka?",
       "options": [
         "skrzypce",
         "altówka",
         "wiolonczela",
-        "kontrabas"
+        "mandolina"
       ],
       "answer": "wiolonczela",
       "explanation_correct": "Wiolonczela jest duża i opiera się między kolanami grającego, smyczek trzyma się poziomo.",
-      "explanation_incorrect": "Skrzypce i altówka trzymane są pod brodą, kontrabas opiera się na podłodze.",
+      "explanation_incorrect": "Skrzypce i altówkę zwykle trzyma się pod brodą, a mandolina jest instrumentem szarpanym.",
       "last_verified_at": "2026-06-12T15:08:42.742Z",
       "verifying_model": "google/gemini-3-flash-preview"
     },
@@ -421,12 +421,12 @@
       "options": [
         "dudy",
         "fujarka",
-        "lirnikowa",
-        "piszczałki"
+        "skrzypce",
+        "trąbka"
       ],
       "answer": "dudy",
       "explanation_correct": "Dudy to instrument, w którym powietrze z worka przepływa przez piszczałki, tworząc charakterystyczny dźwięk.",
-      "explanation_incorrect": "Fujarka to prosta piszczałka bez worka, lirnikowa to instrument strunowy, a piszczałki to ogólne określenie.",
+      "explanation_incorrect": "Fujarka jest prostą piszczałką bez worka, skrzypce są instrumentem smyczkowym, a trąbka dętym blaszanym.",
       "last_verified_at": "2026-06-12T15:08:42.743Z",
       "verifying_model": "google/gemini-3-flash-preview"
     },
@@ -539,7 +539,7 @@
     {
       "id": "q_a44a6288090c48b5a99369ff274de1ba",
       "subcategory": "Instrumenty dęte drewniane",
-      "question": "Który instrument dęty drewniany ma najniższe brzmienie w swojej rodzinie?",
+      "question": "Który z wymienionych instrumentów jest odmianą fagotu brzmiącą zwykle o oktawę niżej od niego?",
       "options": [
         "fagot",
         "kontrafagot",
@@ -647,13 +647,13 @@
       "subcategory": "Budowa instrumentów",
       "question": "Jaką nazwę noszą charakterystyczne otwory rezonansowe w skrzypcach?",
       "options": [
-        "ef",
-        "c",
-        "d",
-        "o"
+        "efy",
+        "otwory C",
+        "otwory D",
+        "otwory O"
       ],
-      "answer": "ef",
-      "explanation_correct": "Otwory rezonansowe w skrzypcach mają kształt litery 'f' (właściwie stylizowanej), stąd nazywane są 'ef'.",
+      "answer": "efy",
+      "explanation_correct": "Typowe otwory rezonansowe skrzypiec mają kształt stylizowanej litery f i nazywane są efami.",
       "explanation_incorrect": "Typowe skrzypce mają otwory w kształcie stylizowanej litery f; w instrumentach historycznych i eksperymentalnych spotyka się również inne kształty."
     },
     {
@@ -850,7 +850,7 @@
       ],
       "answer": "viola d'amore",
       "explanation_correct": "W wielu egzemplarzach violi d’amore pod strunami, po których prowadzi się smyczek, znajdują się dodatkowe struny drgające współbrzmiąco.",
-      "explanation_incorrect": "Skrzypce, wiolonczela i kontrabas nie mają strun rezonansowych – mają tylko struny grywalne.",
+      "explanation_incorrect": "Typowe skrzypce, wiolonczela i kontrabas nie mają osobnych strun rezonansowych, choć istnieją konstrukcje eksperymentalne i historyczne wyjątki.",
       "last_verified_at": "2026-06-12T15:09:03.700Z",
       "verifying_model": "google/gemini-3-flash-preview"
     },
@@ -1033,7 +1033,7 @@
     {
       "id": "q_2f6cb20fe79a4124bf3c294ed3e64af8",
       "subcategory": "Instrumenty strunowe",
-      "question": "Jaki instrument strunowy o kształcie trójkąta lub trapezu, popularny w średniowieczu, wywodzi swoją nazwę od biblijnych psalmów?",
+      "question": "Jak nazywa się średniowieczny instrument strunowy szarpany, często o kształcie trójkątnym lub trapezowym?",
       "options": [
         "psalterium",
         "lutnia",
@@ -1227,7 +1227,7 @@
     {
       "id": "q_abc303b9a3584ec0ae9315e52b840198",
       "subcategory": "Egzotyczne",
-      "question": "Jaki karaibski bęben wykonuje się z beczki po ropie?",
+      "question": "Który karaibski instrument perkusyjny bywa wykonywany ze stalowej beczki z odpowiednio uformowanym dnem?",
       "options": [
         "Bęben stalowy",
         "djembe",
@@ -1405,12 +1405,12 @@
       "options": [
         "cajon",
         "djembe",
-        "boks",
-        "perkusja akustyczna"
+        "trójkąt",
+        "talerze"
       ],
       "answer": "cajon",
       "explanation_correct": "Cajon to prostokątny bęben z drewna, na którym muzyk siada i uderza w przednią ścianę rękami, wydając różne dźwięki.",
-      "explanation_incorrect": "Djembe to bęben kielichowy trzymany między nogami, boks to pudełko perkusyjne z pedałem, perkusja to zestaw – żaden nie jest pudełkiem do siedzenia.",
+      "explanation_incorrect": "Djembe jest bębnem kielichowym, trójkąt metalowym prętem, a talerze są metalowymi instrumentami perkusyjnymi.",
       "last_verified_at": "2026-06-12T15:09:03.703Z",
       "verifying_model": "google/gemini-3-flash-preview"
     },
