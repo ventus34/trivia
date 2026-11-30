@@ -19,7 +19,7 @@
         "Hastelloy"
       ],
       "answer": "Nitinol",
-      "explanation_correct": "Nitinol is an equiatomic alloy of nickel and titanium known for shape memory effects.",
+      "explanation_correct": "Nitinol is a nickel–titanium alloy typically close to equiatomic composition, known for shape memory and superelastic behavior.",
       "explanation_incorrect": "Inconel, Monel and Hastelloy are trade names for other nickel-based alloy families, not the nickel-titanium shape-memory alloy.",
       "last_verified_at": "2026-06-12T16:39:50.858Z",
       "verifying_model": "google/gemini-3-flash-preview"
@@ -51,7 +51,7 @@
         "Alnico"
       ],
       "answer": "Terfenol-D",
-      "explanation_correct": "Terfenol-D is an alloy synthesized from terbium, dysprosium, and iron that expands significantly in magnetic fields.",
+      "explanation_correct": "Terfenol-D is a terbium–dysprosium–iron alloy exhibiting large magnetostrictive strain when magnetized.",
       "explanation_incorrect": "These materials are either magnetic alloys or other magnetostrictive materials that provide significantly lower strains than Terfenol-D.",
       "last_verified_at": "2026-06-12T16:39:50.858Z",
       "verifying_model": "google/gemini-3-flash-preview"
@@ -123,14 +123,14 @@
     {
       "id": "q_11052a015be84b0d9eac6f9b24dec432",
       "subcategory": "Self-healing Materials",
-      "question": "Which metallic element is the essential component of the catalyst used in Grubbs-based self-healing healing systems?",
+      "question": "Which metallic element is central to Grubbs catalysts used in some self-healing polymer systems?",
       "options": [
-        "Ruthenium catalyst",
-        "Palladium catalyst",
-        "Platinum catalyst",
-        "Rhodium catalyst"
+        "Ruthenium",
+        "Palladium",
+        "Platinum",
+        "Rhodium"
       ],
-      "answer": "Ruthenium catalyst",
+      "answer": "Ruthenium",
       "explanation_correct": "Grubbs-based catalysts are ruthenium-based organometallic compounds that facilitate ring-opening metathesis polymerization.",
       "explanation_incorrect": "While these metals are noble transition metals, they are not the central focus of the Grubbs catalyst chemistry used for monomer polymerization.",
       "last_verified_at": "2026-06-12T16:39:50.858Z",
@@ -243,7 +243,7 @@
         "Pseudoplastic fluid"
       ],
       "answer": "Dilatant fluid",
-      "explanation_correct": "Dilatant (shear-thickening) fluids become more viscous under sudden mechanical stress.",
+      "explanation_correct": "Dilatant or shear-thickening fluids have an apparent viscosity that increases over a range of shear rates; some can resist sudden impacts.",
       "explanation_incorrect": "Newtonian fluids have constant viscosity, while pseudoplastic fluids decrease in viscosity under shear.",
       "last_verified_at": "2026-06-12T16:39:50.859Z",
       "verifying_model": "google/gemini-3-flash-preview"
@@ -419,8 +419,8 @@
         "Polyvinyl alcohol"
       ],
       "answer": "Silicone hydrogel",
-      "explanation_correct": "Silicone hydrogels provide high oxygen permeability, making them the superior choice for extended-wear soft contact lenses.",
-      "explanation_incorrect": "Traditional hydrogels like pHEMA offer comfort but lack the necessary oxygen permeability provided by silicone integration.",
+      "explanation_correct": "Silicone hydrogels are widely used in soft contact lenses because they can provide high oxygen permeability. Suitability depends on the lens and wearer.",
+      "explanation_incorrect": "Traditional hydrogel lenses use different materials and typically transmit less oxygen at comparable thickness; lens selection depends on clinical needs.",
       "last_verified_at": "2026-06-12T16:39:59.626Z",
       "verifying_model": "google/gemini-3-flash-preview"
     },
@@ -467,7 +467,7 @@
         "Curing oven"
       ],
       "answer": "Autoclave",
-      "explanation_correct": "An autoclave provides high pressure along with heat, ensuring the consolidation of composite layers and preventing voids.",
+      "explanation_correct": "An autoclave applies heat and pressure to help consolidate composite layers; the result depends on the material and process.",
       "explanation_incorrect": "Standard ovens and furnaces provide heat but do not provide the additional pressure of an autoclave; some composite processes use other consolidation methods.",
       "last_verified_at": "2026-06-12T16:39:59.626Z",
       "verifying_model": "google/gemini-3-flash-preview"
@@ -475,7 +475,7 @@
     {
       "id": "q_6eafe46e040e4d0aa4a737868a7484ae",
       "subcategory": "Sandwich Panels",
-      "question": "What structure is most frequently integrated into sandwich panels to maximize stiffness-to-weight ratio?",
+      "question": "Which lightweight cellular core is commonly used between the skins of aerospace sandwich panels?",
       "options": [
         "Honeycomb core",
         "Solid foam block",
@@ -484,7 +484,7 @@
       ],
       "answer": "Honeycomb core",
       "explanation_correct": "Honeycomb structures provide extreme structural rigidity while keeping the overall mass of the sandwich panel very low.",
-      "explanation_incorrect": "Solid foam and corrugated sheets are used, but honeycomb cores offer significantly higher structural performance for aerospace and automotive sandwich panels.",
+      "explanation_incorrect": "Foam and corrugated cores are also used. Their relative performance depends on material, geometry and loading.",
       "last_verified_at": "2026-06-12T16:39:59.626Z",
       "verifying_model": "google/gemini-3-flash-preview"
     },
@@ -715,7 +715,7 @@
     {
       "id": "q_ec7c4f71b3914bdf98bd95c3432370e1",
       "subcategory": "Metal Matrix Composites",
-      "question": "In the cutting tool industry, what refractory ceramic is the primary component that distinguishes a 'cermet' from standard cemented tungsten carbide?",
+      "question": "Which titanium-based ceramic is commonly used as a hard phase in metal-cutting cermet inserts?",
       "options": [
         "Titanium carbonitride",
         "Boron carbide",
@@ -723,7 +723,7 @@
         "Aluminium oxide"
       ],
       "answer": "Titanium carbonitride",
-      "explanation_correct": "In metalworking, cermets are specifically defined by their use of titanium-based ceramics rather than tungsten carbide.",
+      "explanation_correct": "Titanium carbonitride is a common hard phase in cutting-tool cermets. More broadly, a cermet is a composite of ceramic and metallic phases.",
       "explanation_incorrect": "Tungsten carbide is the base for 'hardmetal,' whereas boron and silicon carbides are rarely used as the primary phase in commercial cermet inserts.",
       "last_verified_at": "2026-06-12T16:40:47.926Z",
       "verifying_model": "google/gemini-3-flash-preview"
@@ -1140,7 +1140,7 @@
       ],
       "answer": "Computed tomography",
       "explanation_correct": "Computed tomography provides cross-sectional image slices that are reconstructed into a full 3D model through X-ray processing.",
-      "explanation_incorrect": "Magnetic particle and dye penetrant are surface-level inspection techniques, while endoscopy is specific to medical biology.",
+      "explanation_incorrect": "Magnetic-particle and dye-penetrant tests primarily reveal surface or near-surface defects. Industrial endoscopes inspect accessible spaces; CT reconstructs internal X-ray volume data.",
       "last_verified_at": "2026-06-12T16:39:59.630Z",
       "verifying_model": "google/gemini-3-flash-preview"
     },
@@ -1171,7 +1171,7 @@
         "Fullerenes"
       ],
       "answer": "Cuprates",
-      "explanation_correct": "Cuprates are copper-oxide based ceramics known for reaching superconductivity above liquid nitrogen temperatures.",
+      "explanation_correct": "Cuprates are copper-oxide ceramics; some have superconducting transition temperatures above liquid nitrogen’s boiling point.",
       "explanation_incorrect": "Iron-pnictides and magnesium diborides are categorized as different material families, and fullerenes are carbon allotropes.",
       "last_verified_at": "2026-06-12T16:39:59.630Z",
       "verifying_model": "google/gemini-3-flash-preview"
@@ -1387,7 +1387,7 @@
     {
       "id": "q_749bf368f3304a31b21ebb3601f8ce4d",
       "subcategory": "Photonic Crystals",
-      "question": "Which natural gemstone serves as a common example of a photonic crystal because of its unique internal diffraction properties?",
+      "question": "Which gemstone, in its precious form, can show structural color from ordered microscopic silica spheres?",
       "options": [
         "Opal",
         "Sapphire",
@@ -1395,8 +1395,8 @@
         "Topaz"
       ],
       "answer": "Opal",
-      "explanation_correct": "Opals contain organized silicon dioxide spheres that diffract light, creating iridescent colors.",
-      "explanation_incorrect": "These other minerals lack the internal periodic nanostructure required for photonic bandgaps.",
+      "explanation_correct": "Precious opal can contain ordered silica spheres whose spacing produces diffraction and the characteristic play of color; common opal may lack this effect.",
+      "explanation_incorrect": "Other gemstones can show color through different mechanisms; the ordered silica spheres described here are characteristic of precious opal.",
       "last_verified_at": "2026-06-12T16:39:59.631Z",
       "verifying_model": "google/gemini-3-flash-preview"
     },

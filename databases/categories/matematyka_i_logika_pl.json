@@ -195,7 +195,7 @@
     {
       "id": "q_6dbba2460eb9447091c5f5a11096b934",
       "subcategory": "Geometria",
-      "question": "Jak nazywa się dwuwymiarowa figura geometryczna, której wszystkie punkty na obwodzie są równo oddalone od jednego punktu centralnego?",
+      "question": "Jak nazywa się zbiór wszystkich punktów płaszczyzny leżących w tej samej dodatniej odległości od ustalonego punktu?",
       "options": [
         "Okrąg",
         "Koło",
@@ -377,7 +377,7 @@
     {
       "id": "q_88ae25ea291c4d9a886aaf6bb5ed1546",
       "subcategory": "Algebra i analiza",
-      "question": "Jak nazywa się prostokątna tabela zawierająca liczby lub zmienne, na której definiuje się działania takie jak dodawanie, mnożenie oraz wyznaczanie wyznacznika?",
+      "question": "Jak nazywa się prostokątna tabela liczb lub zmiennych, dla której definiuje się działania takie jak dodawanie i mnożenie, a w przypadku kwadratowym także wyznacznik?",
       "options": [
         "Macierz",
         "Wektor",
@@ -614,7 +614,7 @@
       ],
       "answer": "Indukcja enumeracyjna",
       "explanation_correct": "Indukcja nie gwarantuje prawdziwości wniosku (np. obserwując białe łabędzie indukcyjnie twierdzimy, że wszystkie łabędzie są białe, co obala czarny łabędź).",
-      "explanation_incorrect": "Dedukcja gwarantuje wniosek, abdukcja szuka wyjaśnień, a sylogizm to klasyczna figura dedukcyjna Arystotelesa.",
+      "explanation_incorrect": "W poprawnej dedukcji wniosek wynika koniecznie z przesłanek; jego prawdziwość wymaga także ich prawdziwości. Abdukcja szuka wyjaśnień, a sylogizm jest formą rozumowania dedukcyjnego.",
       "last_verified_at": "2026-06-12T15:21:02.771Z",
       "verifying_model": "google/gemini-3-flash-preview"
     },
@@ -687,7 +687,7 @@
         "Gęstość prawdopodobieństwa"
       ],
       "answer": "Zmienna losowa",
-      "explanation_correct": "Zmienna losowa może być dyskretna (skokowa) lub ciągła.",
+      "explanation_correct": "Zmienna losowa przyporządkowuje wynikom doświadczenia wartości liczbowe w sposób mierzalny. Jej rozkład może być m.in. dyskretny, ciągły lub mieszany.",
       "explanation_incorrect": "Rozkład i gęstość opisują szanse przyjmowania wartości, a dystrybuanta to prawdopodobieństwo nieprzekroczenia wartości.",
       "last_verified_at": "2026-06-12T15:21:02.772Z",
       "verifying_model": "google/gemini-3-flash-preview"
@@ -941,7 +941,7 @@
     {
       "id": "q_d93c31dc828542298a0432b950216b64",
       "subcategory": "Wielcy matematycy",
-      "question": "Który francuski filozof i matematyk z XVII wieku stworzył geometrię analityczną, wprowadzając układ współrzędnych i kartezjański system pojęciowy?",
+      "question": "Który francuski filozof i matematyk, znany także jako Kartezjusz, rozwijał w XVII wieku geometrię analityczną?",
       "options": [
         "René Descartes",
         "Blaise Pascal",
@@ -950,7 +950,7 @@
       ],
       "answer": "René Descartes",
       "explanation_correct": "Kartezjusz połączył algebrę z geometrią, umożliwiając opis figur geometrycznych za pomocą równań.",
-      "explanation_incorrect": "Pascal badał ciśnienie i prawdopodobieństwo, Fermat opisał teorię liczb, a d'Alembert to encyklopedysta i fizyk.",
+      "explanation_incorrect": "Fermat niezależnie rozwijał metody geometrii analitycznej. Pascal badał m.in. prawdopodobieństwo, a d’Alembert działał w późniejszym wieku.",
       "last_verified_at": "2026-06-12T15:21:02.775Z",
       "verifying_model": "google/gemini-3-flash-preview"
     },
@@ -1055,7 +1055,7 @@
         "Suma całkowa"
       ],
       "answer": "Silnia",
-      "explanation_correct": "Silnia (np. 5! = 1 * 2 * 3 * 4 * 5 = 120) rośnie niezwykle szybko, szybciej niż funkcje wykładnicze.",
+      "explanation_correct": "Silnia, np. 5! = 120, dla rosnącego n rośnie szybciej niż a^n dla dowolnej ustalonej dodatniej podstawy a.",
       "explanation_incorrect": "Potęga mnoży tę samą liczbę wielokrotnie, logarytm to operacja odwrotna do potęgowania, a suma całkowa służy do definicji całki.",
       "last_verified_at": "2026-06-12T15:21:02.776Z",
       "verifying_model": "google/gemini-3-flash-preview"
@@ -1409,7 +1409,7 @@
     {
       "id": "q_8a680b4814a84eb885e95a5b3022c1e1",
       "subcategory": "Kombinatoryka i prawdopodobieństwo",
-      "question": "Jak nazywa się współczynnik we wzorze dwumianowym Newtona określający liczbę sposobów wyboru k-elementowego podzbioru z n-elementowego zbioru, bez uwzględniania kolejności?",
+      "question": "Jak nazywa się współczynnik dwumianowy określający liczbę k-elementowych podzbiorów n-elementowego zbioru?",
       "options": [
         "Symbol Newtona",
         "Permutacja",
