@@ -198,7 +198,7 @@ const clientAdapter = {
     // No-op
   },
 
-  async generateCategories(theme) {
+  async generateCategories(_theme) {
     if (gameState.loadedDatabase) {
       return gameState.loadedDatabase.categories.slice(0, 6);
     }
@@ -257,7 +257,7 @@ const clientAdapter = {
     };
   },
 
-  async getCategoryMutationChoices(oldCategory, existingCategories = []) {
+  async getCategoryMutationChoices(_oldCategory, _existingCategories = []) {
     return [];
   },
 };

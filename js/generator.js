@@ -802,7 +802,7 @@ async function fetchModels() {
         });
     }
     showNotification('Modele pobrane!');
-  } catch (err) {
+  } catch {
     showNotification('Błąd pobierania modeli.', true);
   } finally {
     UI.fetchModelsBtn.disabled = false;
@@ -1177,7 +1177,7 @@ async function startGeneration() {
         ? translations.gen_stopped[currentLanguage]
         : translations.gen_finished[currentLanguage]
     );
-  } catch (err) {
+  } catch {
     showNotification(translations.gen_error[currentLanguage], true);
   } finally {
     isGenerating = false;
@@ -1492,7 +1492,7 @@ async function saveCategoriesToDirectory() {
   if (!dir && window.showDirectoryPicker) {
     try {
       dir = openedDirHandle = await window.showDirectoryPicker({ mode: 'readwrite' });
-    } catch (err) {
+    } catch {
       return;
     }
   }
@@ -2210,7 +2210,7 @@ async function rewriteAllSpoilers() {
       currentLanguage === 'pl'
         ? `Ukończono masowe poprawianie. Zweryfikuj i kliknij <span class="font-bold text-emerald-400">Zapisz wszystkie</span> poniżej lub zapisuj pojedynczo.`
         : `Bulk correcting completed. Verify and click <span class="font-bold text-emerald-400">Save all</span> below or save individually.`;
-  } catch (err) {
+  } catch {
     showNotification(translations.gen_spoilers_autofix_bulk_error[currentLanguage], true);
   } finally {
     UI.autofixAllSpoilersBtn.disabled = false;

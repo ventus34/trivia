@@ -47,7 +47,7 @@ export async function callApi(endpoint, payload) {
     let errorBody;
     try {
       errorBody = JSON.parse(errorText);
-    } catch (e) {
+    } catch {
       errorBody = { detail: errorText || `Request failed with status ${response.status}` };
     }
     throw new ApiError(
