@@ -195,7 +195,7 @@
     {
       "id": "q_285c0c5326aa45859f672242d1ddef3d",
       "subcategory": "Elementy siatki",
-      "question": "Jak nazywa się umowna granica, po której przekroczeniu zmienia się data kalendarzowa?",
+      "question": "Jak nazywa się umowna granica dat przebiegająca w przybliżeniu wzdłuż południka 180°?",
       "options": [
         "Linia zmiany daty",
         "Południk zerowy",
@@ -203,7 +203,7 @@
         "Zwrotnik Raka"
       ],
       "answer": "Linia zmiany daty",
-      "explanation_correct": "Międzynarodowa linia zmiany daty przebiega w przybliżeniu wzdłuż południka 180°, z odchyleniami.",
+      "explanation_correct": "Międzynarodowa linia zmiany daty przebiega w przybliżeniu wzdłuż południka 180°, z odchyleniami. Data zmienia się także lokalnie o północy.",
       "explanation_incorrect": "Południk zerowy, równik i zwrotnik Raka nie wyznaczają tej granicy."
     },
     {
@@ -745,7 +745,7 @@
     {
       "id": "q_ffc7235c21e546e9a33f8f881aa7e2dc",
       "subcategory": "Kartografia polska",
-      "question": "Kto był twórcą mapy 'Sarmatia Europaea' z 1526 roku?",
+      "question": "Kto opracował dwuarkuszową mapę Sarmacji europejskiej wydrukowaną w Krakowie około 1526 roku?",
       "options": [
         "Marcin Kromer",
         "Bernard Wapowski",
@@ -753,8 +753,8 @@
         "Marcin Bylica"
       ],
       "answer": "Bernard Wapowski",
-      "explanation_correct": "Bernard Wapowski, polski kartograf, opracował 'Sarmatia Europaea', jedną z pierwszych map Polski.",
-      "explanation_incorrect": "Marcin Kromer był historykiem, Kopernik astronomem, Bylica astrologiem.",
+      "explanation_correct": "Bernard Wapowski opracował mapę Sarmacji europejskiej oraz odrębną, dokładniejszą mapę Polski i Litwy. Obie drukowano w Krakowie u Floriana Unglera.",
+      "explanation_incorrect": "Mapę Sarmacji europejskiej opracował Bernard Wapowski. Pokazywała ziemie polskie i obszary sąsiednie na południu i wschodzie.",
       "last_verified_at": "2026-06-12T15:09:24.621Z",
       "verifying_model": "google/gemini-3-flash-preview"
     },
@@ -869,16 +869,16 @@
     {
       "id": "q_ef6eb957ac3b4402ab7859740868252c",
       "subcategory": "Atlasy",
-      "question": "Kto drukował tekst pierwszego wydania atlasu „Theatrum Orbis Terrarum” Abrahama Orteliusa z 1570 roku?",
+      "question": "W czyjej oficynie wydrukowano łacińskie wydanie atlasu „Theatrum Orbis Terrarum” Abrahama Orteliusa z maja 1570 roku?",
       "options": [
         "Gerard Mercator",
         "Abraham Ortelius",
-        "Gilles Coppens",
+        "Gillis Coppens van Diest",
         "Jan Janssonius"
       ],
-      "answer": "Gilles Coppens",
-      "explanation_correct": "Tekst pierwszych wydań w 1570 roku drukował Gillis (Gilles) Coppens van Diest w Antwerpii; Ortelius był autorem i wydawcą.",
-      "explanation_incorrect": "Ortelius przygotował atlas; w późniejszych latach jego wydania drukował m.in. Christoffel Plantin."
+      "answer": "Gillis Coppens van Diest",
+      "explanation_correct": "Ortelius wydał łaciński pierwodruk atlasu na własny koszt. Druk powierzono antwerpskiej oficynie Gillisa Coppensa van Diesta.",
+      "explanation_incorrect": "Na łacińskiej karcie tytułowej oficynę oznaczono nazwiskiem Aegidiusa Coppensa van Diesta. Aegidius to łacińska forma imienia Gillis."
     },
     {
       "id": "q_2f581509b09c4c47af0ce0b274e1d44f",
@@ -991,16 +991,16 @@
     {
       "id": "q_ecc431459dd3415189745edf6f080568",
       "subcategory": "Standardy ISO",
-      "question": "Który standard ISO definiuje model koncepcyjny schematów metadanych geograficznych?",
+      "question": "Która część rodziny norm ISO 19100 definiuje podstawowy schemat opisu informacji geograficznej i usług za pomocą metadanych?",
       "options": [
-        "ISO 19115",
+        "ISO 19115-1",
         "ISO 19111",
         "ISO 19109",
         "ISO 19107"
       ],
-      "answer": "ISO 19115",
-      "explanation_correct": "ISO 19115 określa schemat metadanych dla informacji geograficznej, obejmując opis danych i usług.",
-      "explanation_incorrect": "ISO 19111 dotyczy referencji przestrzennych, 19109 reguł aplikacyjnych, a 19107 geometrii.",
+      "answer": "ISO 19115-1",
+      "explanation_correct": "ISO 19115-1 definiuje schemat metadanych potrzebnych do opisu informacji geograficznej oraz usług.",
+      "explanation_incorrect": "ISO 19111 dotyczy odniesień przestrzennych za pomocą współrzędnych, ISO 19109 schematów aplikacyjnych, a ISO 19107 schematu przestrzennego.",
       "last_verified_at": "2026-06-12T15:09:24.623Z",
       "verifying_model": "google/gemini-3-flash-preview"
     },
@@ -1035,7 +1035,7 @@
     {
       "id": "q_0ceebb1684dc43c488bf93fe1b51816a",
       "subcategory": "Hydrografia",
-      "question": "Jaka linia na mapie hydrograficznej łączy punkty o jednakowym poziomie wód podziemnych?",
+      "question": "Jak nazywa się linia łącząca na mapie punkty o tej samej wysokości piezometrycznej w warstwie wodonośnej pod ciśnieniem?",
       "options": [
         "Izopieza",
         "Izohipsa",
@@ -1043,8 +1043,8 @@
         "Izoterma"
       ],
       "answer": "Izopieza",
-      "explanation_correct": "Izopieza to linia łącząca punkty o jednakowym ciśnieniu lub poziomie wód podziemnych.",
-      "explanation_incorrect": "Izohipsa to poziom terenu, izobata głębokość wody, a izoterma temperaturę.",
+      "explanation_correct": "Izopieza łączy punkty o jednakowej wysokości piezometrycznej, czyli o tej samej wysokości, na którą podniosłaby się woda w piezometrze.",
+      "explanation_incorrect": "Izohipsa łączy punkty o równej wysokości terenu, izobata punkty o równej głębokości, a izoterma punkty o równej temperaturze.",
       "last_verified_at": "2026-06-12T15:09:24.623Z",
       "verifying_model": "google/gemini-3-flash-preview"
     },
@@ -1497,16 +1497,16 @@
     {
       "id": "q_a4df50360b63412cb07042c3e63bc3ea",
       "subcategory": "Leśnictwo",
-      "question": "Która mapa leśna przedstawia rozmieszczenie i strukturę drzewostanów?",
+      "question": "Która mapa lasu pokazuje drzewostany, wyróżniając je m.in. według gatunku panującego i wieku?",
       "options": [
         "Mapa drzewostanowa",
         "Mapa typów siedliskowych",
         "Mapa fitosocjologiczna",
-        "Mapa gospodarcza lasu"
+        "Mapa dróg leśnych"
       ],
       "answer": "Mapa drzewostanowa",
-      "explanation_correct": "Mapa drzewostanowa pokazuje rozmieszczenie gatunków drzew, ich wiek, wysokość i inne cechy.",
-      "explanation_incorrect": "Mapa typów siedliskowych klasyfikuje siedliska, fitosocjologiczna – zbiorowiska roślinne, a gospodarcza – plany użytkowania.",
+      "explanation_correct": "Mapa drzewostanowa przedstawia rozmieszczenie drzewostanów oraz wybrane cechy, m.in. gatunek panujący i wiek.",
+      "explanation_incorrect": "Mapa siedlisk pokazuje typy siedlisk, mapa fitosocjologiczna zbiorowiska roślinne, a mapa dróg sieć komunikacyjną.",
       "last_verified_at": "2026-06-12T15:09:24.626Z",
       "verifying_model": "google/gemini-3-flash-preview"
     },

@@ -29,12 +29,12 @@
       "subcategory": "Cell Biology",
       "question": "Which organelle is widely known as the powerhouse of the cell?",
       "options": [
-        "Mitochondria",
+        "Mitochondrion",
         "Lysosome",
         "Vacuole",
         "Endoplasmic Reticulum"
       ],
-      "answer": "Mitochondria",
+      "answer": "Mitochondrion",
       "explanation_correct": "Mitochondria are responsible for generating most of the cell's supply of adenosine triphosphate (ATP), used as a source of chemical energy.",
       "explanation_incorrect": "Lysosomes are involved in waste processing, vacuoles serve as storage, and the endoplasmic reticulum is primarily responsible for protein and lipid synthesis.",
       "last_verified_at": "2026-06-12T16:21:14.594Z",
@@ -43,7 +43,7 @@
     {
       "id": "q_329847490ad444dfaaa87bfac7d34db2",
       "subcategory": "Genetics",
-      "question": "How is the geometric structure of the DNA molecule described?",
+      "question": "What is the characteristic geometric structure of standard double-stranded DNA?",
       "options": [
         "Double helix",
         "Triple strand",
@@ -84,7 +84,7 @@
       ],
       "answer": "Capsid",
       "explanation_correct": "The capsid is a shell built from protein subunits called capsomeres that protects the viral genetic material.",
-      "explanation_incorrect": "An envelope is an outer membrane, a nucleoid represents bacterial genetic structure, and plasmids are small circular DNA molecules found in bacteria.",
+      "explanation_incorrect": "An envelope is an outer membrane, a nucleoid is a DNA-containing region in prokaryotic cells, and plasmids are usually extrachromosomal DNA molecules.",
       "last_verified_at": "2026-06-12T16:21:14.594Z",
       "verifying_model": "google/gemini-3-flash-preview"
     },
@@ -107,7 +107,7 @@
     {
       "id": "q_8e201c18c24d469eb748662cbb9d8fef",
       "subcategory": "Microscopy",
-      "question": "Which instrument uses a focused beam of particles to visualize biological samples at extremely high magnification?",
+      "question": "Which instrument uses a focused beam of electrons to visualize biological samples at extremely high magnification?",
       "options": [
         "Electron microscope",
         "Light microscope",
@@ -227,7 +227,7 @@
         "Adenovirus"
       ],
       "answer": "Bacteriophage",
-      "explanation_correct": "A bacteriophage is a specialized type of virus that binds to bacterial cell walls to inject its genetic material.",
+      "explanation_correct": "A bacteriophage is a virus that infects bacteria and replicates using its bacterial host.",
       "explanation_incorrect": "Retroviruses, oncoviruses, and adenoviruses are distinct classifications that typically infect eukaryotic hosts.",
       "last_verified_at": "2026-06-12T16:21:14.594Z",
       "verifying_model": "google/gemini-3-flash-preview"
@@ -307,7 +307,7 @@
         "Negative stain"
       ],
       "answer": "Gram stain",
-      "explanation_correct": "The Gram stain is a fundamental method that distinguishes bacteria into Gram-positive or Gram-negative based on peptidoglycan thickness.",
+      "explanation_correct": "Gram staining distinguishes bacteria according to whether they retain crystal violet after the decolorization step, a behavior linked to differences in their cell envelopes.",
       "explanation_incorrect": "Acid-fast staining also probes cell-wall properties, but distinguishes acid-fast organisms rather than the Gram-positive and Gram-negative groups.",
       "last_verified_at": "2026-06-12T16:21:14.594Z",
       "verifying_model": "google/gemini-3-flash-preview"
@@ -324,7 +324,7 @@
       ],
       "answer": "Golgi apparatus",
       "explanation_correct": "The Golgi apparatus acts like a post office, processing and tagging proteins for transport throughout or outside the cell.",
-      "explanation_incorrect": "Mitochondria produce energy, ribosomes synthesize proteins, and the endoplasmic reticulum is the site of production, not final modification or shipping.",
+      "explanation_incorrect": "Ribosomes synthesize proteins; the endoplasmic reticulum also helps process and transport many proteins before they reach the Golgi apparatus.",
       "last_verified_at": "2026-06-12T16:21:14.594Z",
       "verifying_model": "google/gemini-3-flash-preview"
     },
@@ -419,7 +419,7 @@
         "Plankton"
       ],
       "answer": "Biofilm",
-      "explanation_correct": "A biofilm is a structured community of microbes that adheres to surfaces and is highly resistant to antimicrobials.",
+      "explanation_correct": "A biofilm is a community of microorganisms associated with a surface and an extracellular matrix. Biofilms can show increased tolerance to antimicrobial treatments.",
       "explanation_incorrect": "Colonies are cluster groups, cultures are laboratory-grown samples, and plankton are free-floating organisms.",
       "last_verified_at": "2026-06-12T16:21:14.594Z",
       "verifying_model": "google/gemini-3-flash-preview"
@@ -532,7 +532,7 @@
       ],
       "answer": "Agar",
       "explanation_correct": "Agar is a polysaccharide derived from seaweed extract used to create solid surfaces for microbial colonies.",
-      "explanation_incorrect": "Peptone is a protein source, gelatin is animal-derived, and starch is a complex carbohydrate not used for solidification.",
+      "explanation_incorrect": "Peptone is a nutrient mixture, gelatin is animal-derived, and starch is a carbohydrate; agar is the standard solidifying agent described here.",
       "last_verified_at": "2026-06-12T16:21:14.594Z",
       "verifying_model": "google/gemini-3-flash-preview"
     },
@@ -683,7 +683,7 @@
     {
       "id": "q_d7383822be9248ac818398fcde6850f8",
       "subcategory": "Microbiology",
-      "question": "Which category of bacteria appears purple after undergoing a standard differential staining procedure?",
+      "question": "Which category of bacteria typically appears purple after Gram staining?",
       "options": [
         "Gram-positive",
         "Gram-negative",
@@ -691,7 +691,7 @@
         "Cyanobacteria"
       ],
       "answer": "Gram-positive",
-      "explanation_correct": "Gram-positive bacteria retain the crystal violet dye due to their thick peptidoglycan layers.",
+      "explanation_correct": "Gram-positive bacteria typically retain the crystal violet stain after the Gram decolorization step.",
       "explanation_incorrect": "Gram-negative bacteria lose the stain, while the others belong to different staining or phylogenetic classes.",
       "last_verified_at": "2026-06-12T16:21:14.595Z",
       "verifying_model": "google/gemini-3-flash-preview"
@@ -836,7 +836,7 @@
       ],
       "answer": "ATP",
       "explanation_correct": "Adenosine triphosphate (ATP) captures chemical energy from the breakdown of food and releases it to fuel other processes.",
-      "explanation_incorrect": "While others are involved in energy, only ATP is the universal currency for cellular work.",
+      "explanation_incorrect": "GTP and other molecules also transfer energy or reducing power; ATP is often described as the primary energy currency of cells.",
       "last_verified_at": "2026-06-12T16:21:14.595Z",
       "verifying_model": "google/gemini-3-flash-preview"
     },
@@ -1332,7 +1332,7 @@
       ],
       "answer": "Apoptosis",
       "explanation_correct": "Apoptosis is a highly controlled form of cell death used to remove unwanted or damaged cells.",
-      "explanation_incorrect": "Necrosis is accidental cell death due to injury, while mitosis and meiosis refer to reproductive cell division processes.",
+      "explanation_incorrect": "Necrosis describes cell death with different characteristics and can occur after injury; some necrotic pathways are regulated. Mitosis and meiosis concern cell division.",
       "last_verified_at": "2026-06-12T16:21:14.596Z",
       "verifying_model": "google/gemini-3-flash-preview"
     },
@@ -1419,7 +1419,7 @@
     {
       "id": "q_e182e5c59a82434c861f680e65c5a294",
       "subcategory": "Microbiology",
-      "question": "What heat-based method is used to eliminate pathogens in liquids like milk without destroying its quality?",
+      "question": "What heat-based method uses controlled time and temperature to reduce harmful microorganisms in milk?",
       "options": [
         "Pasteurization",
         "Sterilization",
@@ -1476,7 +1476,7 @@
       ],
       "answer": "Plasma membrane",
       "explanation_correct": "The plasma membrane is a phospholipid bilayer that acts as a selectively permeable barrier.",
-      "explanation_incorrect": "The nucleus houses DNA, the cytoskeleton provides structural support, and the cell wall is rigid, not selective.",
+      "explanation_incorrect": "The nucleus houses DNA, the cytoskeleton helps organize the cell, and a cell wall provides external support. The plasma membrane controls transport across the cell boundary.",
       "last_verified_at": "2026-06-12T16:21:14.596Z",
       "verifying_model": "google/gemini-3-flash-preview"
     },

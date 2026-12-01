@@ -25,6 +25,8 @@ Migracja przypisuje losowe, trwałe ID i zachowuje wcześniej nadane identyfikat
 
 Dokładne duplikaty to znormalizowane treści w tym samym języku. Podobieństwo słów jest heurystyką. Wspólna odpowiedź, przypuszczalny odpowiednik językowy i ostrzeżenie o spoilerze wymagają oceny. Kontrola źródeł stanowi osobny wynik.
 
+Oceny ostrzeżeń z przebiegu uzupełniającego zapisano w `audit-state/lint-reviews.jsonl`. Rekord zawiera ID pytania, hash ocenionej treści, uzasadnienie oraz informację, czy reguła nadal zgłasza ostrzeżenie po poprawkach. Status `requires_source` wskazuje potrzebę weryfikacji źródłowej. `same_fact` wskazuje potwierdzone powtórzenie wiedzy, a `pair_reviews` zawiera uzasadnienie porównania. Aktualny wynik `lint` jest surowym pomiarem reguł i może nadal obejmować ocenione sygnały.
+
 ## Zadania audytu
 
 ```sh
