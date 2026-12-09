@@ -89,7 +89,7 @@ Use `./trivia index`, `./trivia search` and `./trivia lint` to inspect the local
 
 The Tauri 2 desktop game bundles every indexed question pack, styles, and fonts for offline play from the first launch. The AI generator is available in the web version.
 
-Download the file for your platform from a [Trivia Desktop workflow run](https://github.com/ventus34/trivia/actions/workflows/trivia-desktop.yml):
+Download the file for your platform from the latest [GitHub release](https://github.com/ventus34/trivia/releases/latest).
 
 - **macOS 13+**. Extract `Trivia-macos-universal.zip` and open `Trivia.app` on Apple Silicon or Intel. macOS may ask you to approve the ad-hoc signed test app in Privacy & Security.
 - **Windows x64**. Extract `Trivia-windows-x64.zip` and run `trivia.exe`. The game uses the system Microsoft Edge WebView2 Runtime.
@@ -106,6 +106,8 @@ npm run tauri -- build -- --locked
 ```
 
 Build outputs are under `src-tauri/target/release`. Native builds prepare `dist-desktop` from the same game files as the static web version. Run `npm run build:desktop` to refresh those assets after editing the frontend during `tauri dev`.
+
+To publish a desktop release, commit the version in `src-tauri/tauri.conf.json`, `src-tauri/Cargo.toml` and `src-tauri/Cargo.lock` to `main`. Push a matching `vMAJOR.MINOR.PATCH` tag for that commit, for example `v0.2.0`. [GitHub Actions](https://github.com/ventus34/trivia/actions/workflows/trivia-desktop.yml) publishes the release with all three downloads after the platform builds pass.
 
 ### Automatic Database Scanning
 
@@ -226,7 +228,7 @@ Użyj `./trivia index`, `./trivia search` i `./trivia lint`, aby sprawdzić loka
 
 Gra w Tauri 2 zawiera wszystkie paczki z katalogu, style i fonty. Działa offline od pierwszego uruchomienia. Generator AI jest dostępny w wersji webowej.
 
-Pobierz plik dla swojego systemu z [uruchomienia workflow Trivia Desktop](https://github.com/ventus34/trivia/actions/workflows/trivia-desktop.yml):
+Pobierz plik dla swojego systemu z najnowszego [wydania na GitHubie](https://github.com/ventus34/trivia/releases/latest).
 
 - **macOS 13+**. Rozpakuj `Trivia-macos-universal.zip` i otwórz `Trivia.app` na Apple Silicon lub Intelu. System może poprosić o zatwierdzenie aplikacji testowej z podpisem ad hoc w ustawieniach Prywatność i ochrona.
 - **Windows x64**. Rozpakuj `Trivia-windows-x64.zip` i uruchom `trivia.exe`. Gra używa systemowego środowiska Microsoft Edge WebView2 Runtime.
@@ -243,6 +245,8 @@ npm run tauri -- build -- --locked
 ```
 
 Build zapisuje pliki w `src-tauri/target/release`. Zasoby `dist-desktop` powstają automatycznie z tych samych plików gry co wersja webowa. Aby odświeżyć je po zmianie frontendu w trakcie pracy z `tauri dev`, uruchom `npm run build:desktop`.
+
+Aby opublikować wydanie, zapisz numer wersji w `src-tauri/tauri.conf.json`, `src-tauri/Cargo.toml` i `src-tauri/Cargo.lock` w commicie na `main`. Wypchnij dla tego commitu pasujący tag `vMAJOR.MINOR.PATCH`, np. `v0.2.0`. [GitHub Actions](https://github.com/ventus34/trivia/actions/workflows/trivia-desktop.yml) opublikuje wydanie z trzema plikami, gdy buildy na wszystkich platformach przejdą pomyślnie.
 
 ### Automatyczne skanowanie baz pytań
 

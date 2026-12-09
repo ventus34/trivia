@@ -3,6 +3,7 @@ name: Trivia Desktop
 on:
   push:
     branches: [main]
+    tags: ['v*']
   pull_request:
     paths:
       - '.github/workflows/trivia-desktop.yml'
@@ -48,6 +49,17 @@ jobs:
         with:
           node-version: '24'
           cache: npm
+      - name: Check release version
+        if: github.event_name == 'push' && github.ref_type == 'tag'
+        shell: bash
+        env:
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: |
+          version=$(node -p "require('./src-tauri/tauri.conf.json').version")
+          if [[ ! "$RELEASE_TAG" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ || "$RELEASE_TAG" != "v$version" ]]; then
+            echo "::error::Release tag must be vMAJOR.MINOR.PATCH and match the Tauri version ($version)."
+            exit 1
+          fi
       - name: Install Linux build dependencies
         if: runner.os == 'Linux'
         run: |
@@ -91,3 +103,55 @@ jobs:
           path: ${{ matrix.file }}
           archive: false
           if-no-files-found: error
+          overwrite: true
+
+  release:
+    name: Publish desktop release
+    if: github.event_name == 'push' && github.ref_type == 'tag'
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    concurrency:
+      group: desktop-release-${{ github.ref }}
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: Trivia-*
+          merge-multiple: true
+          skip-decompress: true
+          path: release-assets
+      - name: Publish the release with all desktop builds
+        shell: bash
+        working-directory: release-assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: |
+          assets=(Trivia-macos-universal.zip Trivia-windows-x64.zip Trivia-linux-x64.AppImage)
+          for asset in "${assets[@]}"; do
+            if [[ ! -s "$asset" ]]; then
+              echo "::error::Missing or empty release asset $asset."
+              exit 1
+            fi
+          done
+
+          if release=$(gh release view "$RELEASE_TAG" --json isDraft,assets); then
+            if [[ $(jq -r '.isDraft' <<< "$release") == false ]]; then
+              for asset in "${assets[@]}"; do
+                if ! jq -e --arg name "$asset" 'any(.assets[]; .name == $name and .size > 0)' <<< "$release" > /dev/null; then
+                  echo "::error::Published release $RELEASE_TAG is missing $asset."
+                  exit 1
+                fi
+              done
+              echo "Release $RELEASE_TAG is already published with all desktop builds."
+              exit 0
+            fi
+          else
+            gh release create "$RELEASE_TAG" --draft --verify-tag --title "Trivia $RELEASE_TAG" --generate-notes
+          fi
+
+          gh release upload "$RELEASE_TAG" "${assets[@]}" --clobber
+          gh release edit "$RELEASE_TAG" --draft=false
