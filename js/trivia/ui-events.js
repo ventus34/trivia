@@ -1,6 +1,8 @@
 import { UI } from './dom.js';
 import { gameState, setState } from './state.js';
 import { getApiAdapter } from './services/api-service.js';
+import { isSelectedDatabaseReady } from './category-selection.js';
+import { applyCategorySelection } from './ui-setup.js';
 import {
   setLanguage,
   updateDescriptions,
@@ -11,7 +13,11 @@ import {
   updateCategoryInputs,
 } from './ui.js';
 import { hideHistoryModal } from './ui-history.js';
-import { restartGame, downloadGameState, handleStateUpload } from './persistence.js';
+import {
+  restartGame,
+  downloadGameState,
+  handleStateUpload,
+} from './services/persistence-service.js';
 import {
   initializeGame,
   askQuestion,
@@ -304,12 +310,22 @@ export function setupEventListeners() {
     });
   }
 
+  let latestDatabaseFile = 0;
   if (UI.dbFileUpload) {
     UI.dbFileUpload.addEventListener('change', (e) => {
       const file = e.target.files[0];
       if (!file) return;
+      const request = ++latestDatabaseFile;
+      const selection = gameState.selectedCategoryIds;
       const reader = new FileReader();
       reader.onload = (evt) => {
+        if (
+          request !== latestDatabaseFile ||
+          selection !== gameState.selectedCategoryIds ||
+          gameState.gameId
+        ) {
+          return;
+        }
         try {
           let data;
           const rawText = evt.target.result;
@@ -341,14 +357,6 @@ export function setupEventListeners() {
           gameState.allCategories.push(...customCats);
 
           gameState.selectedCategoryIds = customCats.map((c) => c.id);
-          localStorage.setItem(
-            'trivia_selected_category_ids',
-            JSON.stringify(gameState.selectedCategoryIds)
-          );
-
-          import('./ui.js').then((ui) => {
-            ui.renderSelectedCategoriesPreview();
-          });
 
           const api = getApiAdapter();
           if (api && api.setCustomDatabase) {
@@ -432,14 +440,6 @@ export function setupEventListeners() {
         gameState.allCategories.push(...customCats);
 
         gameState.selectedCategoryIds = customCats.map((c) => c.id);
-        localStorage.setItem(
-          'trivia_selected_category_ids',
-          JSON.stringify(gameState.selectedCategoryIds)
-        );
-
-        import('./ui.js').then((ui) => {
-          ui.renderSelectedCategoriesPreview();
-        });
 
         const api = getApiAdapter();
         if (api && api.setCustomDatabase) {
@@ -731,21 +731,8 @@ export function setupEventListeners() {
 
   if (UI.btnApplyCategorySelection) {
     UI.btnApplyCategorySelection.addEventListener('click', () => {
-      gameState.selectedCategoryIds = [...(gameState.tempSelectedCategoryIds || [])];
-      localStorage.setItem(
-        'trivia_selected_category_ids',
-        JSON.stringify(gameState.selectedCategoryIds)
-      );
+      applyCategorySelection(gameState.tempSelectedCategoryIds || []);
       closeCategoryPicker();
-
-      import('./ui.js').then((ui) => {
-        ui.renderSelectedCategoriesPreview();
-      });
-
-      const api = getApiAdapter();
-      if (api && gameState.playMode === 'database') {
-        api.loadDatabase('categories');
-      }
     });
   }
 
@@ -770,6 +757,8 @@ export function setupEventListeners() {
   });
 
   UI.playAgainBtn.addEventListener('click', () => {
+    gameState.gameId = null;
+    if (!isSelectedDatabaseReady(gameState)) getApiAdapter()?.loadDatabase?.('categories');
     UI.winnerScreen.classList.add('hidden');
     UI.setupScreen.classList.remove('hidden');
     if (UI.generatorLinkBtn) UI.generatorLinkBtn.classList.add('hidden');

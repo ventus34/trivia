@@ -417,6 +417,7 @@ export const translations = {
   setup_title: { pl: 'Ustawienia', en: 'Settings' },
   api_error: { pl: 'Błąd API', en: 'API Error' },
   setup_error_title: { pl: 'Błąd konfiguracji', en: 'Setup Error' },
+  category_packs_loading: { pl: 'Wczytywanie pytań…', en: 'Loading questions…' },
   input_error_title: { pl: 'Błąd danych', en: 'Input Error' },
   input_required_title: { pl: 'Wymagane dane', en: 'Input Required' },
   success_title: { pl: 'Sukces', en: 'Success' },

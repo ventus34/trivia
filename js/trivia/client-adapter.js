@@ -8,7 +8,9 @@ import { initializeApp } from './main.js';
 import { gameState, setState } from './state.js';
 import { translations } from './config.js';
 import { notify } from './error-bus.js';
-import { resolveCategoryIds } from './category-selection.js';
+import { loadCategoryCatalog, resolveCategoryIds, sameCategoryIds } from './category-selection.js';
+
+let databaseRequest = 0;
 
 function readJsonSetting(key, fallback, validate) {
   try {
@@ -32,19 +34,31 @@ function readStringSetting(key, fallback) {
   }
 }
 
+function saveSetting(key, value) {
+  try {
+    localStorage.setItem(key, value);
+  } catch (error) {
+    console.warn(`Could not save setting "${key}".`, error);
+  }
+}
+
 const clientAdapter = {
   isConfigured() {
     return gameState.loadedDatabase !== null;
   },
 
   loadSettings() {
-    const savedPlayMode = 'database';
     const savedDbUrl = readStringSetting('trivia_db_url', 'categories');
 
     setState(
       {
-        playMode: savedPlayMode,
+        playMode: 'database',
         databaseUrl: savedDbUrl,
+        selectedCategoryIds: readJsonSetting(
+          'trivia_selected_category_ids',
+          [],
+          (value) => Array.isArray(value) && value.every((id) => typeof id === 'string')
+        ),
         askedQuestions: readJsonSetting(
           'trivia_asked_questions',
           [],
@@ -54,68 +68,55 @@ const clientAdapter = {
       'state:load-playmode'
     );
 
-    if (savedPlayMode === 'database') {
-      this.loadDatabase(savedDbUrl);
-    }
+    return this.loadDatabase('categories');
   },
 
   saveSettings() {
     if (gameState.playMode) {
-      localStorage.setItem('trivia_play_mode', gameState.playMode);
+      saveSetting('trivia_play_mode', gameState.playMode);
     }
     if (gameState.databaseUrl) {
-      localStorage.setItem('trivia_db_url', gameState.databaseUrl);
+      saveSetting('trivia_db_url', gameState.databaseUrl);
+    }
+    if (Array.isArray(gameState.selectedCategoryIds)) {
+      saveSetting('trivia_selected_category_ids', JSON.stringify(gameState.selectedCategoryIds));
     }
     if (gameState.askedQuestions) {
-      localStorage.setItem('trivia_asked_questions', JSON.stringify(gameState.askedQuestions));
+      saveSetting('trivia_asked_questions', JSON.stringify(gameState.askedQuestions));
     }
   },
 
   async loadDatabase(dbUrl) {
-    if (dbUrl === 'custom') {
-      return;
-    }
+    if (dbUrl === 'custom' || gameState.gameId) return;
 
-    if (!gameState.selectedCategoryIds || gameState.selectedCategoryIds.length === 0) {
-      gameState.selectedCategoryIds = readJsonSetting(
-        'trivia_selected_category_ids',
-        [],
-        (value) => Array.isArray(value) && value.every((id) => typeof id === 'string')
-      );
-    }
+    const request = ++databaseRequest;
+    let selectedIds = Array.isArray(gameState.selectedCategoryIds)
+      ? [...gameState.selectedCategoryIds]
+      : [];
+    const needsLoad = selectedIds.length === 6;
+    setState({ loadedCategoryIds: [], isLoadingCategories: needsLoad }, 'state:category-selection');
+    if (!needsLoad) return;
 
-    if (!gameState.selectedCategoryIds || gameState.selectedCategoryIds.length !== 6) {
-      console.warn('Need exactly 6 categories selected to load database.');
-      return;
-    }
+    const isCurrent = () =>
+      request === databaseRequest &&
+      !gameState.gameId &&
+      sameCategoryIds(selectedIds, gameState.selectedCategoryIds);
 
     try {
-      console.log('client-adapter.js: Loading categories:', gameState.selectedCategoryIds);
-
       if (!gameState.allCategories || gameState.allCategories.length === 0) {
-        const listRes = await fetch('databases/list.json');
-        if (listRes.ok) {
-          gameState.allCategories = await listRes.json();
-        }
+        const catalog = await loadCategoryCatalog();
+        if (!isCurrent()) return;
+        gameState.allCategories = [...catalog];
       }
 
-      const selectedIds = resolveCategoryIds(
-        gameState.selectedCategoryIds,
-        gameState.allCategories
-      );
-      gameState.selectedCategoryIds = selectedIds;
-      if (selectedIds.length !== 6) {
-        console.warn('Need six distinct categories after resolving saved category IDs.');
-        return;
+      selectedIds = resolveCategoryIds(selectedIds, gameState.allCategories);
+      if (!sameCategoryIds(selectedIds, gameState.selectedCategoryIds)) {
+        gameState.selectedCategoryIds = [...selectedIds];
       }
+      if (selectedIds.length !== 6) return;
 
       const fetchPromises = selectedIds.map(async (id) => {
         const cat = gameState.allCategories?.find((c) => c.id === id);
-        if (!cat) {
-          console.warn(`Category not found in index: ${id}`);
-          return null;
-        }
-
         if (cat.is_custom) {
           return cat;
         }
@@ -125,13 +126,8 @@ const clientAdapter = {
         return await catRes.json();
       });
 
-      const results = await Promise.all(fetchPromises);
-      const loadedCats = results.filter(Boolean);
-
-      if (gameState.gameId) {
-        console.log('client-adapter.js: Game already in progress, skipping merge database fetch.');
-        return;
-      }
+      const loadedCats = await Promise.all(fetchPromises);
+      if (!isCurrent()) return;
 
       const mergedQuestions = [];
       const categoryNames = [];
@@ -155,18 +151,17 @@ const clientAdapter = {
       setState(
         {
           loadedDatabase: data,
+          loadedCategoryIds: selectedIds,
+          isLoadingCategories: false,
           categories: categoryNames,
         },
         'state:database-loaded'
       );
 
-      console.log(
-        `client-adapter.js: Merged database loaded successfully with ${mergedQuestions.length} questions.`
-      );
-
       const event = new CustomEvent('database-loaded', { detail: data });
       window.dispatchEvent(event);
     } catch (err) {
+      if (!isCurrent()) return;
       console.error('client-adapter.js: Failed to load category JSONs', err);
       notify(
         {
@@ -178,13 +173,20 @@ const clientAdapter = {
         },
         'error'
       );
+    } finally {
+      if (request === databaseRequest && gameState.isLoadingCategories) {
+        setState({ isLoadingCategories: false }, 'state:category-selection');
+      }
     }
   },
 
   setCustomDatabase(data) {
+    databaseRequest++;
     setState(
       {
         loadedDatabase: data,
+        loadedCategoryIds: [...(gameState.selectedCategoryIds || [])],
+        isLoadingCategories: false,
         categories: data.categories || [],
       },
       'state:database-loaded'
@@ -218,24 +220,23 @@ const clientAdapter = {
       );
     }
 
-    const asked = gameState.askedQuestions || [];
+    let asked = gameState.askedQuestions || [];
     let available = allQs.filter((q) => !asked.includes(q.question));
 
     if (available.length === 0) {
       console.log(
         `client-adapter: All questions in "${category}" have been asked. Resetting history for this category.`
       );
-      const newAsked = asked.filter((qText) => !allQs.map((q) => q.question).includes(qText));
-      setState({ askedQuestions: newAsked }, 'state:reset-asked');
-      localStorage.setItem('trivia_asked_questions', JSON.stringify(newAsked));
+      const categoryQuestions = new Set(allQs.map((q) => q.question));
+      asked = asked.filter((qText) => !categoryQuestions.has(qText));
       available = allQs;
     }
 
     const q = available[Math.floor(Math.random() * available.length)];
 
-    const updatedAsked = [...(gameState.askedQuestions || []), q.question];
+    const updatedAsked = [...asked, q.question];
     setState({ askedQuestions: updatedAsked }, 'state:add-asked');
-    localStorage.setItem('trivia_asked_questions', JSON.stringify(updatedAsked));
+    saveSetting('trivia_asked_questions', JSON.stringify(updatedAsked));
 
     return {
       question: q.question,

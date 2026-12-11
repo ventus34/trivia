@@ -9,7 +9,7 @@ import { translations } from './config.js';
 import { gameState } from './state.js';
 import { notify } from './error-bus.js';
 import { setLanguage, registerUIHandlers, goToWizardStep } from './ui.js';
-import { loadGameState, restoreGameState } from './persistence.js';
+import { loadGameState, restoreGameState } from './services/persistence-service.js';
 import {
   askQuestion, handleSquareClick, checkWinCondition, nextTurn, previewAnswerOutcome, commitAnswerVerdict,
 } from './game-flow.js';
@@ -90,12 +90,12 @@ export async function initializeApp(apiAdapter) {
     console.log('main.js: no saved game found, load last game button will remain hidden');
   }
 
+  setupStateSubscriptions();
+
   const api = getApiAdapter();
   if (api && api.loadSettings) {
     api.loadSettings();
   }
-
-  setupStateSubscriptions();
 
   if (shouldLoadGame && savedGame) {
     restoreGameState(savedGame);

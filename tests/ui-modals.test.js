@@ -72,7 +72,7 @@ vi.mock('../js/trivia/ui-handlers.js', () => ({
     checkWinCondition: vi.fn(),
   },
 }));
-vi.mock('../js/trivia/persistence.js', () => ({ saveGameState: vi.fn() }));
+vi.mock('../js/trivia/services/persistence-service.js', () => ({ saveGameState: vi.fn() }));
 vi.mock('../js/trivia/error-bus.js', () => ({ notify: vi.fn() }));
 vi.mock('../js/trivia/services/api-service.js', () => ({ getApiAdapter: () => null }));
 vi.mock('../js/trivia/store.js', () => ({ emit: vi.fn() }));

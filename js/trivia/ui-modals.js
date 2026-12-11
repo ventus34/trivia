@@ -9,7 +9,7 @@ import { UI } from './dom.js';
 import { renderExplanation } from './explanations.js';
 import { clearAnswerReadingCards, refreshAnswerReadingCards } from './reading-cards.js';
 import { uiHandlers } from './ui-handlers.js';
-import { saveGameState } from './persistence.js';
+import { saveGameState } from './services/persistence-service.js';
 import { notify } from './error-bus.js';
 import { getApiAdapter } from './services/api-service.js';
 import { emit } from './store.js';

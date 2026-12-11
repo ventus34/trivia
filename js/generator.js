@@ -251,7 +251,7 @@ async function renderDirCategoryList() {
   const header = document.createElement('div');
   header.className = 'flex items-center justify-between text-[10px] text-gray-500 pb-1';
   header.innerHTML = `
-        <span class="truncate">&#128193; <span class="text-gray-400 font-semibold">${openedDirHandle.name}</span></span>
+        <span class="truncate">&#128193; <span class="text-gray-400 font-semibold">${escapeHtml(openedDirHandle.name)}</span></span>
         <div class="flex gap-1.5 ml-2 shrink-0">
             <button id="load-all-dir-btn" class="text-indigo-400 font-semibold">&#128229; ${currentLanguage === 'pl' ? 'Wczytaj wszystkie' : 'Load all'}</button>
             <button id="refresh-dir-btn" class="text-indigo-400 font-semibold">&#8635; ${currentLanguage === 'pl' ? 'Odśwież' : 'Refresh'}</button>
@@ -266,7 +266,7 @@ async function renderDirCategoryList() {
     item.className =
       'flex items-center justify-between gap-2 bg-slate-900 border border-slate-800 rounded-lg px-2.5 py-1.5';
     item.innerHTML = `
-            <span class="text-xs text-gray-300 truncate font-mono">${name.replace('.json', '')}</span>
+            <span class="text-xs text-gray-300 truncate font-mono">${escapeHtml(name.replace('.json', ''))}</span>
             <button class="load-dir-btn bg-indigo-600 hover:bg-indigo-700 text-white text-[10px] font-semibold px-2 py-1 rounded">${currentLanguage === 'pl' ? 'Dodaj do puli' : 'Add to pool'}</button>
         `;
     item.querySelector('.load-dir-btn').addEventListener('click', async () => {
@@ -341,17 +341,19 @@ function addCategoryRow(name = '', description = '') {
         <div class="flex-grow grid grid-cols-1 md:grid-cols-2 gap-3">
             <div class="flex flex-col">
                 <label class="text-[10px] text-gray-400 font-semibold mb-1 uppercase tracking-wider" data-lang-key="gen_category_name_label">${nameLabel}</label>
-                <input type="text" class="category-name-input px-3 py-2 bg-slate-800 border border-slate-700 rounded-md text-sm text-white focus:outline-none focus:border-indigo-500" value="${name}">
+                <input type="text" class="category-name-input px-3 py-2 bg-slate-800 border border-slate-700 rounded-md text-sm text-white focus:outline-none focus:border-indigo-500">
             </div>
             <div class="flex flex-col">
                 <label class="text-[10px] text-gray-400 font-semibold mb-1 uppercase tracking-wider" data-lang-key="gen_category_desc_label">${descLabel}</label>
-                <input type="text" class="category-desc-input px-3 py-2 bg-slate-800 border border-slate-700 rounded-md text-sm text-white focus:outline-none focus:border-indigo-500" value="${description}">
+                <input type="text" class="category-desc-input px-3 py-2 bg-slate-800 border border-slate-700 rounded-md text-sm text-white focus:outline-none focus:border-indigo-500">
             </div>
         </div>
         <div class="flex items-end justify-end md:pb-1">
             <button type="button" class="remove-cat-btn bg-red-950/40 hover:bg-red-900 border border-red-750/30 hover:border-red-600 text-red-400 hover:text-white p-2 rounded-md transition-colors">❌</button>
         </div>
     `;
+  row.querySelector('.category-name-input').value = name;
+  row.querySelector('.category-desc-input').value = description;
   row.querySelector('.remove-cat-btn').addEventListener('click', () => {
     row.remove();
     if (UI.categoriesList.querySelectorAll('.category-input-row').length === 0) addCategoryRow();
@@ -553,21 +555,7 @@ async function fetchCategorySuggestions() {
       throw new Error('Invalid format from AI');
     }
 
-    UI.suggestCatsList.innerHTML = '';
-    res.categories.forEach((cat, index) => {
-      const id = `suggest-cat-${index}`;
-      const div = document.createElement('div');
-      div.className =
-        'flex items-start gap-3 bg-slate-950 p-3 rounded-lg border border-slate-800 hover:border-slate-700 transition-colors';
-      div.innerHTML = `
-        <input type="checkbox" id="${id}" data-name="${encodeURIComponent(cat.name)}" data-desc="${encodeURIComponent(cat.description || '')}" checked class="mt-1 h-4 w-4 rounded border-slate-700 bg-slate-800 text-indigo-600 focus:ring-indigo-500">
-        <label for="${id}" class="flex-grow cursor-pointer select-none">
-          <span class="block text-sm font-bold text-white">${cat.name}</span>
-          <span class="block text-xs text-gray-400 mt-0.5">${cat.description || ''}</span>
-        </label>
-      `;
-      UI.suggestCatsList.appendChild(div);
-    });
+    UI.suggestCatsList.replaceChildren(...res.categories.map(renderCategorySuggestion));
 
     UI.suggestCatsLoading.classList.add('hidden');
     UI.suggestCatsList.classList.remove('hidden');
@@ -577,6 +565,33 @@ async function fetchCategorySuggestions() {
     showNotification(translations.gen_suggest_fetch_error[currentLanguage], true);
     closeSuggestCatsModal();
   }
+}
+
+export function renderCategorySuggestion(category, index) {
+  const row = document.createElement('div');
+  row.className =
+    'flex items-start gap-3 bg-slate-950 p-3 rounded-lg border border-slate-800 hover:border-slate-700 transition-colors';
+
+  const checkbox = document.createElement('input');
+  checkbox.type = 'checkbox';
+  checkbox.id = `suggest-cat-${index}`;
+  checkbox.className = 'mt-1 h-4 w-4 rounded border-slate-700 bg-slate-800 text-indigo-600 focus:ring-indigo-500';
+  checkbox.checked = true;
+  checkbox.dataset.name = category.name;
+  checkbox.dataset.desc = category.description || '';
+
+  const label = document.createElement('label');
+  label.htmlFor = checkbox.id;
+  label.className = 'flex-grow cursor-pointer select-none';
+  const name = document.createElement('span');
+  name.className = 'block text-sm font-bold text-white';
+  name.textContent = checkbox.dataset.name;
+  const description = document.createElement('span');
+  description.className = 'block text-xs text-gray-400 mt-0.5';
+  description.textContent = checkbox.dataset.desc;
+  label.append(name, description);
+  row.append(checkbox, label);
+  return row;
 }
 
 function addSelectedSuggestedCategories() {
@@ -590,8 +605,7 @@ function addSelectedSuggestedCategories() {
 
   let addedCount = 0;
   UI.suggestCatsList.querySelectorAll('input[type="checkbox"]:checked').forEach((cb) => {
-    const name = decodeURIComponent(cb.dataset.name);
-    const desc = decodeURIComponent(cb.dataset.desc);
+    const { name, desc } = cb.dataset;
 
     if (emptyRows.length > 0) {
       const rowToOverwrite = emptyRows.shift();
@@ -1238,14 +1252,14 @@ function updateTable() {
     tr.className = 'hover:bg-slate-800 transition-colors group border-b border-slate-800';
     tr.innerHTML = `
             <td class="px-4 py-3 text-xs font-semibold text-indigo-400">
-                ${q.category}<br>
-                <span class="text-[10px] text-gray-500 font-normal">${q.subcategory}</span>
-                <span class="ml-1 text-[9px] bg-slate-800 text-slate-400 px-1 py-0.5 rounded font-mono uppercase">${q.language || 'pl'}</span>
+                ${escapeHtml(q.category)}<br>
+                <span class="text-[10px] text-gray-500 font-normal">${escapeHtml(q.subcategory)}</span>
+                <span class="ml-1 text-[9px] bg-slate-800 text-slate-400 px-1 py-0.5 rounded font-mono uppercase">${escapeHtml(q.language || 'pl')}</span>
             </td>
-            <td class="px-4 py-3 text-sm text-white font-medium max-w-md">${q.question}</td>
+            <td class="px-4 py-3 text-sm text-white font-medium max-w-md">${escapeHtml(q.question)}</td>
             <td class="px-4 py-3 text-xs">
-                <div class="text-green-400 font-bold mb-1">${q.answer}</div>
-                <div class="text-[10px] text-gray-500 leading-tight">${currentLanguage === 'pl' ? 'Złe' : 'Incorrect'}: ${q.options.filter((o) => o !== q.answer).join(', ')}</div>
+                <div class="text-green-400 font-bold mb-1">${escapeHtml(q.answer)}</div>
+                <div class="text-[10px] text-gray-500 leading-tight">${currentLanguage === 'pl' ? 'Złe' : 'Incorrect'}: ${escapeHtml(q.options.filter((o) => o !== q.answer).join(', '))}</div>
             </td>
             <td class="px-4 py-3 text-center whitespace-nowrap">
                 <div class="flex gap-1 justify-center">
@@ -1280,20 +1294,20 @@ function updateTable() {
         'flex items-center justify-between bg-slate-900 border border-slate-800 p-2.5 rounded-lg text-xs gap-2';
       card.innerHTML = `
                 <div class="flex-grow min-w-0">
-                    <div class="font-bold text-white truncate">${catName}</div>
+                    <div class="font-bold text-white truncate">${escapeHtml(catName)}</div>
                     <div class="text-[10px] text-gray-400">${currentLanguage === 'pl' ? 'Pytań' : 'Questions'}: ${count}</div>
                 </div>
                 <div class="flex gap-1.5">
-                    <button class="save-cat-btn bg-emerald-700 hover:bg-emerald-600 px-2 py-1 rounded text-white" data-cat="${catName}">💾</button>
-                    <button class="export-cat-btn bg-indigo-600 hover:bg-indigo-700 px-2 py-1 rounded text-white" data-cat="${catName}">📥</button>
+                    <button class="save-cat-btn bg-emerald-700 hover:bg-emerald-600 px-2 py-1 rounded text-white">💾</button>
+                    <button class="export-cat-btn bg-indigo-600 hover:bg-indigo-700 px-2 py-1 rounded text-white">📥</button>
                 </div>
             `;
       card
         .querySelector('.save-cat-btn')
-        .addEventListener('click', (e) => saveCategoryToDirectory(e.target.dataset.cat));
+        .addEventListener('click', () => saveCategoryToDirectory(catName));
       card
         .querySelector('.export-cat-btn')
-        .addEventListener('click', (e) => exportCategory(e.target.dataset.cat));
+        .addEventListener('click', () => exportCategory(catName));
       UI.categoryDownloadsGrid.appendChild(card);
     });
   }
@@ -1522,6 +1536,33 @@ function exportCategory(catName) {
   }
 }
 
+export function assignArchiveFilenames(packs) {
+  const filenameKey = (name) => name.normalize('NFC').toLowerCase();
+  const reserved = new Set(packs.map(({ filename }) => filenameKey(filename)));
+  const used = new Set();
+
+  return packs.map((pack) => {
+    const { filename } = pack;
+    if (!used.has(filenameKey(filename))) {
+      used.add(filenameKey(filename));
+      return pack;
+    }
+
+    const dot = filename.lastIndexOf('.');
+    const stem = dot === -1 ? filename : filename.slice(0, dot);
+    const extension = dot === -1 ? '' : filename.slice(dot);
+    let suffix = 2;
+    let uniqueName = `${stem}_${suffix}${extension}`;
+    while (reserved.has(filenameKey(uniqueName))) {
+      suffix++;
+      uniqueName = `${stem}_${suffix}${extension}`;
+    }
+    reserved.add(filenameKey(uniqueName));
+    used.add(filenameKey(uniqueName));
+    return { ...pack, filename: uniqueName };
+  });
+}
+
 async function exportAllCategories() {
   if (generatedQuestions.length === 0) {
     return showNotification(translations.gen_no_questions_export[currentLanguage], true);
@@ -1553,10 +1594,9 @@ async function exportAllCategories() {
 
   try {
     const zip = new JSZip();
-    for (const catName of cats) {
-      for (const { filename, data } of buildCategoryObjects(catName, activeLang)) {
-        zip.file(filename, JSON.stringify(data, null, 2));
-      }
+    const packs = cats.flatMap((catName) => buildCategoryObjects(catName, activeLang));
+    for (const { filename, data } of assignArchiveFilenames(packs)) {
+      zip.file(filename, JSON.stringify(data, null, 2));
     }
 
     const content = await zip.generateAsync({ type: 'blob' });
@@ -1903,9 +1943,9 @@ function renderSpoilersTable() {
 
     let matchLabel = '';
     if (check.method.startsWith('levenshtein')) {
-      matchLabel = `<span class="bg-amber-900/40 text-amber-300 px-2 py-0.5 rounded border border-amber-800/40">Levenshtein (${check.minDistance})</span><br><span class="text-[10px] text-gray-500 font-mono">${currentLanguage === 'pl' ? 'wzór' : 'pattern'}: "${check.matchWord}"</span>`;
+      matchLabel = `<span class="bg-amber-900/40 text-amber-300 px-2 py-0.5 rounded border border-amber-800/40">Levenshtein (${check.minDistance})</span><br><span class="text-[10px] text-gray-500 font-mono">${currentLanguage === 'pl' ? 'wzór' : 'pattern'}: "${escapeHtml(check.matchWord)}"</span>`;
     } else if (check.method.startsWith('prefix')) {
-      matchLabel = `<span class="bg-indigo-900/40 text-indigo-300 px-2 py-0.5 rounded border border-indigo-800/40">Prefiks LCP</span><br><span class="text-[10px] text-gray-500 font-mono">${currentLanguage === 'pl' ? 'wzór' : 'pattern'}: "${check.matchWord}"</span>`;
+      matchLabel = `<span class="bg-indigo-900/40 text-indigo-300 px-2 py-0.5 rounded border border-indigo-800/40">Prefiks LCP</span><br><span class="text-[10px] text-gray-500 font-mono">${currentLanguage === 'pl' ? 'wzór' : 'pattern'}: "${escapeHtml(check.matchWord)}"</span>`;
     }
 
     let actionHtml = '';
@@ -1915,10 +1955,10 @@ function renderSpoilersTable() {
       actionHtml = `<div class="text-center font-bold text-indigo-400">🤖 ${currentLanguage === 'pl' ? 'Generowanie...' : 'Generating...'}</div>`;
       newQuestionInputHtml = `
                 <div class="space-y-2 py-1">
-                    <textarea class="w-full px-2 py-1 bg-slate-950 border border-slate-800 text-gray-500 rounded outline-none text-xs" rows="2" readonly disabled>${item.newQuestionText}</textarea>
-                    <input type="text" class="w-full px-2 py-1 bg-slate-950 border border-slate-800 text-gray-500 rounded outline-none text-xs" readonly disabled value="${item.newAnswerText}">
-                    <textarea class="w-full px-2 py-1 bg-slate-950 border border-slate-800 text-gray-500 rounded outline-none text-xs" rows="2" readonly disabled>${item.explanationCorrect || ''}</textarea>
-                    <textarea class="w-full px-2 py-1 bg-slate-950 border border-slate-800 text-gray-500 rounded outline-none text-xs" rows="2" readonly disabled>${item.explanationIncorrect || ''}</textarea>
+                    <textarea class="w-full px-2 py-1 bg-slate-950 border border-slate-800 text-gray-500 rounded outline-none text-xs" rows="2" readonly disabled>${escapeHtml(item.newQuestionText)}</textarea>
+                    <input type="text" class="w-full px-2 py-1 bg-slate-950 border border-slate-800 text-gray-500 rounded outline-none text-xs" readonly disabled value="${escapeHtml(item.newAnswerText)}">
+                    <textarea class="w-full px-2 py-1 bg-slate-950 border border-slate-800 text-gray-500 rounded outline-none text-xs" rows="2" readonly disabled>${escapeHtml(item.explanationCorrect)}</textarea>
+                    <textarea class="w-full px-2 py-1 bg-slate-950 border border-slate-800 text-gray-500 rounded outline-none text-xs" rows="2" readonly disabled>${escapeHtml(item.explanationIncorrect)}</textarea>
                 </div>
             `;
     } else {
@@ -1933,27 +1973,27 @@ function renderSpoilersTable() {
                 <div class="space-y-2 py-1">
                     <div>
                         <label class="block text-[9px] text-gray-500 font-semibold mb-0.5">${currentLanguage === 'pl' ? 'Nowe Pytanie' : 'New Question'}:</label>
-                        <textarea class="new-q-textarea w-full px-2 py-1 bg-slate-850 border border-slate-700 rounded text-white focus:border-indigo-500 outline-none text-xs" rows="2" data-index="${index}">${item.newQuestionText}</textarea>
+                        <textarea class="new-q-textarea w-full px-2 py-1 bg-slate-850 border border-slate-700 rounded text-white focus:border-indigo-500 outline-none text-xs" rows="2" data-index="${index}">${escapeHtml(item.newQuestionText)}</textarea>
                     </div>
                     <div>
                         <label class="block text-[9px] text-gray-500 font-semibold mb-0.5">${currentLanguage === 'pl' ? 'Nowa Odpowiedź' : 'New Answer'}:</label>
-                        <input type="text" class="new-ans-input w-full px-2 py-1 bg-slate-850 border border-slate-700 rounded text-white focus:border-indigo-500 outline-none text-xs" data-index="${index}" value="${item.newAnswerText}">
+                        <input type="text" class="new-ans-input w-full px-2 py-1 bg-slate-850 border border-slate-700 rounded text-white focus:border-indigo-500 outline-none text-xs" data-index="${index}" value="${escapeHtml(item.newAnswerText)}">
                     </div>
                     <div>
                         <label class="block text-[9px] text-gray-500 font-semibold mb-0.5">${translations.gen_modal_explanation_correct[currentLanguage]}:</label>
-                        <textarea class="new-exp-c-textarea w-full px-2 py-1 bg-slate-850 border border-slate-700 rounded text-white focus:border-indigo-500 outline-none text-xs" rows="2" data-index="${index}">${item.explanationCorrect || ''}</textarea>
+                        <textarea class="new-exp-c-textarea w-full px-2 py-1 bg-slate-850 border border-slate-700 rounded text-white focus:border-indigo-500 outline-none text-xs" rows="2" data-index="${index}">${escapeHtml(item.explanationCorrect)}</textarea>
                     </div>
                     <div>
                         <label class="block text-[9px] text-gray-500 font-semibold mb-0.5">${translations.gen_modal_explanation_incorrect[currentLanguage]}:</label>
-                        <textarea class="new-exp-i-textarea w-full px-2 py-1 bg-slate-850 border border-slate-700 rounded text-white focus:border-indigo-500 outline-none text-xs" rows="2" data-index="${index}">${item.explanationIncorrect || ''}</textarea>
+                        <textarea class="new-exp-i-textarea w-full px-2 py-1 bg-slate-850 border border-slate-700 rounded text-white focus:border-indigo-500 outline-none text-xs" rows="2" data-index="${index}">${escapeHtml(item.explanationIncorrect)}</textarea>
                     </div>
                 </div>
             `;
     }
 
     tr.innerHTML = `
-            <td class="px-4 py-3 font-medium text-gray-300 max-w-xs">${q.question} <br><span class="text-[10px] text-indigo-400 font-semibold uppercase tracking-wider">[${currentLanguage === 'pl' ? 'Język' : 'Language'}: ${q.language || 'pl'}]</span></td>
-            <td class="px-4 py-3 font-bold text-red-400">${q.answer}</td>
+            <td class="px-4 py-3 font-medium text-gray-300 max-w-xs">${escapeHtml(q.question)} <br><span class="text-[10px] text-indigo-400 font-semibold uppercase tracking-wider">[${currentLanguage === 'pl' ? 'Język' : 'Language'}: ${escapeHtml(q.language || 'pl')}]</span></td>
+            <td class="px-4 py-3 font-bold text-red-400">${escapeHtml(q.answer)}</td>
             <td class="px-4 py-3">${matchLabel}</td>
             <td class="px-4 py-3">${newQuestionInputHtml}</td>
             <td class="px-4 py-3 text-center">${actionHtml}</td>
@@ -2141,7 +2181,7 @@ async function rewriteAllSpoilers() {
         const partNum = Math.floor(i / BATCH_SIZE) + 1;
         const totalParts = Math.ceil(total / BATCH_SIZE);
 
-        UI.spoilerStatusMsg.innerHTML = `${currentLanguage === 'pl' ? 'Przepisywanie AI' : 'AI Rewriting'} (${groupLang.toUpperCase()}): ${currentLanguage === 'pl' ? 'partia' : 'batch'} <span class="font-bold text-indigo-400">${partNum} / ${totalParts}</span> (${batch.length} ${currentLanguage === 'pl' ? 'pyt.' : 'qs'})...`;
+        UI.spoilerStatusMsg.innerHTML = `${currentLanguage === 'pl' ? 'Przepisywanie AI' : 'AI Rewriting'} (${escapeHtml(groupLang.toUpperCase())}): ${currentLanguage === 'pl' ? 'partia' : 'batch'} <span class="font-bold text-indigo-400">${partNum} / ${totalParts}</span> (${batch.length} ${currentLanguage === 'pl' ? 'pyt.' : 'qs'})...`;
 
         // Ustaw status loading dla całej partii
         batch.forEach((idx) => {

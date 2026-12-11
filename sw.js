@@ -1,4 +1,7 @@
-const CACHE_NAME = 'trivia-board-game-v27';
+const CACHE_NAME = 'trivia-board-game-v29';
+const DATABASES_URL = new URL('./databases/', self.registration.scope);
+const CATALOG_PATH = './databases/list.json';
+const CATALOG_URL = new URL(CATALOG_PATH, self.registration.scope);
 
 // Assets to precache on service worker install
 const PRECACHE_ASSETS = [
@@ -29,7 +32,6 @@ const PRECACHE_ASSETS = [
   './js/trivia/game-flow.js',
   './js/trivia/input-controls.js',
   './js/trivia/main.js',
-  './js/trivia/persistence.js',
   './js/trivia/reading-cards.js',
   './js/trivia/state.js',
   './js/trivia/store.js',
@@ -46,7 +48,7 @@ const PRECACHE_ASSETS = [
   './js/trivia/utils.js',
   './js/trivia/services/api-service.js',
   './js/trivia/services/persistence-service.js',
-  './databases/list.json',
+  CATALOG_PATH,
   './databases/categories/general_pl.json',
   './databases/categories/general_en.json',
   './icons/icon-192.png',
@@ -85,10 +87,11 @@ self.addEventListener('install', (event) => {
         // Dynamically fetch databases/list.json and cache all database categories for offline play
         try {
           console.log('[Service Worker] Fetching databases/list.json for dynamic precaching...');
-          const listResponse = await fetch('./databases/list.json');
+          const listResponse = await fetch(CATALOG_PATH, { cache: 'no-cache' });
           if (listResponse.ok) {
-            const list = await listResponse.json();
+            const list = await listResponse.clone().json();
             const categoryUrls = list.map((item) => './' + item.path);
+            await cache.put(CATALOG_PATH, listResponse);
             console.log(
               `[Service Worker] Found ${categoryUrls.length} database categories to precache.`
             );
@@ -132,7 +135,7 @@ self.addEventListener('activate', (event) => {
       .then((cacheNames) => {
         return Promise.all(
           cacheNames.map((cacheName) => {
-            if (cacheName !== CACHE_NAME) {
+            if (cacheName !== CACHE_NAME && /^trivia-board-game-v\d+$/.test(cacheName)) {
               console.log('[Service Worker] Deleting old cache:', cacheName);
               return caches.delete(cacheName);
             }
@@ -142,6 +145,36 @@ self.addEventListener('activate', (event) => {
       .then(() => self.clients.claim())
   );
 });
+
+async function cacheDatabaseResponse(key, response) {
+  try {
+    const cache = await caches.open(CACHE_NAME);
+    await cache.put(key, response.clone());
+  } catch (error) {
+    console.warn('[Service Worker] Could not cache database response:', error);
+  }
+}
+
+async function fetchCatalog(request) {
+  let response;
+  let failure;
+  try {
+    response = await fetch(request, { cache: 'no-cache' });
+    if (response.ok) {
+      const catalog = await response.clone().json();
+      if (!Array.isArray(catalog)) throw new Error('Invalid question catalog');
+      await cacheDatabaseResponse(CATALOG_PATH, response);
+      return response;
+    }
+  } catch (error) {
+    failure = error;
+  }
+
+  const cached = await caches.match(CATALOG_PATH, { cacheName: CACHE_NAME });
+  if (cached) return cached;
+  if (failure) throw failure;
+  return response;
+}
 
 // Fetch Event - intercept requests and serve from cache or network
 self.addEventListener('fetch', (event) => {
@@ -157,28 +190,25 @@ self.addEventListener('fetch', (event) => {
     return; // Let the browser fetch from network directly
   }
 
-  // Strategy for category JSON files: Stale-While-Revalidate
-  // This allows playing offline instantly while updating categories when online
-  if (url.pathname.includes('/databases/categories/')) {
+  // The catalog must see new packs even when the worker and its cache version are unchanged.
+  if (url.origin === CATALOG_URL.origin && url.pathname === CATALOG_URL.pathname) {
+    event.respondWith(fetchCatalog(event.request));
+    return;
+  }
+
+  // Serve cached packs immediately and keep the worker alive until refresh completes.
+  if (
+    url.origin === DATABASES_URL.origin &&
+    url.pathname.startsWith(DATABASES_URL.pathname) &&
+    url.pathname.endsWith('.json')
+  ) {
+    const update = fetch(event.request).then(async (response) => {
+      if (response.ok) await cacheDatabaseResponse(event.request, response);
+      return response;
+    });
+    event.waitUntil(update.catch(() => {}));
     event.respondWith(
-      caches.open(CACHE_NAME).then((cache) => {
-        return cache.match(event.request).then((cachedResponse) => {
-          const fetchPromise = fetch(event.request)
-            .then((networkResponse) => {
-              if (networkResponse.status === 200) {
-                cache.put(event.request, networkResponse.clone());
-              }
-              return networkResponse;
-            })
-            .catch((err) => {
-              console.log(
-                '[Service Worker] Failed to fetch category from network, serving cached:',
-                err
-              );
-            });
-          return cachedResponse || fetchPromise;
-        });
-      })
+      caches.match(event.request, { cacheName: CACHE_NAME }).then((cached) => cached || update)
     );
     return;
   }
@@ -203,14 +233,14 @@ self.addEventListener('fetch', (event) => {
 
   // Strategy for other requests: Cache First falling back to Network
   event.respondWith(
-    caches.match(event.request).then((cachedResponse) => {
+    caches.match(event.request, { cacheName: CACHE_NAME }).then((cachedResponse) => {
       if (cachedResponse) {
         return cachedResponse;
       }
       return fetch(event.request).catch((err) => {
         // Fallback for navigation requests (HTML pages)
         if (event.request.mode === 'navigate') {
-          return caches.match('./index.html');
+          return caches.match('./index.html', { cacheName: CACHE_NAME });
         }
         throw err;
       });

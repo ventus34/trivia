@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from 'vitest';
+import { beforeAll, describe, expect, it, vi } from 'vitest';
 
 function makeElement(tagName) {
   const attributes = new Map();
@@ -9,6 +9,7 @@ function makeElement(tagName) {
     attributes,
     children: [],
     className: '',
+    style: {},
     type: '',
     textContent: '',
     placeholder: '',
@@ -57,7 +58,7 @@ function makeElement(tagName) {
 }
 
 describe('player setup controls', () => {
-  it('renders accessible native avatar buttons that work with keyboard and gamepad activation', async () => {
+  beforeAll(() => {
     const elementsById = new Map();
     globalThis.document = {
       getElementById: vi.fn((id) => {
@@ -69,7 +70,9 @@ describe('player setup controls', () => {
       createElement: vi.fn((tagName) => makeElement(tagName)),
       documentElement: { classList: { contains: vi.fn(() => false) } },
     };
+  });
 
+  it('renders accessible native avatar buttons that work with keyboard and gamepad activation', async () => {
     const { UI } = await import('../js/trivia/dom.js');
     const { CONFIG, translations } = await import('../js/trivia/config.js');
     const { updatePlayerNameInputs } = await import('../js/trivia/ui-setup.js');
@@ -110,5 +113,30 @@ describe('player setup controls', () => {
     expect(entries[0].querySelector('.player-name-input').value).toBe('Alicja');
     expect(entries[0].querySelector('.emoji-button').textContent).toBe(CONFIG.EMOJI_OPTIONS[1]);
     expect(entries[1].querySelector('.player-name-input').value).toBe('');
+  });
+
+  it('keeps Next and Start disabled until the current category packs are loaded', async () => {
+    const { UI } = await import('../js/trivia/dom.js');
+    const { setState } = await import('../js/trivia/state.js');
+    const { goToWizardStep, validateStep3NextButton } = await import('../js/trivia/ui-setup.js');
+    const ids = ['a', 'b', 'c', 'd', 'e', 'f'];
+    setState({
+      loadedDatabase: { categories: ids, questions: [] },
+      selectedCategoryIds: ids,
+      loadedCategoryIds: [],
+      isLoadingCategories: true,
+    });
+    goToWizardStep(3);
+
+    const next = document.getElementById('wizard-next-btn');
+    expect(next.disabled).toBe(true);
+    expect(UI.startGameBtn.disabled).toBe(true);
+    expect(document.getElementById('category-load-status').textContent).toBe('Wczytywanie pytań…');
+
+    setState({ loadedCategoryIds: ids, isLoadingCategories: false });
+    validateStep3NextButton();
+    expect(next.disabled).toBe(false);
+    expect(UI.startGameBtn.disabled).toBe(false);
+    expect(document.getElementById('category-load-status').textContent).toBe('');
   });
 });

@@ -7,7 +7,8 @@ import { CONFIG, translations } from './config.js';
 import { gameState, setState } from './state.js';
 import { UI } from './dom.js';
 import { notify } from './error-bus.js';
-import { resolveCategoryIds } from './category-selection.js';
+import { isSelectedDatabaseReady, loadCategoryCatalog, resolveCategoryIds } from './category-selection.js';
+import { getApiAdapter } from './services/api-service.js';
 
 /**
  * Automatically adjusts the height of a textarea to fit its content.
@@ -36,11 +37,8 @@ export async function populateDatabaseSelector() {
 
   // 1. Try to fetch list.json
   try {
-    const res = await fetch('databases/list.json');
-    if (res.ok) {
-      dbList = await res.json();
-      console.log('ui-setup.js: Loaded database list from list.json:', dbList);
-    }
+    dbList = await loadCategoryCatalog();
+    console.log('ui-setup.js: Loaded database list from list.json:', dbList);
   } catch (e) {
     console.warn('ui-setup.js: Could not load list.json, trying directory parse...', e);
   }
@@ -314,18 +312,10 @@ export function updatePlayerNameInputs() {
  */
 export async function loadAllCategories() {
   try {
-    const res = await fetch('databases/list.json');
-    if (res.ok) {
-      const data = await res.json();
-      gameState.allCategories = data;
-
-      // Try to load saved selection
-      const saved = localStorage.getItem('trivia_selected_category_ids');
-      const previous = saved ? JSON.parse(saved) : gameState.selectedCategoryIds;
-      gameState.selectedCategoryIds = resolveCategoryIds(previous, data);
-
-      renderSelectedCategoriesPreview();
-    }
+    const catalog = await loadCategoryCatalog();
+    const custom = (gameState.allCategories || []).filter((category) => category.is_custom);
+    gameState.allCategories = [...catalog, ...custom];
+    renderSelectedCategoriesPreview();
   } catch (e) {
     console.error('Failed to load category metadata:', e);
   }
@@ -337,8 +327,9 @@ export async function loadAllCategories() {
 export function renderSelectedCategoriesPreview() {
   if (!UI.selectedCategoriesPreview) return;
   UI.selectedCategoriesPreview.innerHTML = '';
+  const selectedIds = resolveCategoryIds(gameState.selectedCategoryIds, gameState.allCategories);
 
-  if (!gameState.selectedCategoryIds || gameState.selectedCategoryIds.length === 0) {
+  if (selectedIds.length === 0) {
     const noSel = document.createElement('div');
     noSel.className = 'col-span-full text-center text-gray-500 py-2';
     noSel.textContent =
@@ -346,10 +337,12 @@ export function renderSelectedCategoriesPreview() {
         ? 'Nie wybrano żadnej kategorii.'
         : 'No categories selected.';
     UI.selectedCategoriesPreview.appendChild(noSel);
+    updateCategoryInputs([]);
+    validateStep3NextButton();
     return;
   }
 
-  gameState.selectedCategoryIds.forEach((id, index) => {
+  selectedIds.forEach((id, index) => {
     const cat = gameState.allCategories?.find((c) => c.id === id);
     if (!cat) return;
 
@@ -378,12 +371,20 @@ export function renderSelectedCategoriesPreview() {
     UI.selectedCategoriesPreview.appendChild(badge);
   });
 
-  const selectedCats = gameState.selectedCategoryIds.map((id) => {
+  const selectedCats = selectedIds.map((id) => {
     const cat = gameState.allCategories?.find((c) => c.id === id);
     return cat ? cat.name : '';
   });
   updateCategoryInputs(selectedCats);
   validateStep3NextButton();
+}
+
+export function applyCategorySelection(ids) {
+  gameState.selectedCategoryIds = [...ids];
+  gameState.databaseUrl = 'categories';
+  const api = getApiAdapter();
+  api?.saveSettings?.();
+  api?.loadDatabase?.('categories');
 }
 
 /**
@@ -607,7 +608,7 @@ export function applyRandomCategorySelection() {
       activeTab.id === 'cat-filter-pl' ? 'pl' : activeTab.id === 'cat-filter-en' ? 'en' : 'all';
   }
 
-  const pool = gameState.allCategories.filter((c) => lang === 'all' || c.language === lang);
+  const pool = (gameState.allCategories || []).filter((c) => lang === 'all' || c.language === lang);
   if (pool.length < 6) {
     notify(
       {
@@ -629,19 +630,7 @@ export function applyRandomCategorySelection() {
     gameState.tempSelectedCategoryIds = selectedIds;
     updateSelectionCounter();
   } else {
-    gameState.selectedCategoryIds = selectedIds;
-    localStorage.setItem(
-      'trivia_selected_category_ids',
-      JSON.stringify(gameState.selectedCategoryIds)
-    );
-    renderSelectedCategoriesPreview();
-
-    import('./services/api-service.js').then(({ getApiAdapter }) => {
-      const apiAdapter = getApiAdapter();
-      if (apiAdapter && gameState.playMode === 'database') {
-        apiAdapter.loadDatabase('categories');
-      }
-    });
+    applyCategorySelection(selectedIds);
   }
 }
 
@@ -718,23 +707,28 @@ export function goToWizardStep(step) {
     if (startBtn) startBtn.classList.add('hidden');
   }
 
-  // 5. Validation specific to step 3
-  if (step === 3) {
-    validateStep3NextButton();
-  } else {
-    if (nextBtn) {
-      nextBtn.removeAttribute('disabled');
-      nextBtn.style.opacity = '1';
-      nextBtn.style.cursor = 'pointer';
-    }
+  if (step !== 3 && nextBtn) {
+    nextBtn.disabled = false;
+    nextBtn.style.opacity = '1';
+    nextBtn.style.cursor = 'pointer';
   }
+  validateStep3NextButton();
 }
 
 /**
  * Validates step 3 (Categories) and disables/enables the next button.
  */
 export function validateStep3NextButton() {
-  const count = gameState.selectedCategoryIds ? gameState.selectedCategoryIds.length : 0;
+  const count = gameState.selectedCategoryIds?.length || 0;
+  const ready = isSelectedDatabaseReady(gameState);
+
+  if (UI.startGameBtn) UI.startGameBtn.disabled = !ready;
+  const status = document.getElementById('category-load-status');
+  if (status) {
+    status.textContent = gameState.isLoadingCategories
+      ? translations.category_packs_loading[gameState.currentLanguage]
+      : '';
+  }
 
   // Update step 3 count badge in real-time
   const countBadge = document.getElementById('wizard-category-count');
@@ -749,18 +743,12 @@ export function validateStep3NextButton() {
     }
   }
 
+  if (currentWizardStep !== 3) return;
   const nextBtn = document.getElementById('wizard-next-btn');
-  if (nextBtn) {
-    if (count === 6) {
-      nextBtn.removeAttribute('disabled');
-      nextBtn.style.opacity = '1';
-      nextBtn.style.cursor = 'pointer';
-    } else {
-      nextBtn.setAttribute('disabled', 'true');
-      nextBtn.style.opacity = '0.5';
-      nextBtn.style.cursor = 'not-allowed';
-    }
-  }
+  if (!nextBtn) return;
+  nextBtn.disabled = !ready;
+  nextBtn.style.opacity = ready ? '1' : '0.5';
+  nextBtn.style.cursor = ready ? 'pointer' : 'not-allowed';
 }
 
 /**
@@ -775,18 +763,6 @@ export function clearCategorySelection() {
  * Clears the applied category selection and updates the wizard preview.
  */
 export function clearAllCategories() {
-  gameState.selectedCategoryIds = [];
   gameState.tempSelectedCategoryIds = [];
-  localStorage.setItem(
-    'trivia_selected_category_ids',
-    JSON.stringify(gameState.selectedCategoryIds)
-  );
-  renderSelectedCategoriesPreview();
-
-  import('./services/api-service.js').then(({ getApiAdapter }) => {
-    const apiAdapter = getApiAdapter();
-    if (apiAdapter && gameState.playMode === 'database') {
-      apiAdapter.loadDatabase('categories');
-    }
-  });
+  applyCategorySelection([]);
 }

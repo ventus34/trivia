@@ -79,15 +79,6 @@ globalThis.document = {
                     })
                 }
             ];
-        } else if (sel === '#categories-container .category-input') {
-            return [
-                { value: 'History' },
-                { value: 'Geography' },
-                { value: 'Science' },
-                { value: 'Art' },
-                { value: 'Sports' },
-                { value: 'Entertainment' }
-            ];
         }
         return [];
     }),
@@ -143,6 +134,13 @@ describe('Game Flow - initializeGame', () => {
         const state = await import('../js/trivia/state.js');
         const { UI } = await import('../js/trivia/dom.js');
         const { setupStateSubscriptions } = await import('../js/trivia/ui-state.js');
+        const categories = ['History', 'Geography', 'Science', 'Art', 'Sports', 'Entertainment'];
+        const ids = categories.map((name) => name.toLowerCase());
+        state.setState({
+            loadedDatabase: { categories, questions: [] },
+            loadedCategoryIds: ids,
+            selectedCategoryIds: ids,
+        });
 
         UI.boardElement.appendChild = vi.fn();
         const unsubscribe = setupStateSubscriptions();
@@ -169,7 +167,7 @@ describe('Game Flow - initializeGame', () => {
         expect(state.gameState.board).toHaveLength(73);
         expect(state.gameState.players[0].name).toBe('Alice');
         expect(state.gameState.players[1].name).toBe('Bob');
-        expect(state.gameState.categories).toEqual(['History', 'Geography', 'Science', 'Art', 'Sports', 'Entertainment']);
+        expect(state.gameState.categories).toEqual(categories);
         expect(state.gameState.players.map((player) => player.position)).toEqual([0, 0]);
         expect(renderedPlayerTokens).toHaveLength(2);
         const tokenLeftPositions = renderedPlayerTokens.map(({ left }) => Number.parseFloat(left));
@@ -181,6 +179,24 @@ describe('Game Flow - initializeGame', () => {
         tokenLeftPositions.forEach((left) => {
             expect(Math.abs(left + 1.75 - hubPosition.x)).toBeCloseTo(1.6);
         });
+    });
+
+    it('does not start a game using the database from an earlier selection', async () => {
+        const { initializeGame } = await import('../js/trivia/game-flow.js');
+        const { gameState, setState } = await import('../js/trivia/state.js');
+        const categories = ['History', 'Geography', 'Science', 'Art', 'Sports', 'Entertainment'];
+        const ids = categories.map((name) => name.toLowerCase());
+        localStorage.setItem.mockClear();
+        setState({
+            gameId: 'existing-game',
+            loadedDatabase: { categories, questions: [] },
+            loadedCategoryIds: ids,
+            selectedCategoryIds: ['other', ...ids.slice(1)],
+        });
+
+        initializeGame();
+        expect(gameState.gameId).toBe('existing-game');
+        expect(localStorage.setItem).not.toHaveBeenCalled();
     });
 
     it('validates player count and the six categories required by the board', async () => {

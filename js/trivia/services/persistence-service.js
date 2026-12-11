@@ -91,6 +91,8 @@ function getCleanedState() {
       'lastAnswerWasCorrect',
       'board',
       'isMutationPending',
+      'loadedCategoryIds',
+      'isLoadingCategories',
     ];
     excludeKeys.forEach((key) => delete stateToSave[key]);
 
@@ -260,6 +262,8 @@ export function restoreGameState(stateToRestore) {
       currentQuestionData: null,
       lastAnswerWasCorrect: false,
       isMutationPending: false,
+      loadedCategoryIds: [],
+      isLoadingCategories: false,
     }, 'state:restore');
 
     if (UI.modelSelect && gameState.selectedQuestionModel) {

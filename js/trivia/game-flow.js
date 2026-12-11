@@ -20,10 +20,11 @@ import {
   refreshQuestionReadingCards,
   setQuestionReadingItems,
 } from './reading-cards.js';
-import { saveGameState, loadGameState, restoreGameState } from './persistence.js';
+import { saveGameState, loadGameState, restoreGameState } from './services/persistence-service.js';
 import { notify } from './error-bus.js';
 import { getApiAdapter } from './services/api-service.js';
 import { getChoiceVerdict, shuffleAnswerOptions } from './answer-options.js';
+import { isSelectedDatabaseReady } from './category-selection.js';
 
 let questionRequest = 0;
 let answerSubmitted = false;
@@ -116,7 +117,7 @@ export function initializeGame() {
     );
     return;
   }
-  if (!gameState.loadedDatabase) {
+  if (!isSelectedDatabaseReady(gameState)) {
     notify(
       {
         title: gameState.currentLanguage === 'pl' ? 'Brak wczytanej bazy' : 'No database loaded',
@@ -139,9 +140,7 @@ export function initializeGame() {
   const playerEmojis = Array.from(playerInputs).map(
     (div) => div.querySelector('.emoji-button')?.textContent || ''
   );
-  const categories = Array.from(
-    document.querySelectorAll('#categories-container .category-input')
-  ).map((input) => input.value.trim());
+  const categories = gameState.loadedDatabase.categories;
 
   const setupError = validateGameSetup(playerCount, categories);
   if (setupError === 'player-count') {
@@ -173,7 +172,7 @@ export function initializeGame() {
     {
       gameId: generateGameId(),
       players: [],
-      categories: categories,
+      categories: categories.map((category) => category.trim()),
       board: [],
       theme: UI.themeInput.value.trim(),
       includeCategoryTheme: UI.includeThemeToggle.checked,
