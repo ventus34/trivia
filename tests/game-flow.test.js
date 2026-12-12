@@ -261,4 +261,87 @@ describe('Game Flow - initializeGame', () => {
         expect(UI.answerInput.focus).toHaveBeenCalledTimes(open ? 1 : 0);
         expect(UI.mcqOptionsContainer.appendChild).toHaveBeenCalledTimes(open ? 0 : options.length);
     });
+
+    it('restores a pending question with numeric choices and resumes its submitted verdict', async () => {
+        const { handleSquareClick, handleMcqAnswer, resumePendingTurn } = await import('../js/trivia/game-flow.js');
+        const { restoreGameState } = await import('../js/trivia/services/persistence-service.js');
+        const { uiHandlers } = await import('../js/trivia/ui-handlers.js');
+        const { createBoardLayout } = await import('../js/trivia/board.js');
+        const { gameState, setState } = await import('../js/trivia/state.js');
+        const { UI } = await import('../js/trivia/dom.js');
+        const categories = ['History', 'Math', 'Geography', 'Art', 'Sports', 'Media'];
+        const question = { question: '2 + 2?', answer: '4', options: [3, 4, 5, 6] };
+        const generateQuestion = vi.fn().mockResolvedValue(question);
+        let saved;
+        localStorage.setItem.mockImplementation((key, value) => {
+            if (key === 'savedQuizGame') saved = JSON.parse(value);
+        });
+        UI.gameModeSelect.value = 'mcq';
+        UI.knowledgeLevelSelect.value = 'basic';
+        UI.playerCountInput.value = '0';
+        UI.playerNamesContainer.children = [];
+        UI.boardElement.appendChild = vi.fn();
+        uiHandlers.resumePendingTurn = resumePendingTurn;
+        uiHandlers.previewAnswerOutcome = () => ({ player: 'Alice' });
+        vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: true, json: async () => [{ id: 'fixture' }] }));
+        vi.useFakeTimers();
+        try {
+            setState({
+                api: { generateQuestion }, gameMode: 'mcq',
+                gameId: 'pending-game',
+                players: [{ name: 'Alice', position: 0, wedges: [] }],
+                currentPlayerIndex: 0, categories, pendingTurn: null,
+                loadedDatabase: { categories, questions: categories.map((category) => ({ ...question, category })) },
+                possiblePaths: { 1: [0, 1] }, isAwaitingMove: true,
+            });
+            createBoardLayout();
+            const move = handleSquareClick(1);
+            await vi.advanceTimersByTimeAsync(60);
+            await move;
+            expect(saved.players[0].position).toBe(1);
+            expect(saved.pendingTurn.question.options).toEqual(['3', '4', '5', '6']);
+
+            expect(restoreGameState(saved)).toBe(true);
+            expect(UI.diceElement.disabled).toBe(true);
+            expect(gameState.currentQuestionData.question).toBe(question.question);
+            expect(generateQuestion).toHaveBeenCalledOnce();
+
+            handleMcqAnswer('4');
+            expect(saved.pendingTurn.submission).toEqual({ answer: '4', verdict: true });
+            expect(restoreGameState(saved)).toBe(true);
+            await vi.advanceTimersByTimeAsync(310);
+            expect(UI.playerAnswerText.textContent).toBe('4');
+            expect(UI.diceElement.disabled).toBe(true);
+        } finally {
+            vi.clearAllTimers();
+            vi.useRealTimers();
+            vi.unstubAllGlobals();
+        }
+    });
+
+    it('wires the setup controls even when browser storage is blocked', async () => {
+        const { initializeApp } = await import('../js/trivia/main.js');
+        const { UI } = await import('../js/trivia/dom.js');
+        const oldStorage = localStorage;
+        vi.stubGlobal('localStorage', {
+            ...oldStorage,
+            getItem() { throw new DOMException('Storage denied', 'SecurityError'); },
+        });
+        vi.stubGlobal('window', {
+            ...window, addEventListener() {},
+            matchMedia: () => ({ matches: true, addEventListener() {} }),
+        });
+        vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: true, json: async () => [{ id: 'fixture' }] }));
+        document.addEventListener = vi.fn();
+        UI.startGameBtn.addEventListener.mockClear();
+        try {
+            await initializeApp({ loadSettings: vi.fn() });
+            expect(document.documentElement.lang).toBe('pl');
+            expect(UI.startGameBtn.addEventListener).toHaveBeenCalledWith('click', expect.any(Function));
+            expect(document.addEventListener).toHaveBeenCalledWith('keydown', expect.any(Function));
+        } finally {
+            delete document.addEventListener;
+            vi.unstubAllGlobals();
+        }
+    });
 });

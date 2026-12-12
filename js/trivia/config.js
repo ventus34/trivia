@@ -978,8 +978,8 @@ export const translations = {
     en: 'AI is analyzing questions (may take several seconds)...',
   },
   gen_verify_none: {
-    pl: 'Brak sugestii zmian. Wszystkie pytania przeszły weryfikację pomyślnie!',
-    en: 'No change suggestions. All questions passed verification successfully!',
+    pl: 'Brak sugestii zmian dla wybranych pytań.',
+    en: 'No suggested changes for the selected questions.',
   },
   gen_verify_status_msg: {
     pl: 'Wykryto {count} pytań z sugerowanymi zmianami.',

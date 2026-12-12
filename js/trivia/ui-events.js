@@ -27,7 +27,7 @@ import {
 import { verifyIncorrectAnswer } from './game-api.js';
 import { translations } from './config.js';
 import { notify } from './error-bus.js';
-import { healAndParseJSON } from './utils.js';
+import { healAndParseJSON, normalizeGameQuestion } from './utils.js';
 
 /**
  * Compiles the AI Prompt based on current configurations.
@@ -284,6 +284,58 @@ Return ONLY a valid JSON document. Do not wrap it in markdown code blocks like \
   }
 }
 
+function importCustomDatabase(text) {
+  const data = healAndParseJSON(text);
+  if (typeof data?.name !== 'string' || !data.name.trim() ||
+      !Array.isArray(data.categories) || !Array.isArray(data.questions)) {
+    throw new Error('Invalid database schema');
+  }
+  const questionsByCategory = new Map();
+  data.categories = data.categories.map((name) => {
+    if (typeof name !== 'string' || !name.trim()) throw new Error('Invalid category name');
+    const key = name.trim().toLowerCase();
+    if (questionsByCategory.has(key)) throw new Error('Duplicate category name');
+    questionsByCategory.set(key, []);
+    return name.trim();
+  });
+
+  data.questions = data.questions.map((question) => {
+    const normalized = normalizeGameQuestion(question);
+    const category = typeof question?.category === 'string'
+      ? questionsByCategory.get(question.category.trim().toLowerCase())
+      : null;
+    if (!normalized || !category) throw new Error('Invalid question or question category');
+    category.push(normalized);
+    return normalized;
+  });
+
+  const customCats = data.categories.map((name, index) => {
+    const questions = questionsByCategory.get(name.toLowerCase());
+    if (!questions.length) throw new Error('Empty category: ' + name);
+    return {
+      id: `custom_${name.toLowerCase().replace(/[^a-z0-9]/g, '_')}_${index}`,
+      name,
+      language: data.language === 'en' ? 'en' : 'pl',
+      description: data.name,
+      updated_at: new Date().toISOString(),
+      question_count: questions.length,
+      questions,
+      is_custom: true,
+    };
+  });
+
+  const api = getApiAdapter();
+  gameState.allCategories = [
+    ...(gameState.allCategories || []).filter((category) => !category.is_custom),
+    ...customCats,
+  ];
+  gameState.selectedCategoryIds = customCats.length > 6 ? [] : customCats.map(({ id }) => id);
+  gameState.databaseUrl = 'custom';
+  api.setCustomDatabase(data);
+  api.saveSettings();
+  return data;
+}
+
 export function setupEventListeners() {
   const customDatabaseToggle = document.querySelector('.advanced-accordion-trigger');
   customDatabaseToggle?.addEventListener('click', () => {
@@ -327,53 +379,17 @@ export function setupEventListeners() {
           return;
         }
         try {
-          let data;
-          const rawText = evt.target.result;
-          data = healAndParseJSON(rawText);
-          if (!data.name || !Array.isArray(data.categories) || !Array.isArray(data.questions)) {
-            throw new Error('Invalid schema');
-          }
-
-          const customCats = data.categories.map((catName, index) => {
-            const catId = `custom_${catName.toLowerCase().replace(/[^a-z0-9]/g, '_')}_${index}`;
-            const catQuestions = data.questions.filter(
-              (q) => q.category.toLowerCase().trim() === catName.toLowerCase().trim()
-            );
-            return {
-              id: catId,
-              name: catName,
-              language: data.language || 'pl',
-              description: `Własna kategoria z wgranego pliku: ${data.name}`,
-              created_at: new Date().toISOString(),
-              updated_at: new Date().toISOString(),
-              question_count: catQuestions.length,
-              questions: catQuestions,
-              is_custom: true,
-            };
-          });
-
-          if (!gameState.allCategories) gameState.allCategories = [];
-          gameState.allCategories = gameState.allCategories.filter((c) => !c.is_custom);
-          gameState.allCategories.push(...customCats);
-
-          gameState.selectedCategoryIds = customCats.map((c) => c.id);
-
-          const api = getApiAdapter();
-          if (api && api.setCustomDatabase) {
-            api.setCustomDatabase(data);
-            setState({ databaseUrl: 'custom' }, 'state:db-custom-changed');
-            api.saveSettings();
-            notify(
-              {
-                title: gameState.currentLanguage === 'pl' ? 'Baza wczytana!' : 'Database loaded!',
-                body:
-                  gameState.currentLanguage === 'pl'
-                    ? `Pomyślnie wczytano bazę z pliku: ${data.name}`
-                    : `Successfully loaded database from file: ${data.name}`,
-              },
-              'success'
-            );
-          }
+          const data = importCustomDatabase(evt.target.result);
+          notify(
+            {
+              title: gameState.currentLanguage === 'pl' ? 'Baza wczytana!' : 'Database loaded!',
+              body:
+                gameState.currentLanguage === 'pl'
+                  ? `Pomyślnie wczytano bazę z pliku: ${data.name}`
+                  : `Successfully loaded database from file: ${data.name}`,
+            },
+            'success'
+          );
         } catch (err) {
           console.error('Invalid database file format', err);
           notify(
@@ -388,6 +404,15 @@ export function setupEventListeners() {
           );
         }
       };
+      reader.onerror = () => {
+        if (request === latestDatabaseFile) {
+          notify({
+            title: translations.file_error_title[gameState.currentLanguage],
+            body: translations.game_loaded_error[gameState.currentLanguage],
+          }, 'error');
+        }
+      };
+      e.target.value = '';
       reader.readAsText(file);
     });
   }
@@ -409,55 +434,18 @@ export function setupEventListeners() {
         return;
       }
       try {
-        let data = healAndParseJSON(rawText);
-        if (!data.name || !Array.isArray(data.categories) || !Array.isArray(data.questions)) {
-          throw new Error('Invalid schema');
-        }
-
-        const customCats = data.categories.map((catName, index) => {
-          const catId = `custom_${catName.toLowerCase().replace(/[^a-z0-9]/g, '_')}_${index}`;
-          const catQuestions = data.questions.filter(
-            (q) => q.category.toLowerCase().trim() === catName.toLowerCase().trim()
-          );
-          return {
-            id: catId,
-            name: catName,
-            language: data.language || 'pl',
-            description:
+        const data = importCustomDatabase(rawText);
+        notify(
+          {
+            title: gameState.currentLanguage === 'pl' ? 'Baza wczytana!' : 'Database loaded!',
+            body:
               gameState.currentLanguage === 'pl'
-                ? `Wklejona kategoria: ${data.name}`
-                : `Pasted category: ${data.name}`,
-            created_at: new Date().toISOString(),
-            updated_at: new Date().toISOString(),
-            question_count: catQuestions.length,
-            questions: catQuestions,
-            is_custom: true,
-          };
-        });
-
-        if (!gameState.allCategories) gameState.allCategories = [];
-        gameState.allCategories = gameState.allCategories.filter((c) => !c.is_custom);
-        gameState.allCategories.push(...customCats);
-
-        gameState.selectedCategoryIds = customCats.map((c) => c.id);
-
-        const api = getApiAdapter();
-        if (api && api.setCustomDatabase) {
-          api.setCustomDatabase(data);
-          setState({ databaseUrl: 'custom' }, 'state:db-custom-changed');
-          api.saveSettings();
-          notify(
-            {
-              title: gameState.currentLanguage === 'pl' ? 'Baza wczytana!' : 'Database loaded!',
-              body:
-                gameState.currentLanguage === 'pl'
-                  ? `Pomyślnie wczytano bazę: ${data.name}`
-                  : `Successfully loaded database: ${data.name}`,
-            },
-            'success'
-          );
-          UI.dbTextPaste.value = '';
-        }
+                ? `Pomyślnie wczytano bazę: ${data.name}`
+                : `Successfully loaded database: ${data.name}`,
+          },
+          'success'
+        );
+        UI.dbTextPaste.value = '';
       } catch (err) {
         console.error('Failed to parse pasted database:', err);
         notify(

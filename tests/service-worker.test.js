@@ -7,6 +7,8 @@ import { runInNewContext } from 'node:vm';
 const swSource = readFileSync(new URL('../sw.js', import.meta.url), 'utf8');
 const projectRoot = fileURLToPath(new URL('../', import.meta.url));
 const appBaseUrl = 'https://trivia.test/app/';
+const questions = [{ question: 'What is 2 + 2?', answer: '4' }];
+const packBody = (name) => JSON.stringify({ name, questions });
 
 function response(body, status = 200) {
   return {
@@ -31,7 +33,7 @@ function createServiceWorker({ offline = false } = {}) {
   const cacheNames = [];
   const servedFiles = new Map([
     [cacheKey('./databases/list.json'), response(JSON.stringify([{ path: 'databases/categories/general_pl.json' }]))],
-    [cacheKey('./databases/categories/general_pl.json'), response('{"name":"offline fixture","questions":[]}')],
+    [cacheKey('./databases/categories/general_pl.json'), response(packBody('offline fixture'))],
   ]);
   let isOffline = offline;
   const cacheStorage = {
@@ -42,11 +44,13 @@ function createServiceWorker({ offline = false } = {}) {
       return {
         async addAll(assets) {
           const missing = assets.filter((asset) => {
-            const localPath = join(projectRoot, asset.replace(/^\.\//, ''));
+            const localPath = join(projectRoot, asset.url.slice(appBaseUrl.length));
             return !existsSync(localPath);
           });
           if (missing.length) throw new Error(`Missing local precache files: ${missing.join(', ')}`);
-          assets.forEach((asset) => entries.set(cacheKey(asset), response(`cached:${asset}`)));
+          assets.forEach((asset) => entries.set(
+            cacheKey(asset), response(`cached:./${asset.url.slice(appBaseUrl.length)}`)
+          ));
         },
         async add(asset) {
           const fetched = await fakeFetch(asset);
@@ -91,6 +95,8 @@ function createServiceWorker({ offline = false } = {}) {
     caches: cacheStorage,
     fetch: fakeFetch,
     URL,
+    Request,
+    Response,
     console: { log() {}, warn() {}, error() {} },
   });
 
@@ -185,7 +191,7 @@ describe('service worker lifecycle and offline requests', () => {
     const categoryResponse = await request(app, {
       path: './databases/categories/general_pl.json',
     });
-    expect(categoryResponse.body).toBe('{"name":"offline fixture","questions":[]}');
+    expect(categoryResponse.body).toBe(packBody('offline fixture'));
 
     const fallback = await request(app, { path: './missing-route', mode: 'navigate' });
     expect(fallback.body).toBe('cached:./index.html');
@@ -198,7 +204,7 @@ describe('service worker lifecycle and offline requests', () => {
     const packPath = 'databases/new_pack.json';
     const catalog = [{ path: packPath }];
     app.serve(path, JSON.stringify(catalog));
-    app.serve(packPath, '{"name":"new pack","questions":[]}');
+    app.serve(packPath, packBody('new pack'));
 
     expect(await (await request(app, { path })).json()).toEqual(catalog);
     expect(app.requestOptions.get(cacheKey(path))).toEqual({ cache: 'no-cache' });
@@ -207,6 +213,47 @@ describe('service worker lifecycle and offline requests', () => {
     app.setOffline(true);
     expect(await (await request(app, { path })).json()).toEqual(catalog);
     expect(await (await request(app, { path: packPath })).json()).toMatchObject({ name: 'new pack' });
+  });
+
+  it('keeps the previous offline pack after a 200 response with HTML or invalid JSON', async () => {
+    const app = createServiceWorker();
+    await install(app);
+    const path = './databases/categories/general_pl.json';
+    for (const body of [
+      '<html>Unavailable</html>',
+      '{"name":"bad","questions":[null]}',
+      '{"name":"bad","questions":[{"question":"Q","answer":"A","options":[{},"A"]}]}',
+    ]) {
+      app.serve(path, body);
+      expect((await request(app, { path })).body).toBe(packBody('offline fixture'));
+    }
+    app.setOffline(true);
+    expect((await request(app, { path })).body).toBe(packBody('offline fixture'));
+    app.setOffline(false);
+    app.serve(path, packBody('updated pack'));
+    await request(app, { path });
+    expect(app.requestOptions.get(cacheKey(path))).toEqual({ cache: 'no-cache' });
+    app.setOffline(true);
+    expect((await request(app, { path })).body).toBe(packBody('updated pack'));
+  });
+
+  it('carries forward the valid catalog and packs on a worker update during a broken deployment', async () => {
+    const app = createServiceWorker();
+    const catalogPath = './databases/list.json';
+    const path = './databases/categories/general_pl.json';
+    const catalog = [{ path: path.slice(2) }];
+    const old = await app.cacheStorage.open('trivia-board-game-v29');
+    await old.put(catalogPath, response(JSON.stringify(catalog)));
+    await old.put(path, response(packBody('previous version')));
+    app.serve(catalogPath, '<html>Unavailable</html>');
+    app.serve(path, '<html>Unavailable</html>');
+
+    await install(app);
+    await activate(app);
+    app.setOffline(true);
+    expect(await (await request(app, { path: catalogPath })).json()).toEqual(catalog);
+    expect((await request(app, { path })).body).toBe(packBody('previous version'));
+    expect(await app.cacheStorage.keys()).not.toContain('trivia-board-game-v29');
   });
 
   it('uses the last valid catalog when the server returns an error or invalid data', async () => {

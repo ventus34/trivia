@@ -16,6 +16,8 @@ import { emit } from './store.js';
 
 // undefined means the review is closed; null means an open review needs a ruling.
 let pendingVerdict;
+let questionModalTimer;
+let answerPopupTimer;
 
 /**
  * Displays the modal for choosing a category (used when on the HUB square).
@@ -45,6 +47,7 @@ export function promptCategoryChoice() {
  * @param {string} correctAnswer - The correct answer from the question data.
  */
 export function showVerificationPopup(playerAnswer, correctAnswer, initialVerdict = null) {
+  playerAnswer = String(playerAnswer ?? '');
   clearAnswerReadingCards();
   UI.playerAnswerText.textContent = playerAnswer;
   UI.correctAnswerText.textContent = correctAnswer;
@@ -113,6 +116,10 @@ function updateAnswerReview() {
 export function setAnswerVerdict(verdict) {
   if (pendingVerdict === undefined) return;
   pendingVerdict = verdict;
+  if (gameState.pendingTurn?.submission) {
+    gameState.pendingTurn.submission.verdict = verdict;
+    saveGameState();
+  }
   updateAnswerReview();
   const focusTarget = verdict === null ? UI.answerPopupTitle : UI.closePopupBtn;
   focusTarget.focus({ preventScroll: true });
@@ -125,7 +132,8 @@ function showAnswerPopup() {
   // The deck is hidden until this point, so measure only after the popup is
   // visible and its responsive dimensions have settled.
   refreshAnswerReadingCards();
-  setTimeout(() => {
+  clearTimeout(answerPopupTimer);
+  answerPopupTimer = setTimeout(() => {
     UI.answerPopup.classList.remove('opacity-0', 'scale-90');
   }, 10);
 }
@@ -227,6 +235,7 @@ function finishAnswerReview() {
   UI.standardPopupContent.classList.remove('hidden');
   UI.mutationContent.classList.add('hidden');
   UI.postVerificationButtons.classList.add('hidden');
+  setState({ pendingTurn: null }, 'state:verification');
 
   if (gameState.lastAnswerWasCorrect) {
     UI.rollDiceLabel.textContent = translations.roll_again[gameState.currentLanguage];
@@ -245,13 +254,17 @@ function finishAnswerReview() {
  * @param {boolean} show - True to show, false to hide.
  */
 export function showModal(show) {
+  clearTimeout(questionModalTimer);
   UI.modalContent.inert = !show;
   if (show) {
     UI.questionModal.classList.add('visible');
-    setTimeout(() => UI.modalContent.classList.remove('scale-95', 'opacity-0'), 10);
+    questionModalTimer = setTimeout(() => UI.modalContent.classList.remove('scale-95', 'opacity-0'), 10);
   } else {
     UI.modalContent.classList.add('scale-95', 'opacity-0');
-    setTimeout(() => UI.questionModal.classList.remove('visible'), 300);
+    questionModalTimer = setTimeout(() => {
+      UI.questionModal.classList.remove('visible');
+      UI.modalContent.style.borderTopColor = 'transparent';
+    }, 300);
   }
 }
 
@@ -260,7 +273,17 @@ export function showModal(show) {
  */
 export function hideModal() {
   showModal(false);
-  setTimeout(() => {
-    if (UI.modalContent) UI.modalContent.style.borderTopColor = 'transparent';
-  }, 300);
+}
+
+export function resetTurnModals() {
+  pendingVerdict = undefined;
+  clearTimeout(questionModalTimer);
+  clearTimeout(answerPopupTimer);
+  UI.questionModal.classList.remove('visible');
+  UI.modalContent.inert = true;
+  UI.modalContent.classList.add('scale-95', 'opacity-0');
+  UI.categoryChoiceModal.classList.remove('visible');
+  UI.answerPopup.classList.add('hidden', 'opacity-0');
+  UI.standardPopupContent.classList.remove('hidden');
+  UI.mutationContent.classList.add('hidden');
 }

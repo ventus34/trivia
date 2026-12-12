@@ -1,6 +1,6 @@
 function applyTheme(theme) {
   document.documentElement.className = theme === 'light' ? '' : theme;
-  localStorage.setItem('trivia_theme', theme);
+  try { localStorage.setItem('trivia_theme', theme); } catch { /* The theme is already applied. */ }
 }
 
 function initializeThemeSwitcher() {
@@ -8,7 +8,11 @@ function initializeThemeSwitcher() {
   if (!switcher) return;
 
   // Set the active button based on the saved theme
-  const savedTheme = localStorage.getItem('trivia_theme') || 'oled';
+  let savedTheme = 'oled';
+  try {
+    const stored = localStorage.getItem('trivia_theme');
+    if (['oled', 'dark', 'light'].includes(stored)) savedTheme = stored;
+  } catch { /* Use the default theme without browser storage. */ }
   const currentRadio = switcher.querySelector(`input[value="${savedTheme}"]`);
   if (currentRadio) {
     currentRadio.checked = true;

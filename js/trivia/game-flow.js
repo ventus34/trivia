@@ -25,6 +25,7 @@ import { notify } from './error-bus.js';
 import { getApiAdapter } from './services/api-service.js';
 import { getChoiceVerdict, shuffleAnswerOptions } from './answer-options.js';
 import { isSelectedDatabaseReady } from './category-selection.js';
+import { normalizeGameQuestion } from './utils.js';
 
 let questionRequest = 0;
 let answerSubmitted = false;
@@ -180,6 +181,7 @@ export function initializeGame() {
       currentPlayerIndex: 0,
       isAwaitingMove: false,
       lastAnswerWasCorrect: false,
+      pendingTurn: null,
       isMutationPending: false,
       gameMode: UI.gameModeSelect.value,
       knowledgeLevel: UI.knowledgeLevelSelect.value,
@@ -231,12 +233,13 @@ export function initializeGame() {
  * Fetches a question from the API and displays it in the question modal.
  * @param {number|null} [forcedCategoryIndex=null] - The index of a category to use.
  */
-export async function askQuestion(forcedCategoryIndex = null) {
+export async function askQuestion(forcedCategoryIndex = null, savedQuestion = null) {
   const request = ++questionRequest;
   const board = gameState.board;
   answerSubmitted = false;
+  const pendingTurn = { kind: 'question', categoryIndex: forcedCategoryIndex };
   setState(
-    { currentForcedCategoryIndex: forcedCategoryIndex, currentQuestionData: null },
+    { currentForcedCategoryIndex: forcedCategoryIndex, currentQuestionData: null, pendingTurn },
     'state:question'
   );
   const player = gameState.players[gameState.currentPlayerIndex];
@@ -256,6 +259,8 @@ export async function askQuestion(forcedCategoryIndex = null) {
   }
 
   const category = gameState.categories[categoryIndex];
+  UI.diceElement.disabled = true;
+  if (!savedQuestion) saveGameState();
   const categoryColor = CONFIG.CATEGORY_COLORS[categoryIndex];
 
   UI.questionCategoryH3.textContent = category;
@@ -276,23 +281,19 @@ export async function askQuestion(forcedCategoryIndex = null) {
 
   try {
     const api = getApiAdapter();
-    const data = await api.generateQuestion(category);
+    const data = normalizeGameQuestion(savedQuestion ?? (await api.generateQuestion(category)));
     if (request !== questionRequest || board !== gameState.board) return;
-    if (!data || typeof data.question !== 'string' || !data.question.trim()) {
-      throw new Error(translations.question_generation_error[gameState.currentLanguage]);
-    }
-    if (typeof data.answer !== 'string' || !data.answer.trim()) {
+    if (!data) {
       throw new Error(translations.question_generation_error[gameState.currentLanguage]);
     }
     const options = data.options ?? [];
     const multipleChoiceMode = gameState.gameMode === 'mcq';
-    if (multipleChoiceMode && (!Array.isArray(options) || options.length === 1)) {
-      throw new Error(translations.question_generation_error[gameState.currentLanguage]);
-    }
     const useMultipleChoice = multipleChoiceMode && options.length > 0;
 
+    pendingTurn.question = data;
     setState({ currentQuestionData: data }, 'state:question');
     recordQuestionHistory(data, category);
+    saveGameState();
     UI.questionTextP.textContent = data.question;
 
     const readingItems = [
@@ -361,13 +362,14 @@ export async function askQuestion(forcedCategoryIndex = null) {
       'error'
     );
 
-    setState({ currentQuestionData: null }, 'state:question');
+    setState({ currentQuestionData: null, pendingTurn: null }, 'state:question');
     UI.llmLoader.classList.add('hidden');
     UI.questionContent.classList.add('hidden');
     hideModal();
     UI.diceElement.disabled = false;
     UI.rollDiceLabel.textContent = translations.roll_again[gameState.currentLanguage];
     UI.gameMessageDiv.textContent = translations.roll_error_message[gameState.currentLanguage];
+    saveGameState();
   }
 }
 
@@ -424,19 +426,38 @@ export async function handleSquareClick(squareId) {
   players[gameState.currentPlayerIndex] = { ...currentPlayer, position: squareId };
   setState({ players });
 
-  // Auto-save position update immediately so restore always reflects current position
-  saveGameState();
-
   const landedSquare = gameState.board.find((s) => s.id === squareId);
   if (landedSquare.type === CONFIG.SQUARE_TYPES.ROLL_AGAIN) {
+    saveGameState();
     UI.rollDiceLabel.textContent =
       translations.roll_again[gameState.currentLanguage];
     UI.diceElement.disabled = false;
     UI.diceElement.focus({ preventScroll: true });
   } else if (landedSquare.type === CONFIG.SQUARE_TYPES.HUB) {
+    setState({ pendingTurn: { kind: 'category' } }, 'state:question');
+    saveGameState();
     promptCategoryChoice();
   } else {
     askQuestion();
+  }
+}
+
+export function resumePendingTurn() {
+  const turn = gameState.pendingTurn;
+  if (!turn) return;
+  UI.diceElement.disabled = true;
+  if (turn.kind === 'category') {
+    promptCategoryChoice();
+  } else if (turn.submission) {
+    answerSubmitted = true;
+    const question = normalizeGameQuestion(turn.question);
+    setState({
+      currentQuestionData: question,
+      currentForcedCategoryIndex: turn.categoryIndex,
+    }, 'state:question');
+    showVerificationPopup(turn.submission.answer, question.answer, turn.submission.verdict);
+  } else {
+    void askQuestion(turn.categoryIndex, turn.question);
   }
 }
 
@@ -446,7 +467,7 @@ export async function handleSquareClick(squareId) {
 export function nextTurn() {
   if (!gameState.players?.length) return;
   const nextIndex = (gameState.currentPlayerIndex + 1) % gameState.players.length;
-  setState({ currentPlayerIndex: nextIndex });
+  setState({ currentPlayerIndex: nextIndex, pendingTurn: null });
 
   UI.rollDiceLabel.textContent = translations.roll_dice_title[gameState.currentLanguage];
   UI.diceElement.disabled = false;
@@ -485,6 +506,10 @@ function reviewSubmittedAnswer(playerAnswer, initialVerdict = null) {
   const question = gameState.currentQuestionData;
   if (!question || answerSubmitted) return;
   answerSubmitted = true;
+  if (gameState.pendingTurn?.kind === 'question') {
+    gameState.pendingTurn.submission = { answer: playerAnswer, verdict: initialVerdict };
+    saveGameState();
+  }
   hideModal();
   setTimeout(() => {
     if (gameState.currentQuestionData === question) {

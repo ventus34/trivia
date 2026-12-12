@@ -12,6 +12,8 @@ import { renderBoard } from '../ui-board.js';
 import { uiHandlers } from '../ui-handlers.js';
 import { emit } from '../store.js';
 import { notify } from '../error-bus.js';
+import { normalizeGameQuestion } from '../utils.js';
+import { resetTurnModals } from '../ui-modals.js';
 
 function isRestorableGameState(state) {
   return Boolean(
@@ -31,14 +33,60 @@ function isRestorableGameState(state) {
         Number.isInteger(player.position) &&
         player.position >= 0 &&
         player.position <= 72
-    )
+    ) &&
+    isPlayableSaveDatabase(state.loadedDatabase, state.categories) &&
+    isRestorablePendingTurn(state.pendingTurn)
   );
+}
+
+function isPlayableSaveDatabase(database, categories) {
+  if (!Array.isArray(database?.questions)) return false;
+  const key = (name) => name.trim().toLowerCase();
+  const available = new Set();
+  for (const question of database.questions) {
+    if (typeof question?.category !== 'string' || !normalizeGameQuestion(question)) return false;
+    available.add(key(question.category));
+  }
+  return categories.every((category) => available.has(key(category)));
+}
+
+function isRestorablePendingTurn(turn) {
+  if (turn == null) return true;
+  if (turn.kind === 'category') return true;
+  if (turn.kind !== 'question') return false;
+  const index = turn.categoryIndex;
+  return (index === null || (Number.isInteger(index) && index >= 0 && index < 6)) &&
+    (turn.question == null || Boolean(normalizeGameQuestion(turn.question))) &&
+    (turn.submission == null || (
+      Boolean(turn.question) &&
+      typeof turn.submission.answer === 'string' &&
+      Boolean(turn.submission.answer.trim()) &&
+      [true, false, null].includes(turn.submission.verdict)
+    ));
 }
 
 function normalizeRestorableGameState(state) {
   const categoryTopicHistory = state.categoryTopicHistory;
   return {
-    ...state,
+    gameId: typeof state.gameId === 'string' ? state.gameId : null,
+    playMode: 'database',
+    gameMode: state.gameMode === 'short_answer' ? 'short_answer' : 'mcq',
+    knowledgeLevel: state.knowledgeLevel,
+    theme: state.theme,
+    includeCategoryTheme: state.includeCategoryTheme,
+    mutateCategories: false,
+    loadedDatabase: state.loadedDatabase,
+    databaseUrl: typeof state.databaseUrl === 'string' ? state.databaseUrl : 'categories',
+    selectedCategoryIds: Array.isArray(state.selectedCategoryIds)
+      ? state.selectedCategoryIds.filter((id) => typeof id === 'string')
+      : [],
+    allCategories: (Array.isArray(state.allCategories) ? state.allCategories : []).filter(
+      (category) => typeof category?.id === 'string' && typeof category.name === 'string'
+    ),
+    askedQuestions: Array.isArray(state.askedQuestions)
+      ? state.askedQuestions.filter((question) => typeof question === 'string')
+      : [],
+    pendingTurn: state.pendingTurn ?? null,
     categories: state.categories.map((category) => category.trim()),
     players: state.players.map((player, index) => ({
       ...player,
@@ -121,7 +169,6 @@ export function saveGameState() {
   try {
     const stateToSave = getCleanedState();
     localStorage.setItem('savedQuizGame', JSON.stringify(stateToSave));
-    console.log('Game state saved (optimized).', new Date().toLocaleTimeString(), stateToSave);
   } catch (e) {
     console.error('saveGameState failed:', e);
   }
@@ -152,7 +199,7 @@ export function loadGameState() {
  */
 export function restartGame() {
   if (confirm(translations.restart_game_confirm[gameState.currentLanguage])) {
-    localStorage.removeItem('savedQuizGame');
+    try { localStorage.removeItem('savedQuizGame'); } catch { /* No accessible save to remove. */ }
     window.location.reload();
   }
 }
@@ -200,18 +247,14 @@ export function handleStateUpload(event) {
   reader.onload = function (e) {
     try {
       const loadedState = JSON.parse(e.target.result);
-      if (isRestorableGameState(loadedState)) {
-        if (!restoreGameState(loadedState)) return;
-        notify(
-          {
-            title: translations.success_title[gameState.currentLanguage],
-            body: translations.game_loaded_success[gameState.currentLanguage],
-          },
-          'success'
-        );
-      } else {
-        throw new Error(translations.invalid_save_format[gameState.currentLanguage]);
-      }
+      if (!restoreGameState(loadedState)) return;
+      notify(
+        {
+          title: translations.success_title[gameState.currentLanguage],
+          body: translations.game_loaded_success[gameState.currentLanguage],
+        },
+        'success'
+      );
     } catch (error) {
       console.error('Failed to load or parse game state:', error);
       notify(
@@ -245,7 +288,10 @@ export function restoreGameState(stateToRestore) {
   }
 
   try {
-    console.log('Restoring game state...', stateToRestore);
+    resetTurnModals();
+    if (UI.gameMenuPanel?.classList.contains('visible')) {
+      UI.gameMenuPanel.querySelector('#close-game-menu-btn')?.click();
+    }
     setState(normalizeRestorableGameState(stateToRestore), 'state:restore');
 
     if (!gameState.gameId) {
@@ -260,6 +306,8 @@ export function restoreGameState(stateToRestore) {
       isAwaitingMove: false,
       possiblePaths: {},
       currentQuestionData: null,
+      currentForcedCategoryIndex: null,
+      currentPlayerAnswer: null,
       lastAnswerWasCorrect: false,
       isMutationPending: false,
       loadedCategoryIds: [],
@@ -282,6 +330,7 @@ export function restoreGameState(stateToRestore) {
     setLanguage(lang);
 
     UI.setupScreen.classList.add('hidden');
+    UI.winnerScreen.classList.add('hidden');
     UI.gameScreen.classList.remove('hidden');
     if (UI.generatorLinkBtn) UI.generatorLinkBtn.classList.add('hidden');
 
@@ -296,6 +345,8 @@ export function restoreGameState(stateToRestore) {
     UI.rollDiceLabel.textContent = translations.roll_dice_title[lang];
     UI.gameMessageDiv.textContent = '';
     uiHandlers.checkWinCondition?.();
+    saveGameState();
+    if (!UI.gameScreen.classList.contains('hidden')) uiHandlers.resumePendingTurn?.();
     console.log('Game state successfully restored.');
     return true;
   } catch (error) {

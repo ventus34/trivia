@@ -4,9 +4,10 @@
  * Posiada pełny system CMS: generowanie, importowanie z dołączaniem do kolekcji, edycję (Modal) i filtrowanie.
  */
 
-import { healAndParseJSON } from './trivia/utils.js';
+import { healAndParseJSON, readStoredPreference, writeStoredPreference } from './trivia/utils.js';
 import { translations } from './trivia/config.js';
 import {
+  contentHash,
   currentVerification,
   exportQuestion,
   importQuestions,
@@ -24,8 +25,10 @@ let isGenerating = false;
 let currentEditId = null; // Przechowuje ID obecnie edytowanego pytania w Modalu
 let activeSpoilers = []; // Obecnie wykryte spoilery
 let activeVerifications = []; // Obecnie sugerowane poprawki weryfikacyjne
+let verificationOutcomes = [];
 let incompleteVerificationCount = 0;
-let currentLanguage = localStorage.getItem('trivia_lang') || 'pl';
+let isVerifying = false;
+let currentLanguage = readStoredPreference('trivia_lang') || 'pl';
 
 function updateApiKeyUI(prov) {
   if (!UI.apiKey) return;
@@ -47,7 +50,7 @@ function setLanguage(lang) {
     lang = 'pl';
   }
   currentLanguage = lang;
-  localStorage.setItem('trivia_lang', lang);
+  writeStoredPreference('trivia_lang', lang);
   document.documentElement.lang = lang;
 
   const langPlBtn = document.getElementById('lang-pl');
@@ -271,8 +274,7 @@ async function renderDirCategoryList() {
         `;
     item.querySelector('.load-dir-btn').addEventListener('click', async () => {
       try {
-        const file = await handle.getFile();
-        await handleImportCategory(file, handle);
+        await handleImportCategory(await handle.getFile(), handle);
       } catch (err) {
         showNotification(`${translations.error_title[currentLanguage]}: ${err.message}`, true);
       }
@@ -297,7 +299,7 @@ async function loadAllFromDirectory() {
           if (!data.name || !data.questions || !Array.isArray(data.questions)) {
             continue;
           }
-          const { conflicts } = await importQuestions(data, name, generatedQuestions);
+          const { conflicts } = await importCategoryData(data, name, text, handle);
           reportImportConflicts(conflicts);
           countLoaded++;
         } catch (e) {
@@ -387,35 +389,36 @@ function reportImportConflicts(conflicts) {
 }
 
 // Workspace: Import DOŁĄCZA do obecnej puli, zamiast czyścić
-async function handleImportCategory(file) {
-  if (!file) return;
-  const reader = new FileReader();
-  reader.onload = async (e) => {
-    try {
-      const data = JSON.parse(e.target.result);
-      if (!data.name || !data.questions || !Array.isArray(data.questions))
-        throw new Error(
-          currentLanguage === 'pl'
-            ? 'Nieprawidłowy format pliku JSON.'
-            : 'Invalid JSON file format.'
-        );
+async function importCategoryData(data, name, text, handle) {
+  const revision = await contentHash(text);
+  return importQuestions(data, name, generatedQuestions, revision, handle);
+}
 
-      const { added, conflicts } = await importQuestions(data, file.name, generatedQuestions);
-      showNotification(
-        translations.gen_import_success[currentLanguage]
-          .replace('{name}', data.name)
-          .replace('{count}', added)
-      );
-      reportImportConflicts(conflicts);
-      updateTable();
-    } catch (err) {
-      showNotification(
-        translations.gen_import_error[currentLanguage].replace('{error}', err.message),
-        true
+async function handleImportCategory(file, handle) {
+  if (!file) return;
+  try {
+    const text = await file.text();
+    const data = JSON.parse(text);
+    if (!data.name || !Array.isArray(data.questions)) {
+      throw new Error(
+        currentLanguage === 'pl' ? 'Nieprawidłowy format pliku JSON.' : 'Invalid JSON file format.'
       );
     }
-  };
-  reader.readAsText(file);
+
+    const { added, conflicts } = await importCategoryData(data, file.name, text, handle);
+    showNotification(
+      translations.gen_import_success[currentLanguage]
+        .replace('{name}', data.name)
+        .replace('{count}', added)
+    );
+    reportImportConflicts(conflicts);
+    updateTable();
+  } catch (err) {
+    showNotification(
+      translations.gen_import_error[currentLanguage].replace('{error}', err.message),
+      true
+    );
+  }
 }
 
 // --- AI Category Suggestions ---
@@ -639,24 +642,24 @@ async function initialize() {
   UI.categoriesList.innerHTML = '';
   addCategoryRow();
 
-  const savedProvider = localStorage.getItem('gen_provider') || 'openrouter';
+  const savedProvider = readStoredPreference('gen_provider') || 'openrouter';
   UI.provider.value = savedProvider;
 
   updateApiKeyUI(savedProvider);
   UI.apiUrl.value =
-    localStorage.getItem(`trivia_url_${savedProvider}`) || PROVIDERS[savedProvider].url || '';
+    readStoredPreference(`trivia_url_${savedProvider}`) || PROVIDERS[savedProvider].url || '';
 
   UI.provider.addEventListener('change', (e) => {
     const prov = e.target.value;
-    localStorage.setItem('gen_provider', prov);
+    writeStoredPreference('gen_provider', prov);
     UI.apiKey.value = '';
-    UI.apiUrl.value = localStorage.getItem(`trivia_url_${prov}`) || PROVIDERS[prov].url || '';
+    UI.apiUrl.value = readStoredPreference(`trivia_url_${prov}`) || PROVIDERS[prov].url || '';
     updateApiKeyUI(prov);
     updateModelDropdown(prov);
   });
 
   UI.apiUrl.addEventListener('input', (e) => {
-    localStorage.setItem(`trivia_url_${UI.provider.value}`, e.target.value.trim());
+    writeStoredPreference(`trivia_url_${UI.provider.value}`, e.target.value.trim());
   });
 
   UI.addCatBtn.addEventListener('click', () => addCategoryRow());
@@ -677,19 +680,19 @@ async function initialize() {
 
   UI.openCatDirBtn.addEventListener('click', () => openCategoriesDirectory());
   UI.importCatBtn.addEventListener('click', () => UI.importCatFile.click());
-  UI.importCatFile.addEventListener('change', (e) => {
-    if (e.target.files[0]) {
-      handleImportCategory(e.target.files[0]);
-      UI.importCatFile.value = '';
-    }
+  UI.importCatFile.addEventListener('change', async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    UI.importCatFile.value = '';
+    await handleImportCategory(file);
   });
 
   // Nasłuchiwacze na modele
   UI.modelSelectBp.addEventListener('change', (e) =>
-    localStorage.setItem(`trivia_model_bp_${UI.provider.value}`, e.target.value)
+    writeStoredPreference(`trivia_model_bp_${UI.provider.value}`, e.target.value)
   );
   UI.modelSelectQ.addEventListener('change', (e) =>
-    localStorage.setItem(`trivia_model_q_${UI.provider.value}`, e.target.value)
+    writeStoredPreference(`trivia_model_q_${UI.provider.value}`, e.target.value)
   );
   UI.fetchModelsBtn.addEventListener('click', () => fetchModels());
   UI.startBtn.addEventListener('click', () => startGeneration());
@@ -724,7 +727,13 @@ async function initialize() {
   UI.saveAllVerifyBtn.addEventListener('click', saveAllVerifications);
   UI.verifyLangFilter.addEventListener('change', renderVerificationList);
   UI.verifyCatFilter.addEventListener('change', renderVerificationList);
-  UI.nextBatchVerifyBtn.addEventListener('click', startFullVerification);
+  UI.nextBatchVerifyBtn.addEventListener('click', () => startFullVerification());
+  UI.verifyUnverifiedOnly.addEventListener('change', () => {
+    if (UI.verifyUnverifiedOnly.checked) UI.verifyForceReverify.checked = false;
+  });
+  UI.verifyForceReverify.addEventListener('change', () => {
+    if (UI.verifyForceReverify.checked) UI.verifyUnverifiedOnly.checked = false;
+  });
 
   // Category Suggestion Listeners
   UI.suggestCatsBtn.addEventListener('click', openSuggestCatsModal);
@@ -798,8 +807,8 @@ async function fetchModels() {
       updateModelDropdown(provider);
     } else {
       // Pobierz zapisane preferencje dla danego dostawcy
-      const savedBp = localStorage.getItem(`trivia_model_bp_${provider}`) || config.defaultModel;
-      const savedQ = localStorage.getItem(`trivia_model_q_${provider}`) || config.defaultModel;
+      const savedBp = readStoredPreference(`trivia_model_bp_${provider}`) || config.defaultModel;
+      const savedQ = readStoredPreference(`trivia_model_q_${provider}`) || config.defaultModel;
 
       data.data
         .sort((a, b) => a.id.localeCompare(b.id))
@@ -1421,17 +1430,36 @@ function saveModal() {
 }
 
 // --- CMS: Eksport & Zapis ---
-function buildCategoryObjects(catName, lang) {
+export function buildCategoryObjects(catName, lang, {
+  questions = generatedQuestions,
+  includeWholePacks = false,
+} = {}) {
+  const categoryQuestions = questions.filter((q) => q.category === catName);
+  const sourceKey = (source) =>
+    JSON.stringify([source.filename, source.metadata.id, source.revision]);
+  const sourcesByLanguage = new Map();
+  for (const q of categoryQuestions) {
+    if (!q.sourcePack) continue;
+    const language = q.sourcePack.metadata.language || q.language || 'pl';
+    const sources = sourcesByLanguage.get(language) || new Map();
+    sources.set(sourceKey(q.sourcePack), q.sourcePack);
+    sourcesByLanguage.set(language, sources);
+  }
+
   const groups = new Map();
-  for (const q of generatedQuestions) {
+  for (const q of categoryQuestions) {
     const language = q.language || 'pl';
-    if (q.category !== catName || (lang !== 'ALL' && lang !== language)) continue;
-    const source = q.sourcePack;
-    const key = JSON.stringify([source?.metadata.id, source?.filename, language]);
+    const matchesLanguage = lang === 'ALL' || lang === language;
+    if (!matchesLanguage && !includeWholePacks) continue;
+    const sources = sourcesByLanguage.get(language);
+    const source = q.sourcePack || (sources?.size === 1 ? sources.values().next().value : null);
+    const key = source ? sourceKey(source) : language;
     if (!groups.has(key)) {
       const id = source?.metadata.id || slugify(catName) + '_' + language;
       groups.set(key, {
         filename: source?.filename || id + '.json',
+        source,
+        matchesLanguage: false,
         data: {
           ...(source?.metadata || {
             id,
@@ -1447,10 +1475,16 @@ function buildCategoryObjects(catName, lang) {
         },
       });
     }
-    groups.get(key).data.questions.push(exportQuestion(q));
+    const group = groups.get(key);
+    group.matchesLanguage ||= matchesLanguage;
+    group.data.questions.push(exportQuestion(q));
   }
-  for (const { data } of groups.values()) data.question_count = data.questions.length;
-  return [...groups.values()];
+  return [...groups.values()].filter((group) => group.matchesLanguage).map(
+    ({ matchesLanguage: _matchesLanguage, ...pack }) => {
+      pack.data.question_count = pack.data.questions.length;
+      return pack;
+    }
+  );
 }
 
 function slugify(t) {
@@ -1460,35 +1494,81 @@ function slugify(t) {
     .replace(/[\s-]+/g, '_');
 }
 
-async function writeCategoryFile(handle, data) {
-  const existing = await handle.getFile();
-  if (existing.size) requireExistingIds(JSON.parse(await existing.text()), data);
-  const writer = await handle.createWritable();
+const savedPackRevisions = new Map();
+let categoryWrite = Promise.resolve();
+
+export function writeCategoryFile(handle, pack) {
+  const write = categoryWrite.then(() => writeCategoryRevision(handle, pack));
+  categoryWrite = write.catch(() => {});
+  return write;
+}
+
+async function writeCategoryRevision(handle, { data, source }) {
+  const revision = source?.revision;
+  const identity = JSON.stringify([data.id, data.name, data.language, revision]);
+  const sameEntry = (other) => handle === other || handle.isSameEntry?.(other);
+  const filename = handle.name || data.id;
+  const revisions = savedPackRevisions.get(filename) || [];
+  let saved;
+  for (const candidate of revisions) {
+    if (await sameEntry(candidate.handle)) {
+      saved = candidate;
+      break;
+    }
+  }
+  const previous = await (await handle.getFile()).text();
+  const previousHash = await contentHash(previous);
+  const conflict = () => new Error(currentLanguage === 'pl'
+    ? 'Plik ma inną wersję niż otwarta paczka. Wyeksportuj kopię lub wczytaj aktualny plik w nowej sesji.'
+    : 'The file differs from the open pack. Export a copy or load the current file in a new session.');
+  const isOriginalFile = source?.handle && await sameEntry(source.handle);
+  const expectedHash = saved?.identity === identity ? saved.hash : revision;
+  if ((previous || saved || isOriginalFile) && previousHash !== expectedHash) {
+    throw conflict();
+  }
+  if (previous) requireExistingIds(JSON.parse(previous), data);
+  const contents = JSON.stringify(data, null, 2);
+  const hash = await contentHash(contents);
+  const writer = await handle.createWritable({ mode: 'exclusive' });
   try {
-    await writer.write(JSON.stringify(data, null, 2));
+    await writer.write(contents);
+    if (await (await handle.getFile()).text() !== previous) throw conflict();
     await writer.close();
   } catch (error) {
     await writer.abort().catch(() => {});
     throw error;
   }
+  if (saved) {
+    Object.assign(saved, { identity, hash });
+  } else {
+    revisions.push({ handle, identity, hash });
+    savedPackRevisions.set(filename, revisions);
+  }
 }
 
 async function saveCategoryToDirectory(catName, dirHandle = null, language = null) {
   const activeLang = language || UI.filterLang?.value || 'ALL';
-  const objects = buildCategoryObjects(catName, activeLang);
+  const objects = buildCategoryObjects(catName, activeLang, { includeWholePacks: true });
   if (!objects.length) return null;
   const dir = dirHandle || openedDirHandle;
   try {
-    for (const { filename, data } of objects) {
+    const names = new Set(objects.map(({ filename }) => filename.normalize('NFC').toLowerCase()));
+    if (names.size !== objects.length) {
+      throw new Error(currentLanguage === 'pl'
+        ? 'Kilka paczek ma tę samą nazwę pliku. Zmień nazwę paczki lub wyeksportuj ZIP.'
+        : 'Several packs share a filename. Rename a pack or export a ZIP.');
+    }
+    for (const pack of objects) {
+      const { filename, data } = pack;
       if (dir) {
         const handle = await dir.getFileHandle(filename, { create: true });
-        await writeCategoryFile(handle, data);
+        await writeCategoryFile(handle, pack);
       } else if (window.showSaveFilePicker) {
         const handle = await window.showSaveFilePicker({
           suggestedName: filename,
           types: [{ accept: { 'application/json': ['.json'] } }],
         });
-        await writeCategoryFile(handle, data);
+        await writeCategoryFile(handle, pack);
       } else downloadCategory(filename, data);
       showNotification(translations.gen_saved_file[currentLanguage].replace('{file}', filename));
     }
@@ -2286,8 +2366,15 @@ function saveAllSpoilersChanges() {
 
 // --- Kompleksowa Weryfikacja Pytań AI ---
 function openVerifyModal() {
-  activeVerifications = [];
-  incompleteVerificationCount = 0;
+  if (!isVerifying) {
+    activeVerifications = [];
+    verificationOutcomes = [];
+    incompleteVerificationCount = 0;
+  }
+  UI.verifyModal.classList.remove('hidden');
+  UI.verifyModal.classList.remove('opacity-0');
+  UI.verifyModalContent.classList.remove('scale-95');
+  if (isVerifying) return;
   UI.verifyList.innerHTML = '';
   UI.verifyList.classList.add('hidden');
   UI.verifyLoading.classList.add('hidden');
@@ -2324,21 +2411,18 @@ function openVerifyModal() {
       UI.verifyCatFilter.value = mainFilterCat;
     }
   }
-
-  UI.verifyModal.classList.remove('hidden');
-  setTimeout(() => {
-    UI.verifyModal.classList.remove('opacity-0');
-    UI.verifyModalContent.classList.remove('scale-95');
-  }, 10);
 }
 
 function closeVerifyModal() {
   UI.verifyModal.classList.add('opacity-0');
   UI.verifyModalContent.classList.add('scale-95');
-  setTimeout(() => UI.verifyModal.classList.add('hidden'), 200);
+  setTimeout(() => {
+    if (UI.verifyModal.classList.contains('opacity-0')) UI.verifyModal.classList.add('hidden');
+  }, 200);
 }
 
 async function startFullVerification() {
+  if (isVerifying) return;
   const provider = UI.provider.value;
   const model = UI.modelSelectQ.value;
   const config = PROVIDERS[provider];
@@ -2350,8 +2434,8 @@ async function startFullVerification() {
 
   const selectedLang = UI.verifyLangFilter ? UI.verifyLangFilter.value : 'ALL';
   const selectedCat = UI.verifyCatFilter ? UI.verifyCatFilter.value : 'ALL';
-  const unverifiedOnly = UI.verifyUnverifiedOnly ? UI.verifyUnverifiedOnly.checked : false;
   const forceReverify = UI.verifyForceReverify ? UI.verifyForceReverify.checked : false;
+  const unverifiedOnly = UI.verifyUnverifiedOnly?.checked && !forceReverify;
 
   let questionsToVerify = generatedQuestions;
 
@@ -2364,7 +2448,7 @@ async function startFullVerification() {
     questionsToVerify = questionsToVerify.filter((q) => q.category === selectedCat);
   }
   // Filter by unverified status if in serial mode
-  if (unverifiedOnly && !forceReverify) {
+  if (unverifiedOnly) {
     questionsToVerify = questionsToVerify.filter((q) => !currentVerification(q));
   }
 
@@ -2377,35 +2461,33 @@ async function startFullVerification() {
     questionsToVerify = questionsToVerify.slice(0, 500);
   }
 
-  UI.verifyLoading.classList.remove('hidden');
-  UI.verifyList.classList.add('hidden');
-  UI.runVerifyBtn.bgClass = ''; // clear references
-  UI.runVerifyBtn.classList.add('hidden');
-  UI.saveAllVerifyBtn.classList.add('hidden');
-  UI.nextBatchVerifyBtn.classList.add('hidden');
-  UI.verifyStatusMsg.textContent = '';
-
-  activeVerifications = [];
-  incompleteVerificationCount = 0;
-
   // Group questions by language to avoid language confusion
-  const groupsByLang = {};
+  const groupsByLang = new Map();
   questionsToVerify.forEach((q) => {
     const lang = q.language || 'pl';
-    if (!groupsByLang[lang]) {
-      groupsByLang[lang] = [];
+    if (!groupsByLang.has(lang)) {
+      groupsByLang.set(lang, []);
     }
-    groupsByLang[lang].push(q);
+    groupsByLang.get(lang).push(q);
   });
 
   const batchSize = 50;
   const batches = [];
-  for (const lang of Object.keys(groupsByLang)) {
-    const list = groupsByLang[lang];
+  for (const list of groupsByLang.values()) {
     for (let i = 0; i < list.length; i += batchSize) {
       batches.push(list.slice(i, i + batchSize));
     }
   }
+
+  isVerifying = true;
+  UI.verifyLoading.classList.remove('hidden');
+  UI.verifyList.classList.add('hidden');
+  UI.runVerifyBtn.classList.add('hidden');
+  UI.saveAllVerifyBtn.classList.add('hidden');
+  UI.nextBatchVerifyBtn.classList.add('hidden');
+  UI.verifyStatusMsg.textContent = '';
+  verificationOutcomes = [];
+  incompleteVerificationCount = questionsToVerify.length;
 
   try {
     for (let b = 0; b < batches.length; b++) {
@@ -2440,17 +2522,17 @@ async function startFullVerification() {
       const res = await callLLM(provider, model, system, prompt);
 
       const response = verificationResponse(simpleBatch, res);
-      incompleteVerificationCount += response.missing + response.invalid;
+      incompleteVerificationCount += response.invalid;
       const affected = new Map();
       for (const snapshot of simpleBatch) {
         const result = response.results.get(snapshot.id);
         if (!result) continue;
         const q = generatedQuestions.find((question) => question.id === snapshot.id);
         const fingerprint = questionFingerprint(snapshot);
-        if (!q || !(await storeVerification(q, fingerprint, result, model))) {
-          incompleteVerificationCount++;
-          continue;
-        }
+        if (!q || !(await storeVerification(q, fingerprint, result, model))) continue;
+        incompleteVerificationCount--;
+        verificationOutcomes.push({ questionObj: q, fingerprint, status: result.status, issues: result.issues });
+        activeVerifications = activeVerifications.filter((item) => item.questionObj.id !== q.id);
         affected.set(JSON.stringify([q.category, q.language]), q);
         if (result.status === 'issues_found' && result.suggested) {
           const suggestion = result.suggested;
@@ -2461,7 +2543,7 @@ async function startFullVerification() {
             issues: result.issues.filter((issue) => typeof issue === 'string'),
             newQuestionText: suggestion.question || q.question,
             newAnswerText: suggestion.answer || q.answer,
-            newOptions: Array.isArray(suggestion.options) ? suggestion.options : [...q.options],
+            newOptions: Array.isArray(suggestion.options) ? suggestion.options : [...(q.options || [])],
             explanationCorrect: suggestion.explanation_correct || q.explanation_correct || '',
             explanationIncorrect: suggestion.explanation_incorrect || q.explanation_incorrect || '',
           });
@@ -2474,15 +2556,16 @@ async function startFullVerification() {
       }
     }
 
-    renderVerificationList();
   } catch (err) {
     showNotification(
       translations.gen_verify_analysis_error[currentLanguage].replace('{error}', err.message),
       true
     );
-    UI.runVerifyBtn.classList.remove('hidden');
   } finally {
+    isVerifying = false;
+    UI.runVerifyBtn.classList.remove('hidden');
     UI.verifyLoading.classList.add('hidden');
+    renderVerificationList();
   }
 }
 
@@ -2490,34 +2573,44 @@ function verificationStatus(count) {
   const message = translations.gen_verify_status_msg[currentLanguage].replace('{count}', count);
   const incomplete =
     currentLanguage === 'pl' ? 'Brak lub błąd wyniku' : 'Missing or invalid results';
-  UI.verifyStatusMsg.textContent = incompleteVerificationCount
-    ? `${message} · ${incomplete}: ${incompleteVerificationCount}`
-    : message;
+  const outcomes = visibleVerificationOutcomes();
+  const concerns = outcomes.filter(({ status }) => status === 'issues_found').length;
+  const uncertain = outcomes.filter(({ status }) => status === 'uncertain').length;
+  const labels = currentLanguage === 'pl' ? ['Z problemami', 'Niepewne'] : ['With issues', 'Uncertain'];
+  UI.verifyStatusMsg.textContent = [
+    message,
+    concerns && `${labels[0]}: ${concerns}`,
+    uncertain && `${labels[1]}: ${uncertain}`,
+    incompleteVerificationCount && `${incomplete}: ${incompleteVerificationCount}`,
+  ].filter(Boolean).join(' · ');
+}
+
+function matchesVerificationFilters(question) {
+  const language = UI.verifyLangFilter?.value || 'ALL';
+  const category = UI.verifyCatFilter?.value || 'ALL';
+  return (language === 'ALL' || (question.language || 'pl') === language) &&
+    (category === 'ALL' || question.category === category);
+}
+
+function visibleVerificationOutcomes() {
+  return verificationOutcomes.filter(({ questionObj, fingerprint }) =>
+    matchesVerificationFilters(questionObj) && questionFingerprint(questionObj) === fingerprint
+  );
 }
 
 function renderVerificationList() {
-  const selectedLang = UI.verifyLangFilter ? UI.verifyLangFilter.value : 'ALL';
-  const selectedCat = UI.verifyCatFilter ? UI.verifyCatFilter.value : 'ALL';
-
-  const displayed = activeVerifications.filter((item) => {
-    const langMatch =
-      selectedLang === 'ALL' || (item.questionObj.language || 'pl') === selectedLang;
-    const catMatch = selectedCat === 'ALL' || item.questionObj.category === selectedCat;
-    return langMatch && catMatch;
-  });
+  if (isVerifying) return;
+  const displayed = activeVerifications.filter(({ questionObj }) => matchesVerificationFilters(questionObj));
 
   UI.verifyList.innerHTML = '';
 
   if (displayed.length === 0) {
-    const unverifiedOnly = UI.verifyUnverifiedOnly ? UI.verifyUnverifiedOnly.checked : false;
+    const unverifiedOnly = UI.verifyUnverifiedOnly?.checked && !UI.verifyForceReverify?.checked;
     let remainingCount = 0;
     if (unverifiedOnly) {
-      remainingCount = generatedQuestions.filter((q) => {
-        const langMatch = selectedLang === 'ALL' || (q.language || 'pl') === selectedLang;
-        const catMatch = selectedCat === 'ALL' || q.category === selectedCat;
-        const isUnverified = !currentVerification(q);
-        return langMatch && catMatch && isUnverified;
-      }).length;
+      remainingCount = generatedQuestions.filter(
+        (q) => matchesVerificationFilters(q) && !currentVerification(q)
+      ).length;
     }
 
     if (unverifiedOnly && remainingCount > 0) {
@@ -2528,12 +2621,12 @@ function renderVerificationList() {
           <p class="text-gray-500 text-xs">${currentLanguage === 'pl' ? 'Kliknij przycisk poniżej, aby weryfikować pozostałe pytania.' : 'Use the button below to review remaining questions.'}</p>
         </div>
       `;
-      UI.nextBatchVerifyBtn.innerHTML = `⏭️ ${translations.gen_verify_next_batch_btn[currentLanguage].replace('{count}', remainingCount)}`;
+      UI.nextBatchVerifyBtn.textContent = translations.gen_verify_next_batch_btn[currentLanguage]
+        .replace('{count}', remainingCount);
       UI.nextBatchVerifyBtn.classList.remove('hidden');
     } else {
       UI.verifyList.innerHTML = `
         <div class="flex flex-col items-center justify-center py-16 text-center">
-          <span class="text-3xl mb-2">🎉</span>
           <p class="text-gray-400 text-sm font-semibold">${
             unverifiedOnly
               ? currentLanguage === 'pl'
@@ -2549,6 +2642,7 @@ function renderVerificationList() {
     UI.verifyList.classList.remove('hidden');
     UI.saveAllVerifyBtn.classList.add('hidden');
     verificationStatus(0);
+    renderVerificationFindings(displayed);
     return;
   }
 
@@ -2815,6 +2909,22 @@ function renderVerificationList() {
 
     UI.verifyList.appendChild(card);
   });
+  renderVerificationFindings(displayed);
+}
+
+function renderVerificationFindings(displayed) {
+  const suggested = new Set(displayed.map(({ questionObj }) => questionObj.id));
+  for (const { questionObj, status, issues } of visibleVerificationOutcomes()) {
+    if (status === 'passed' || suggested.has(questionObj.id)) continue;
+    const entry = document.createElement('p');
+    entry.className = 'text-gray-300 p-3 border border-slate-800 rounded';
+    const label = status === 'uncertain'
+      ? (currentLanguage === 'pl' ? 'Niepewne' : 'Uncertain')
+      : (currentLanguage === 'pl' ? 'Wykryto problemy' : 'Issues found');
+    const details = Array.isArray(issues) ? issues.filter((issue) => typeof issue === 'string') : [];
+    entry.textContent = [label, questionObj.question, ...details].join(' · ');
+    UI.verifyList.appendChild(entry);
+  }
 }
 
 function applyVerificationSuggestion(item) {
@@ -2855,10 +2965,11 @@ function applyVerificationSuggestion(item) {
 }
 
 async function saveAllVerifications() {
-  if (!activeVerifications.length) return;
+  if (isVerifying || !activeVerifications.length) return;
   const affected = new Map();
   let count = 0;
   activeVerifications = activeVerifications.filter((item) => {
+    if (!matchesVerificationFilters(item.questionObj)) return true;
     const question = applyVerificationSuggestion(item);
     if (!question) return true;
     affected.set(JSON.stringify([question.category, question.language]), question);

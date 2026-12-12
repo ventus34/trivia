@@ -12,6 +12,7 @@ import { setLanguage, registerUIHandlers, goToWizardStep } from './ui.js';
 import { loadGameState, restoreGameState } from './services/persistence-service.js';
 import {
   askQuestion, handleSquareClick, checkWinCondition, nextTurn, previewAnswerOutcome, commitAnswerVerdict,
+  resumePendingTurn,
 } from './game-flow.js';
 import { handleSuggestAlternatives } from './game-api.js';
 import { setupEventListeners } from './ui-events.js';
@@ -19,6 +20,7 @@ import { setupStateSubscriptions } from './ui-state.js';
 import { setApiAdapter, getApiAdapter } from './services/api-service.js';
 import { setupInputControls } from './input-controls.js';
 import { initReadingCards } from './reading-cards.js';
+import { readStoredPreference } from './utils.js';
 
 /**
  * Global fetch wrapper for handling network errors gracefully.
@@ -63,6 +65,7 @@ export async function initializeApp(apiAdapter) {
     checkWinCondition,
     previewAnswerOutcome,
     commitAnswerVerdict,
+    resumePendingTurn,
     handleSuggestAlternatives,
   });
 
@@ -100,7 +103,7 @@ export async function initializeApp(apiAdapter) {
   if (shouldLoadGame && savedGame) {
     restoreGameState(savedGame);
   } else {
-    setLanguage(localStorage.getItem('trivia_lang') || 'pl');
+    setLanguage(readStoredPreference('trivia_lang') || 'pl');
     goToWizardStep(1);
   }
 

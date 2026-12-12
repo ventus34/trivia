@@ -26,8 +26,9 @@ export async function contentHash(fingerprint) {
   );
 }
 
-export async function importQuestions(pack, filename, questions) {
+export async function importQuestions(pack, filename, questions, revision, handle) {
   const { questions: imported, ...metadata } = pack;
+  const sourcePack = { metadata, filename, revision, handle };
   const known = new Map(questions.map((question) => [question.id, question]));
   const conflicts = new Set();
   const candidates = await Promise.all(
@@ -48,7 +49,7 @@ export async function importQuestions(pack, filename, questions) {
         language: question.language || pack.language || 'pl',
         sourceCategory: question.category,
         explicitLanguage: Object.hasOwn(question, 'language'),
-        sourcePack: { metadata, filename },
+        sourcePack,
       };
       if (q.verification?.schema === 1 && q.verification.type === 'generator') {
         const fingerprint = questionFingerprint(q);

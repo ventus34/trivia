@@ -21,6 +21,33 @@ export function shuffleArray(array) {
 // Make shuffleArray globally available for non-module scripts
 window.shuffleArray = shuffleArray;
 
+export function readStoredPreference(key) {
+  try {
+    return localStorage.getItem(key);
+  } catch {
+    return null;
+  }
+}
+
+export function writeStoredPreference(key, value) {
+  try {
+    localStorage.setItem(key, value);
+  } catch {
+    // Keep the current session usable without browser storage.
+  }
+}
+
+export function normalizeGameQuestion(data) {
+  const normalizeAnswer = (value) => Number.isFinite(value) ? String(value) : value;
+  const isText = (value) => typeof value === 'string' && value.trim();
+  if (!isText(data?.question)) return null;
+  const answer = normalizeAnswer(data.answer);
+  const options = Array.isArray(data.options) ? data.options.slice(0, 4).map(normalizeAnswer) : [];
+  if (!isText(answer) || (data.options != null && !Array.isArray(data.options)) ||
+      options.length === 1 || !options.every(isText)) return null;
+  return { ...data, answer, ...(data.options != null && { options }) };
+}
+
 /**
  * A generic function to call the application's own backend API.
  * The server is now responsible for handling retries.
@@ -96,7 +123,7 @@ export function healAndParseJSON(rawText) {
     return JSON.parse(healed);
   } catch (err) {
     console.error('JSON healing failed:', err);
-    const isEn = typeof window !== 'undefined' && localStorage.getItem('trivia_lang') === 'en';
+    const isEn = readStoredPreference('trivia_lang') === 'en';
     throw new Error(
       isEn
         ? 'Failed to parse text as JSON. Make sure the structure is correct.'

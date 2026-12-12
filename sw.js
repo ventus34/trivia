@@ -1,7 +1,8 @@
-const CACHE_NAME = 'trivia-board-game-v29';
+const CACHE_NAME = 'trivia-board-game-v30';
 const DATABASES_URL = new URL('./databases/', self.registration.scope);
 const CATALOG_PATH = './databases/list.json';
 const CATALOG_URL = new URL(CATALOG_PATH, self.registration.scope);
+const isTriviaCache = (name) => /^trivia-board-game-v\d+$/.test(name);
 
 // Assets to precache on service worker install
 const PRECACHE_ASSETS = [
@@ -48,9 +49,6 @@ const PRECACHE_ASSETS = [
   './js/trivia/utils.js',
   './js/trivia/services/api-service.js',
   './js/trivia/services/persistence-service.js',
-  CATALOG_PATH,
-  './databases/categories/general_pl.json',
-  './databases/categories/general_en.json',
   './icons/icon-192.png',
   './icons/icon-512.png',
 
@@ -71,7 +69,9 @@ self.addEventListener('install', (event) => {
         const optionalRemoteAssets = PRECACHE_ASSETS.filter((asset) =>
           asset.startsWith('https://')
         );
-        await cache.addAll(localAssets);
+        await cache.addAll(localAssets.map((asset) => new Request(
+          new URL(asset, self.registration.scope), { cache: 'reload' }
+        )));
 
         // Remote CDN availability should not prevent the local game shell from installing.
         await Promise.allSettled(
@@ -87,11 +87,10 @@ self.addEventListener('install', (event) => {
         // Dynamically fetch databases/list.json and cache all database categories for offline play
         try {
           console.log('[Service Worker] Fetching databases/list.json for dynamic precaching...');
-          const listResponse = await fetch(CATALOG_PATH, { cache: 'no-cache' });
-          if (listResponse.ok) {
-            const list = await listResponse.clone().json();
-            const categoryUrls = list.map((item) => './' + item.path);
-            await cache.put(CATALOG_PATH, listResponse);
+          const previousCaches = (await caches.keys()).filter(isTriviaCache).reverse();
+          const catalog = await precacheDatabase(cache, previousCaches, CATALOG_PATH, readCatalog);
+          if (catalog) {
+            const categoryUrls = catalog.map((item) => './' + item.path);
             console.log(
               `[Service Worker] Found ${categoryUrls.length} database categories to precache.`
             );
@@ -103,14 +102,8 @@ self.addEventListener('install', (event) => {
               await Promise.all(
                 batch.map(async (url) => {
                   try {
-                    const response = await fetch(url);
-                    if (response.ok) {
-                      await cache.put(url, response);
-                    } else {
-                      console.warn(
-                        `[Service Worker] Failed to cache category: ${url} (status ${response.status})`
-                      );
-                    }
+                    const cached = await precacheDatabase(cache, previousCaches, url, isQuestionPack);
+                    if (!cached) console.warn(`[Service Worker] Failed to cache category: ${url}`);
                   } catch (err) {
                     console.error(`[Service Worker] Error caching category ${url}:`, err);
                   }
@@ -135,7 +128,7 @@ self.addEventListener('activate', (event) => {
       .then((cacheNames) => {
         return Promise.all(
           cacheNames.map((cacheName) => {
-            if (cacheName !== CACHE_NAME && /^trivia-board-game-v\d+$/.test(cacheName)) {
+            if (cacheName !== CACHE_NAME && isTriviaCache(cacheName)) {
               console.log('[Service Worker] Deleting old cache:', cacheName);
               return caches.delete(cacheName);
             }
@@ -146,6 +139,32 @@ self.addEventListener('activate', (event) => {
   );
 });
 
+async function precacheDatabase(cache, previousCaches, path, validate) {
+  const check = async (response) => {
+    try {
+      return response?.ok ? await validate(response) : null;
+    } catch {
+      return null;
+    }
+  };
+  // Keep the last valid data when the server is temporarily serving a broken deployment.
+  const response = await fetch(path, { cache: 'no-cache' }).catch(() => null);
+  const fresh = await check(response);
+  if (fresh) {
+    await cache.put(path, response);
+    return fresh;
+  }
+  for (const cacheName of previousCaches) {
+    const cached = await caches.match(path, { cacheName });
+    const valid = await check(cached);
+    if (valid) {
+      await cache.put(path, cached);
+      return valid;
+    }
+  }
+  return null;
+}
+
 async function cacheDatabaseResponse(key, response) {
   try {
     const cache = await caches.open(CACHE_NAME);
@@ -155,14 +174,38 @@ async function cacheDatabaseResponse(key, response) {
   }
 }
 
+async function readCatalog(response) {
+  const catalog = await response.clone().json();
+  if (!Array.isArray(catalog) || !catalog.every((entry) =>
+    typeof entry?.path === 'string' && /^databases\/(?:categories\/)?[^/\\]+\.json$/.test(entry.path)
+  )) throw new Error('Invalid question catalog');
+  return catalog;
+}
+
+async function isQuestionPack(response) {
+  try {
+    const pack = await response.clone().json();
+    const isText = (value) => typeof value === 'string' && Boolean(value.trim());
+    const isAnswer = (value) => isText(value) || Number.isFinite(value);
+    return typeof pack?.name === 'string' && Boolean(pack.name.trim()) &&
+      Array.isArray(pack.questions) && pack.questions.length > 0 &&
+      pack.questions.every((item) => isText(item?.question) && isAnswer(item.answer) &&
+        (item.options == null || (
+          Array.isArray(item.options) && item.options.length !== 1 &&
+          item.options.slice(0, 4).every(isAnswer)
+        )));
+  } catch {
+    return false;
+  }
+}
+
 async function fetchCatalog(request) {
   let response;
   let failure;
   try {
     response = await fetch(request, { cache: 'no-cache' });
     if (response.ok) {
-      const catalog = await response.clone().json();
-      if (!Array.isArray(catalog)) throw new Error('Invalid question catalog');
+      await readCatalog(response);
       await cacheDatabaseResponse(CATALOG_PATH, response);
       return response;
     }
@@ -202,8 +245,11 @@ self.addEventListener('fetch', (event) => {
     url.pathname.startsWith(DATABASES_URL.pathname) &&
     url.pathname.endsWith('.json')
   ) {
-    const update = fetch(event.request).then(async (response) => {
-      if (response.ok) await cacheDatabaseResponse(event.request, response);
+    const update = fetch(event.request, { cache: 'no-cache' }).then(async (response) => {
+      if (response.ok) {
+        if (!(await isQuestionPack(response))) return Response.error();
+        await cacheDatabaseResponse(event.request, response);
+      }
       return response;
     });
     event.waitUntil(update.catch(() => {}));
