@@ -1,65 +1,97 @@
 # Trivia Board Game
 
-The **Trivia** board game is an interactive, fully client-side (serverless) quiz game built with HTML, Tailwind CSS, and vanilla JavaScript. The game allows for offline gameplay using built-in question databases (JSON files) and offers the ability to upload or paste custom question decks.
+The **Trivia** board game is an interactive, fully client-side (serverless) quiz game built with HTML, Tailwind CSS, and vanilla JavaScript. Play offline with **222 built-in question packs** (146 PL, 76 EN — 23,721 questions), upload or paste custom JSON decks, or install it as a PWA or portable desktop app.
+
+![Trivia board game in dark theme](docs/screenshots/board-dark.png)
+
+---
+
+## 📸 Screenshots
+
+| Setup Wizard | Category Picker (222 packs) |
+| :---: | :---: |
+| ![Setup wizard](docs/screenshots/setup-welcome.png) | ![Category picker](docs/screenshots/setup-categories.png) |
+
+| Question Modal (HQ Wedge Stakes) | Light Theme |
+| :---: | :---: |
+| ![Question modal](docs/screenshots/question-modal.png) | ![Board in light theme](docs/screenshots/board-light.png) |
+
+<p align="center">
+  <img src="docs/screenshots/mobile-board.png" alt="Mobile portrait layout" width="320" />
+  <br />
+  <em>Responsive mobile portrait layout with top-bar mini-wedges and compact die card</em>
+</p>
 
 ---
 
 ## 🚀 Main Features
 
-1. **Offline Gameplay (Question Database)**:
-   - Convenient loading of built-in JSON question databases.
-   - Ability to upload your own question database file (`.json`) or paste generated database text directly into the form.
-   - Robust resilience to parsing errors (Json Healing).
+1. **Offline Gameplay & Question Database**:
+   - Play offline right away with **222 built-in category packs** (146 PL, 76 EN — 23,721 questions total).
+   - Upload your own `.json` deck or paste generated JSON directly into the setup form, with resilient JSON healing.
 
-2. **Category Selection**:
-   - Convenient category selection screen allowing players to select exactly 6 categories for the game.
-   - Random category choice option and filter by language (PL/EN).
+2. **Streamlined 3-Step Setup & Category Picker**:
+   - Clickable 3-step setup wizard (*Start*, *Players*, *Categories*) with a standalone visual **Rules** modal accessible from both setup and gameplay.
+   - **Quick Start** card when 6 packs are already ready, plus a player/progress summary on **Resume Last Game**.
+   - Add 1–10 players with custom emojis, color accents, and order shuffling.
+   - Browse all 222 packs with search, language filters (`All`, `PL`, `EN`, `Selected`), smart randomization that fills only empty slots, 6 color-coded board slots, and a pinned selected-category tray.
 
 3. **Save and Restore Game State**:
-   - The game automatically saves state to `localStorage` after every move.
-   - Download the current state as a `.json` file ("Download State") and upload it later ("Load Game") to continue playing on another device.
+   - Automatic save to `localStorage` after every move, including active turns.
+   - Export the current state as a `.json` file (*Download State*) and import it later (*Load Game*) to continue on another device or switch between the web/PWA and desktop builds.
 
-4. **Premium Design and Space Optimization**:
-   - Clear top bar indicating the active player's turn and displaying scores alongside earned wedges in the form of horizontal capsules.
-   - Floating 3D die in the bottom-right corner of the board, integrated with rolling mechanics and pawn movement animations.
-   - Complete support for multiple themes (OLED, Dark, Light) with elegant background blur (`backdrop-filter`) and smooth transitions.
+4. **Tabletop Studio UI & True Themes**:
+   - Clear top bar displaying the active player, earned wedges, and mini-wedges on narrow screens.
+   - Interactive SVG tabletop board highlighting HQ spaces (showing owned vs. needed wedges), the 6-color Hub wheel, Roll-Again squares, active pawn halo, and bidirectional path previews.
+   - Dedicated sidebar (collapsible bottom dock on mobile) featuring a 3D die turn card, live player scores, and an interactive category legend.
+   - True **Light**, **Dark**, and **OLED (`#000000`)** themes with synchronized switchers on both the setup screen and in-game menu, plus TV mode and fullscreen toggles.
 
-5. **AI Question Database Generator**:
-   - An advanced built-in developer/admin tool (`generator.html` and `js/generator.js`) for direct question generation using LLM APIs (OpenRouter, OpenAI, LM Studio, Ollama).
-   - Supports batch generation, custom difficulty levels, automatic spoiler checks (preventing questions containing their own answers), and ZIP exporting.
+5. **Question Flow, Review & End-Game**:
+   - Frosted-backdrop question modal surfacing HQ wedge stakes, category color headers, and styled A–D multiple-choice options with `1–4` keyboard shortcuts.
+   - Smooth handoff into answer review with a collapsible question reminder, verdict editing, session history, gamepad-accessible confirmation dialogs, and sorted final standings with one-click rematch.
 
-6. **Progressive Web App (PWA) & Offline-First**:
-   - The game and database generator are fully installable on desktop and mobile.
-   - Comprehensive caching strategy via Service Worker (`sw.js`) precaching the entire app shell, CDN resources (Tailwind, JSZip, Google Fonts), and default question databases.
-   - Runtime cache with a _Stale-While-Revalidate_ strategy for dynamic categories, enabling offline gameplay for previously played categories while automatically updating when online.
+6. **AI Question Database Generator**:
+   - Built-in web tool (`generator.html` and `js/generator.js`) for generating question packs via LLM APIs (OpenRouter, OpenAI, LM Studio, Ollama).
+   - Supports batch generation, difficulty levels, automatic spoiler checks, editing, and JSON/ZIP export.
 
-7. **Responsive Play and Accessible Controls**:
-   - The setup wizard, board, player scores, die, and category legend adapt to phone portrait/landscape, desktop, and TV-sized screens without device-specific configuration.
-   - Use Arrow keys or WASD to move focus, Enter/Space to activate, and Escape to close a dialog or return. Standard gamepads use the D-pad or left stick, A to activate, B to go back, and Start to open or close the game menu.
-   - Long questions, answers, and explanations paginate automatically. Previous/Next also work with keyboard or gamepad; very long answer choices continue across pages and remain selectable.
-   - Gamepad input uses the browser Gamepad API. Browsers require a secure context: use `localhost` for local play and HTTPS when hosting on another device.
+7. **Progressive Web App (PWA) & Offline-First**:
+   - Fully installable on desktop and mobile.
+   - Service Worker (`sw.js`) precaches the app shell, CDN resources (Tailwind, JSZip, Google Fonts), and default databases.
+   - _Stale-While-Revalidate_ runtime caching keeps previously played categories available offline and refreshed when online.
+
+8. **Responsive Play & Accessible Controls**:
+   - Adapts automatically to phone portrait/landscape, desktop, and TV-sized screens without manual device selection.
+   - Keyboard: Arrow keys or `WASD` to move focus, `1–4` for MCQ answers, `Enter`/`Space` to activate, and `Escape` to close a dialog or go back.
+   - Gamepad: D-pad or left stick to navigate, `A` to activate, `B` to go back, and `Start` to toggle the game menu.
+   - Long questions, answers, and explanations paginate automatically, with keyboard and gamepad Previous/Next support.
+   - Gamepad input uses the browser Gamepad API, which requires a secure context (`localhost` locally or HTTPS when hosted).
 
 ---
 
 ## 📁 Project Structure
 
-- `/databases` – Directory containing question databases.
-  - `/categories` – Subdirectory containing standard category database files (e.g. `general_pl.json`, `general_en.json`, `popkultura_pl.json`).
+- `databases/` – Built-in question databases:
+  - `categories/` – 222 standard category packs (`geografia_pl.json`, `nauka_pl.json`, `general_en.json`, etc.).
   - `list.json` – Automatically generated index of available databases.
-- `/js/trivia` – Main game modules:
+- `docs/` – Documentation and assets:
+  - `trivia-cli.md` – Guide for the local question database CLI.
+  - `screenshots/` – README preview screenshots.
+- `js/trivia/` – Main game modules:
   - `main.js` – Game entry point and initialization.
   - `state.js` – Dynamic game state.
   - `client-adapter.js` – Offline API database adapter.
-  - `board.js` & `ui-board.js` – Grid layout generation, board, and pawn rendering logic.
-  - `ui-events.js` – Event handlers and screen navigation.
-  - `utils.js` – Helper functions, JSON parser.
-  - `/services/persistence-service.js` – State saving, downloading, and restoring.
+  - `board.js` & `ui-board.js` – Board layout generation, path previews, and pawn/wedge rendering.
+  - `ui-setup.js` – 3-step setup wizard, players, and category picker.
+  - `ui-events.js`, `ui-modals.js`, `ui-menu.js`, `ui-history.js` – Event handling, modals, menu, and session history.
+  - `input-controls.js` – Keyboard and Gamepad API navigation.
+  - `services/persistence-service.js` – State saving, downloading, and restoring.
+- `js/theme.js` & `js/theme-preload.js` – Synchronized Light/Dark/OLED theme management and TV/fullscreen modes.
 - `index.html` – Main game screen.
-- `style.css` – Stylesheet (Vanilla CSS integrated with Tailwind Play CDN).
-- `generator.html` – Independent database generator tool (with built-in API support).
-- `manifest.json` – Web App Manifest for PWA properties.
-- `sw.js` – Service Worker for offline asset and category caching.
-- `icons/` – Folder containing optimized launcher icons (`icon-192.png`, `icon-512.png`).
+- `style.css`, `presentation-rework.css`, `board-rework.css`, `reading-rework.css`, `tv-rework.css` – Layered stylesheets for the tabletop studio design system, board, reading cards, and TV mode.
+- `generator.html` & `js/generator.js` – Independent web AI question generator.
+- `src-tauri/` & `scripts/build-desktop.mjs` – Tauri 2 portable desktop packaging.
+- `manifest.json` & `sw.js` – PWA manifest and Service Worker.
+- `icons/` – Launcher icons (`icon-192.png`, `icon-512.png`).
 
 ---
 
@@ -121,7 +153,7 @@ The new database will immediately appear in the game setup screen!
 
 ### Running Tests
 
-Run automated unit tests (board logic, JSON parsing, persistence):
+Run automated unit tests (board logic, JSON parsing, persistence, setup & theme switchers):
 
 ```bash
 npm run test
@@ -145,60 +177,91 @@ npm run lint
 
 # Gra Planszowa Trivia
 
-Gra planszowa **Trivia** to interaktywna, w pełni kliencka (bezserwerowa) gra quizowa oparta na HTML, Tailwind CSS i czystym JavaScripcie. Gra pozwala na rozgrywkę offline przy użyciu wbudowanych baz pytań (plików JSON) oraz daje możliwość wczytywania własnych talii pytań.
+Gra planszowa **Trivia** to interaktywna, w pełni kliencka (bezserwerowa) gra quizowa oparta na HTML, Tailwind CSS i czystym JavaScripcie. Działa offline dzięki **222 wbudowanym paczkom pytań** (146 PL, 76 EN — 23 721 pytań), pozwala wczytywać własne talie JSON oraz instalować grę jako PWA lub przenośną aplikację na komputer.
+
+![Gra planszowa Trivia w motywie ciemnym](docs/screenshots/board-dark.png)
+
+---
+
+## 📸 Zrzuty ekranu
+
+| Kreator konfiguracji | Wybór kategorii (222 paczki) |
+| :---: | :---: |
+| ![Kreator konfiguracji](docs/screenshots/setup-welcome.png) | ![Wybór kategorii](docs/screenshots/setup-categories.png) |
+
+| Okno pytania (gra o cząstkę HQ) | Motyw jasny |
+| :---: | :---: |
+| ![Okno pytania](docs/screenshots/question-modal.png) | ![Plansza w motywie jasnym](docs/screenshots/board-light.png) |
+
+<p align="center">
+  <img src="docs/screenshots/mobile-board.png" alt="Widok mobilny w pionie" width="320" />
+  <br />
+  <em>Responsywny układ mobilny w pionie z mini-cząstkami w górnej belce i kompaktową kartą kostki</em>
+</p>
 
 ---
 
 ## 🚀 Główne Funkcje
 
-1. **Rozgrywka Offline (Baza Pytań)**:
-   - Wygodne wczytywanie wbudowanych baz pytań JSON.
-   - Możliwość wgrania własnego pliku bazy pytań (`.json`) lub wklejenia wygenerowanego tekstu bazy bezpośrednio w formularzu.
-   - Pełna odporność na błędy parsowania (Json Healing).
+1. **Rozgrywka Offline i Baza Pytań**:
+   - Gotowe do gry offline **222 paczki kategorii** (146 PL, 76 EN — łącznie 23 721 pytań).
+   - Możliwość wgrania własnego pliku `.json` lub wklejenia tekstu bazy pytań bezpośrednio w formularzu, z automatyczną naprawą błędów składni (JSON Healing).
 
-2. **Wybór Kategorii**:
-   - Intuicyjny panel wyboru pozwalający graczom wybrać dokładnie 6 kategorii do rozgrywki.
-   - Opcja losowego wyboru kategorii oraz filtrowanie po języku (PL/EN).
+2. **Uproszczona Konfiguracja (3 kroki) i Wybór Kategorii**:
+   - Klikalny kreator 3-etapowy (*Start*, *Gracze*, *Kategorie*) oraz samodzielne okno **Zasad** dostępne zarówno z ekranu startowego, jak i w trakcie gry.
+   - Karta **Szybki start** (gdy gotowych jest 6 paczek) oraz podsumowanie graczy i postępu na przycisku **Wczytaj ostatnią grę**.
+   - Obsługa 1–10 graczy z wyborem emoji, kolorowymi akcentami i losowaniem kolejności.
+   - Przeglądarka wszystkich 222 paczek z wyszukiwarką, filtrami (`Wszystkie`, `PL`, `EN`, `Wybrane`), inteligentnym losowaniem dopełniającym tylko puste sloty, 6 kolorowymi slotami planszy i przypiętym paskiem wybranych kategorii.
 
 3. **Zapis i Odtwarzanie Stanu Gry (Save/Restore)**:
-   - Gra automatycznie zapisuje stan po każdym ruchu w `localStorage`.
-   - Możliwość pobrania aktualnego stanu jako plik `.json` („Pobierz zapis”) i późniejszego wgrania („Wczytaj grę”) w celu kontynuowania rozgrywki na innym urządzeniu.
+   - Automatyczny zapis w `localStorage` po każdym ruchu, wraz z bieżącą turą.
+   - Eksport zapisu do pliku `.json` (*Pobierz zapis*) i import (*Wczytaj grę*), aby kontynuować na innym urządzeniu albo przenieść rozgrywkę między PWA a wersją desktopową.
 
-4. **Premium Design i Optymalizacja Przestrzeni**:
-   - Przejrzysta górna belka informująca o aktualnej turze gracza oraz wyświetlająca punktację wraz ze zdobytymi cząstkami (klinami) w formie poziomych kapsułek.
-   - Pływająca kostka 3D w prawym dolnym rogu planszy, zintegrowana z systemem rzutów i animacji ruchu pionków.
-   - Pełne dopasowanie do motywów (OLED, Dark, Light) z efektownym rozmyciem tła (`backdrop-filter`) i płynnymi animacjami.
+4. **Nowoczesny Interfejs i Prawdziwe Motywy**:
+   - Górna belka pokazuje aktywnego gracza oraz zdobyte cząstki (na węższych ekranach jako mini-kropki).
+   - Interaktywna plansza SVG wyróżnia pola HQ (z oznaczeniem posiadanych i brakujących cząstek), 6-kolorowe pole centralne (Piastę), pola *Rzuć ponownie*, aureolę aktywnego pionka oraz dwukierunkowy podgląd ścieżki ruchu.
+   - Boczny panel (na telefonie zwijany u dołu) zawiera kartę z kostką 3D, wyniki graczy i interaktywną legendę kategorii.
+   - Trzy osobne motywy: **Jasny**, **Ciemny** i **OLED (`#000000`)** z zsynchronizowanymi przełącznikami na ekranie startowym i w menu gry, plus **Tryb TV** i pełny ekran.
 
-5. **Generator Baz Pytań AI**:
-   - Zaawansowane wbudowane narzędzie (`generator.html` i `js/generator.js`) do bezpośredniego generowania pytań za pomocą API modeli LLM (OpenRouter, OpenAI, LM Studio, Ollama).
-   - Wspiera generowanie partiami (batch), dostosowanie poziomu trudności, automatyczne sprawdzanie spoilerów (wykrywanie pytań zawierających własne odpowiedzi) oraz eksport do plików JSON/ZIP.
+5. **Przebieg Pytania, Podsumowanie i Zakończenie Gry**:
+   - Okno pytania z rozmytym tłem, oznaczeniem stawki HQ (*★ Gra o cząstkę!*), kolorem kategorii oraz odpowiedziami A–D obsługiwanymi skrótami klawiszowymi `1–4`.
+   - Płynne przejście do oceny odpowiedzi ze zwijanym przypomnieniem pytania, możliwością zmiany oceny, historią sesji, oknami potwierdzenia dostępnymi z kontrolera oraz posortowaną tabelą wyników z **rewanżem jednym kliknięciem**.
 
-6. **Aplikacja PWA i Tryb Offline (Offline-First)**:
-   - Gra oraz generator baz pytań są w pełni instalowalne na urządzeniach mobilnych i stacjonarnych.
-   - Zaawansowana strategia cache'owania za pomocą Service Workera (`sw.js`) – zapisuje w pamięci podręcznej pliki aplikacji, zasoby CDN (Tailwind, JSZip, czcionki Google) oraz domyślne bazy pytań.
-   - Strategia _Stale-While-Revalidate_ dla kategorii wczytywanych w trakcie gry, umożliwiająca zabawę offline we wcześniej uruchamiane tematy z automatyczną aktualizacją pytań po połączeniu z siecią.
+6. **Generator Baz Pytań AI**:
+   - Wbudowane narzędzie webowe (`generator.html` i `js/generator.js`) do generowania paczek pytań przez API modeli LLM (OpenRouter, OpenAI, LM Studio, Ollama).
+   - Wspiera generowanie partiami (batch), wybór poziomu trudności, automatyczne sprawdzanie spoilerów, edycję oraz eksport do plików JSON/ZIP.
+
+7. **Aplikacja PWA i Tryb Offline (Offline-First)**:
+   - Gra i generator są w pełni instalowalne na urządzeniach mobilnych i komputerach.
+   - Service Worker (`sw.js`) zapisuje w pamięci podręcznej powłokę aplikacji, zasoby CDN (Tailwind, JSZip, czcionki Google) oraz domyślne bazy pytań.
+   - Strategia _Stale-While-Revalidate_ utrzymuje uruchamiane wcześniej kategorie w trybie offline i aktualizuje je po powrocie połączenia.
 
 ---
 
 ## 📁 Struktura Projektu
 
-- `/databases` – Katalog na bazy pytań.
-  - `/categories` – Podkatalog zawierający pliki baz danych poszczególnych kategorii (np. `general_pl.json`, `general_en.json`, `popkultura_pl.json`).
+- `databases/` – Wbudowane bazy pytań:
+  - `categories/` – 222 pliki kategorii (`geografia_pl.json`, `nauka_pl.json`, `general_en.json` itd.).
   - `list.json` – Indeks dostępnych baz pytań generowany automatycznie.
-- `/js/trivia` – Moduł główny gry:
+- `docs/` – Dokumentacja i materiały graficzne:
+  - `trivia-cli.md` – Instrukcja lokalnego CLI bazy pytań.
+  - `screenshots/` – Zrzuty ekranu użyte w README.
+- `js/trivia/` – Moduły główne gry:
   - `main.js` – Punkt wejścia i inicjalizacja gry.
   - `state.js` – Dynamiczny stan gry.
   - `client-adapter.js` – Offline'owy adapter API baz danych.
-  - `board.js` & `ui-board.js` – Logika generowania siatki pól oraz rysowania planszy i pionków.
-  - `ui-events.js` – Obsługa zdarzeń i nawigacja ekranów.
-  - `utils.js` – Funkcje pomocnicze, parser JSON.
-  - `/services/persistence-service.js` – Zapis, pobieranie oraz przywracanie stanu rozgrywki.
+  - `board.js` & `ui-board.js` – Logika siatki pól, podglądu ścieżek oraz rysowania planszy, pionków i cząstek.
+  - `ui-setup.js` – 3-etapowy kreator konfiguracji, gracze i przeglądarka kategorii.
+  - `ui-events.js`, `ui-modals.js`, `ui-menu.js`, `ui-history.js` – Obsługa zdarzeń, okien modalnych, menu oraz historii sesji.
+  - `input-controls.js` – Nawigacja klawiaturą i kontrolerem (Gamepad API).
+  - `services/persistence-service.js` – Zapis, pobieranie oraz przywracanie stanu rozgrywki.
+- `js/theme.js` & `js/theme-preload.js` – Zsynchronizowane zarządzanie motywami (Jasny/Ciemny/OLED), trybem TV i pełnym ekranem.
 - `index.html` – Główny ekran gry.
-- `style.css` – Arkusz stylów (arkusz stylów Vanila CSS zintegrowany z Tailwind Play CDN).
-- `generator.html` – Niezależne narzędzie do bezpośredniej generacji baz pytań przez API LLM (z obsługą weryfikacji spoilerów, edycji CMS oraz eksportu ZIP).
-- `manifest.json` – Manifest PWA z konfiguracją aplikacji.
-- `sw.js` – Service Worker do obsługi trybu offline i cache'owania zasobów.
-- `icons/` – Katalog z ikonami launchera (`icon-192.png`, `icon-512.png`).
+- `style.css`, `presentation-rework.css`, `board-rework.css`, `reading-rework.css`, `tv-rework.css` – Warstwowe arkusze stylów interfejsu, planszy, kart do czytania i trybu TV.
+- `generator.html` & `js/generator.js` – Niezależny webowy generator baz pytań AI.
+- `src-tauri/` & `scripts/build-desktop.mjs` – Pakowanie przenośnej aplikacji desktopowej Tauri 2.
+- `manifest.json` & `sw.js` – Manifest PWA i Service Worker.
+- `icons/` – Ikony launchera (`icon-192.png`, `icon-512.png`).
 
 ---
 
@@ -260,7 +323,7 @@ Nowa baza pytań natychmiast pojawi się na liście wyboru w grze!
 
 ### Testy
 
-Uruchomienie automatycznych testów jednostkowych (logika planszy, parsowanie JSON, persistence):
+Uruchomienie automatycznych testów jednostkowych (logika planszy, parsowanie JSON, persistence, konfiguracja i przełączniki motywów):
 
 ```bash
 npm run test
@@ -283,7 +346,7 @@ npm run lint
 ### Sterowanie i ekrany
 
 - Strona dopasowuje układ do telefonu w pionie i poziomie, komputera oraz dużego ekranu TV; nie wymaga ręcznego wyboru urządzenia.
-- Strzałki lub WASD przenoszą fokus, Enter/Spacja aktywują element, a Escape zamyka okno lub cofa.
-- Standardowy kontroler używa krzyżaka lub lewej gałki, A do aktywacji, B do cofania oraz Start do otwierania i zamykania menu gry.
+- Strzałki lub `WASD` przenoszą fokus, `1–4` wybierają odpowiedź ABCD, `Enter`/`Spacja` aktywują element, a `Escape` zamyka okno lub cofa.
+- Standardowy kontroler używa krzyżaka lub lewej gałki, `A` do aktywacji, `B` do cofania oraz `Start` do otwierania i zamykania menu gry.
 - Długie pytania, odpowiedzi i wyjaśnienia dzielą się automatycznie na strony. Przyciski Poprzednia/Następna działają też z klawiatury i kontrolera; bardzo długą odpowiedź można wybrać z każdego fragmentu.
 - Obsługa kontrolera korzysta z Gamepad API przeglądarki. API wymaga bezpiecznego kontekstu: lokalnie używaj `localhost`, a na innym urządzeniu hostuj aplikację przez HTTPS.
