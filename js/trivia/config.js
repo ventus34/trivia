@@ -20,6 +20,8 @@ export const CONFIG = {
   ],
   // Colors for the six game categories
   CATEGORY_COLORS: ['#3b82f6', '#ef4444', '#22c55e', '#f97316', '#8b5cf6', '#facc15'],
+  // High-contrast foreground text colors paired with CATEGORY_COLORS
+  CATEGORY_TEXT_COLORS: ['#ffffff', '#ffffff', '#ffffff', '#ffffff', '#ffffff', '#172030'],
   // Defines the different types of squares on the board
   SQUARE_TYPES: {
     HQ: 'HEADQUARTERS',
@@ -569,21 +571,21 @@ export const translations = {
   infobox_rules_title: { pl: '📜 Zasady Gry', en: '📜 Game Rules' },
   infobox_rules_desc: {
     pl: `
-            <ul class="list-disc list-inside space-y-1 mt-1 mb-2 text-slate-600">
-                <li><b>Cel gry:</b> Jako pierwszy zdobyć 6 kolorowych kółek (cząstek) – po jednym z każdej kategorii.</li>
-                <li><b>Tura gracza:</b> Rzuć kostką, przesuń pionek o wyrzuconą liczbę oczek i odpowiedz na pytanie z kategorii pola, na którym staniesz. Poprawna odpowiedź pozwala rzucać dalej.</li>
-                <li><b>Zdobywanie kółek:</b> Poprawna odpowiedź na "polu głównym / HQ" (duże pole na końcu ramienia) nagradzana jest kółkiem w kolorze tego pola.</li>
-                <li><b>Białe pola ("Rzuć ponownie"):</b> Wszystkie białe/szare pola na zewnętrznym pierścieniu (poza polem centralnym) to pola specjalne – stanięcie na nich natychmiast daje dodatkowy rzut kostką.</li>
-                <li><b>Pole centralne ("Piasta"):</b> Pozwala wybrać dowolną kategorię pytania, na które chcesz odpowiedzieć.</li>
+            <ul class="rules-list">
+                <li class="rules-item"><span class="rules-icon" aria-hidden="true">🎯</span><div><b>Cel gry:</b> Jako pierwszy zdobyć 6 kolorowych kółek (cząstek) – po jednym z każdej kategorii.</div></li>
+                <li class="rules-item"><span class="rules-icon" aria-hidden="true">🎲</span><div><b>Tura gracza:</b> Rzuć kostką, przesuń pionek o wyrzuconą liczbę oczek i odpowiedz na pytanie z kategorii pola, na którym staniesz. Poprawna odpowiedź pozwala rzucać dalej.</div></li>
+                <li class="rules-item"><span class="rules-icon" aria-hidden="true">★</span><div><b>Zdobywanie kółek:</b> Poprawna odpowiedź na polu głównym / HQ (duże okrągłe pole na końcu ramienia) nagradzana jest cząstką w kolorze tego pola.</div></li>
+                <li class="rules-item"><span class="rules-icon" aria-hidden="true">🔁</span><div><b>Pola „Rzuć ponownie”:</b> Neutralne pola z ikoną kostki na zewnętrznym pierścieniu natychmiast dają dodatkowy rzut.</div></li>
+                <li class="rules-item"><span class="rules-icon" aria-hidden="true">🌈</span><div><b>Pole centralne (Piasta):</b> Pozwala wybrać dowolną kategorię pytania, na które chcesz odpowiedzieć.</div></li>
             </ul>
         `,
     en: `
-            <ul class="list-disc list-inside space-y-1 mt-1 mb-2 text-slate-600">
-                <li><b>Objective:</b> Be the first to collect a colored disc (wedge) from each of the six categories.</li>
-                <li><b>Gameplay:</b> Roll the die, move your pawn, and answer the question for the category you land on. A correct answer lets you keep rolling.</li>
-                <li><b>Earning Discs:</b> Correctly answer a question on a category "HQ" (large round space at the end of the spoke) to earn that category's disc.</li>
-                <li><b>White Squares ("Roll Again"):</b> All white/light-gray squares on the outer ring (excluding the center hub) are special spaces – landing on them immediately grants an extra roll.</li>
-                <li><b>Central Square ("Hub"):</b> Landing on the center space allows you to choose any category you want to answer.</li>
+            <ul class="rules-list">
+                <li class="rules-item"><span class="rules-icon" aria-hidden="true">🎯</span><div><b>Objective:</b> Be the first to collect a colored disc (wedge) from each of the six categories.</div></li>
+                <li class="rules-item"><span class="rules-icon" aria-hidden="true">🎲</span><div><b>Gameplay:</b> Roll the die, move your pawn, and answer the question for the category you land on. A correct answer lets you keep rolling.</div></li>
+                <li class="rules-item"><span class="rules-icon" aria-hidden="true">★</span><div><b>Earning Discs:</b> Correctly answer a question on a category HQ (large round space at the end of a spoke) to earn that category's wedge.</div></li>
+                <li class="rules-item"><span class="rules-icon" aria-hidden="true">🔁</span><div><b>Roll Again Squares:</b> Neutral spaces with a die icon on the outer ring immediately grant an extra roll.</div></li>
+                <li class="rules-item"><span class="rules-icon" aria-hidden="true">🌈</span><div><b>Central Hub:</b> Landing on the center space lets you choose any category you want to answer.</div></li>
             </ul>
         `,
   },
@@ -733,10 +735,46 @@ export const translations = {
     pl: 'Zapoznaj się z podstawowymi zasadami przed rozpoczęciem gry.',
     en: 'Familiarize yourself with the basic rules before starting the game.',
   },
+  wizard_nav_label: { pl: 'Konfiguracja gry', en: 'Game setup' },
+  step_start: { pl: 'Start', en: 'Start' },
   step_lang: { pl: 'Język', en: 'Language' },
   step_players: { pl: 'Gracze', en: 'Players' },
   step_categories: { pl: 'Kategorie', en: 'Categories' },
   step_rules: { pl: 'Zasady', en: 'Rules' },
+  rules_btn: { pl: 'Zasady', en: 'Rules' },
+  quick_start_title: { pl: 'Szybki start', en: 'Quick start' },
+  quick_start_btn: { pl: 'Zagraj teraz', en: 'Play now' },
+  quick_start_players: { pl: '{count} graczy', en: '{count} players' },
+  quick_start_player_single: { pl: '1 gracz', en: '1 player' },
+  shuffle_players_btn: { pl: 'Losuj kolejność', en: 'Shuffle order' },
+  remove_player_label: { pl: 'Usuń gracza {i}', en: 'Remove player {i}' },
+  remove_category_label: { pl: 'Usuń kategorię {name}', en: 'Remove category {name}' },
+  empty_slot_label: { pl: 'Slot {n} · Wybierz', en: 'Slot {n} · Choose' },
+  fill_remaining_random: { pl: 'Dobierz brakujące ({count})', en: 'Fill remaining ({count})' },
+  filter_selected: { pl: 'Wybrane', en: 'Selected' },
+  clear_search_label: { pl: 'Wyczyść wyszukiwanie', en: 'Clear search' },
+  categories_count_status: { pl: '{count} wyników', en: '{count} results' },
+  browse_categories_btn: { pl: 'Przeglądaj kategorie', en: 'Browse categories' },
+  menu_section_gameplay: { pl: 'Rozgrywka', en: 'Gameplay' },
+  menu_section_save: { pl: 'Zapis gry', en: 'Game Save' },
+  menu_section_display: { pl: 'Wygląd i ekran', en: 'Appearance & Display' },
+  menu_section_reset: { pl: 'Reset', en: 'Reset' },
+  confirm_restart_title: { pl: 'Zacząć od nowa?', en: 'Start over?' },
+  confirm_restart_desc: {
+    pl: 'Aktualny postęp tej rozgrywki zostanie utracony i wrócisz do ekranu konfiguracji.',
+    en: 'Current progress for this game will be lost and you will return to setup.',
+  },
+  confirm_restart_action: { pl: 'Zacznij od nowa', en: 'Start over' },
+  rematch_btn: { pl: 'Rewanż (te same ustawienia)', en: 'Rematch (same setup)' },
+  new_setup_btn: { pl: 'Nowa konfiguracja', en: 'New setup' },
+  question_stakes_wedge: { pl: '★ Gra o cząstkę!', en: '★ Playing for a wedge!' },
+  hub_category_needed: { pl: 'Do zdobycia', en: 'Needed' },
+  hub_category_earned: { pl: 'Zdobyta', en: 'Earned' },
+  dice_hint_ready: { pl: 'Kliknij lub naciśnij Enter', en: 'Click or press Enter' },
+  dice_hint_move: { pl: 'Wybierz pole na planszy lub z listy', en: 'Pick a square on the board or list' },
+  close_panel_label: { pl: 'Zamknij panel', en: 'Close panel' },
+  close_notification_label: { pl: 'Zamknij powiadomienie', en: 'Dismiss notification' },
+  resume_players_summary: { pl: 'Gracze', en: 'Players' },
   wizard_back_btn: { pl: 'Wstecz', en: 'Back' },
   wizard_next_btn: { pl: 'Dalej', en: 'Next' },
   advanced_title: {

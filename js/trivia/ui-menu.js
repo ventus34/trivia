@@ -48,4 +48,13 @@ export function setupGameMenu() {
       showHistoryModal();
     });
   }
+
+  const openRulesBtnMenu = document.getElementById('open-rules-modal-btn-menu');
+  if (openRulesBtnMenu) {
+    openRulesBtnMenu.addEventListener('click', () => {
+      closeMenu(false);
+      UI.rulesModal?.classList.add('visible');
+      document.getElementById('close-rules-modal-btn')?.focus({ preventScroll: true });
+    });
+  }
 }

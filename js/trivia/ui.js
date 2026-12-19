@@ -20,6 +20,8 @@ export {
   updateDescriptions,
   updateCategoryInputs,
   updatePlayerNameInputs,
+  shufflePlayerEntries,
+  updateQuickStartCard,
   loadAllCategories,
   renderSelectedCategoriesPreview,
   renderCategorySelectionGrid,

@@ -39,24 +39,39 @@ function setAnswerReadingContent(questionData, lang, verificationStatus) {
       ? (en ? '✓ Accepted · Your answer' : '✓ Poprawna · Odpowiedź gracza')
       : (en ? '✕ Incorrect · Your answer' : '✕ Niepoprawna · Odpowiedź gracza');
   const correctStatus = en ? '✓ Correct answer' : '✓ Poprawna odpowiedź';
-  const items = [
-    {
-      kind: 'text',
-      node: UI.playerAnswerText,
-      template: UI.playerAnswerText,
-      text: UI.playerAnswerText.textContent,
-      labelNode: readingLabel(UI.playerAnswerText, 'player_answer_was', playerStatus),
-      sectionKey: 'player_answer_was',
-    },
-    {
-      kind: 'text',
-      node: UI.correctAnswerText,
-      template: UI.correctAnswerText,
-      text: UI.correctAnswerText.textContent,
-      labelNode: readingLabel(UI.correctAnswerText, 'correct_answer_is', correctStatus),
-      sectionKey: 'correct_answer_is',
-    },
-  ];
+  const sameExactText =
+    verificationStatus === true &&
+    UI.playerAnswerText.textContent.trim().toLowerCase() ===
+      UI.correctAnswerText.textContent.trim().toLowerCase();
+  const items = sameExactText
+    ? [
+        {
+          kind: 'text',
+          node: UI.correctAnswerText,
+          template: UI.correctAnswerText,
+          text: UI.correctAnswerText.textContent,
+          labelNode: readingLabel(UI.correctAnswerText, 'correct_answer_is', correctStatus),
+          sectionKey: 'correct_answer_is',
+        },
+      ]
+    : [
+        {
+          kind: 'text',
+          node: UI.playerAnswerText,
+          template: UI.playerAnswerText,
+          text: UI.playerAnswerText.textContent,
+          labelNode: readingLabel(UI.playerAnswerText, 'player_answer_was', playerStatus),
+          sectionKey: 'player_answer_was',
+        },
+        {
+          kind: 'text',
+          node: UI.correctAnswerText,
+          template: UI.correctAnswerText,
+          text: UI.correctAnswerText.textContent,
+          labelNode: readingLabel(UI.correctAnswerText, 'correct_answer_is', correctStatus),
+          sectionKey: 'correct_answer_is',
+        },
+      ];
 
   explanationSections(questionData, lang).forEach(({ label, text }) => {
     items.push({

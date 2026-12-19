@@ -198,9 +198,34 @@ export function loadGameState() {
  * Restarts the game by clearing saved state and reloading the page.
  */
 export function restartGame() {
-  if (confirm(translations.restart_game_confirm[gameState.currentLanguage])) {
+  const modal = UI.confirmRestartModal;
+  const performRestart = () => {
     try { localStorage.removeItem('savedQuizGame'); } catch { /* No accessible save to remove. */ }
     window.location.reload();
+  };
+  if (modal && typeof modal.querySelector === 'function') {
+    const cancelBtn = modal.querySelector('#cancel-restart-btn');
+    const confirmBtn = modal.querySelector('#confirm-restart-btn');
+    const closeModal = () => modal.classList.remove('visible');
+    if (cancelBtn && confirmBtn) {
+      if (UI.gameMenuPanel?.classList.contains('visible')) {
+        UI.gameMenuPanel.querySelector('#close-game-menu-btn')?.click();
+      }
+      cancelBtn.onclick = closeModal;
+      confirmBtn.onclick = () => {
+        closeModal();
+        performRestart();
+      };
+      modal.onclick = (e) => {
+        if (e.target === modal) closeModal();
+      };
+      modal.classList.add('visible');
+      cancelBtn.focus?.({ preventScroll: true });
+      return;
+    }
+  }
+  if (confirm(translations.restart_game_confirm[gameState.currentLanguage])) {
+    performRestart();
   }
 }
 

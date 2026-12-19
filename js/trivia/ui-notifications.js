@@ -36,27 +36,45 @@ export function showNotification(message, type = 'info', duration = 5000) {
   iconContainer.innerHTML = iconSvg;
 
   const textContainer = document.createElement('div');
+  textContainer.className = 'notification-copy';
   const title = document.createElement('p');
-  title.className = 'text-sm font-medium text-gray-900';
+  title.className = 'notification-title';
   title.textContent = message.title;
   const body = document.createElement('p');
-  body.className = 'text-sm text-gray-500';
+  body.className = 'notification-body';
   body.textContent = message.body;
   textContainer.append(title, body);
 
+  const dismissBtn = document.createElement('button');
+  dismissBtn.type = 'button';
+  dismissBtn.className = 'notification-dismiss';
+  dismissBtn.setAttribute?.(
+    'aria-label',
+    document.documentElement.lang === 'en' ? 'Dismiss notification' : 'Zamknij powiadomienie'
+  );
+  dismissBtn.textContent = '×';
+
+  let removed = false;
+  const removeNotif = () => {
+    if (removed) return;
+    removed = true;
+    notif.classList.remove('opacity-100', 'translate-x-0');
+    notif.classList.add('opacity-0', 'translate-x-full');
+    setTimeout(() => notif.remove(), 250);
+  };
+  dismissBtn.addEventListener?.('click', removeNotif);
+
   notif.appendChild(iconContainer);
   notif.appendChild(textContainer);
+  notif.appendChild(dismissBtn);
 
   UI.notificationContainer.appendChild(notif);
 
   setTimeout(() => {
+    if (removed) return;
     notif.classList.remove('opacity-0', 'translate-x-full');
     notif.classList.add('opacity-100', 'translate-x-0');
   }, 10);
 
-  setTimeout(() => {
-    notif.classList.remove('opacity-100', 'translate-x-0');
-    notif.classList.add('opacity-0', 'translate-x-full');
-    setTimeout(() => notif.remove(), 500);
-  }, duration);
+  setTimeout(removeNotif, duration);
 }

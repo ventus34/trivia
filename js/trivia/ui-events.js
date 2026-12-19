@@ -617,6 +617,7 @@ export function setupEventListeners() {
 
   const infoToggle = document.getElementById('board-info-toggle');
   const boardInfo = document.getElementById('board-info-content');
+  const boardInfoClose = document.getElementById('board-info-close');
   const setBoardInfoOpen = (open) => {
     boardInfo.hidden = !open;
     infoToggle.setAttribute('aria-expanded', String(open));
@@ -625,13 +626,36 @@ export function setupEventListeners() {
   setBoardInfoOpen(wideBoard.matches);
   wideBoard.addEventListener('change', (event) => setBoardInfoOpen(event.matches));
   infoToggle.addEventListener('click', () => setBoardInfoOpen(boardInfo.hidden));
+  boardInfoClose?.addEventListener('click', () => {
+    setBoardInfoOpen(false);
+    infoToggle.focus({ preventScroll: true });
+  });
+  document.addEventListener('click', (e) => {
+    if (
+      !wideBoard.matches &&
+      boardInfo &&
+      !boardInfo.hidden &&
+      !boardInfo.contains(e.target) &&
+      !infoToggle.contains(e.target)
+    ) {
+      setBoardInfoOpen(false);
+    }
+  });
 
   const setFilterActive = (activeBtn) => {
-    [UI.catFilterAll, UI.catFilterPl, UI.catFilterEn].forEach((btn) => {
+    [UI.catFilterAll, UI.catFilterPl, UI.catFilterEn, UI.catFilterSelected].forEach((btn) => {
       if (!btn) return;
       btn.classList.toggle('active', btn === activeBtn);
       btn.setAttribute('aria-pressed', String(btn === activeBtn));
     });
+  };
+
+  const getActiveCategoryFilter = () => {
+    const activeTab = document.querySelector('#category-selection-modal button.active');
+    if (activeTab?.id === 'cat-filter-pl') return 'pl';
+    if (activeTab?.id === 'cat-filter-en') return 'en';
+    if (activeTab?.id === 'cat-filter-selected') return 'selected';
+    return 'all';
   };
 
   const closeCategoryPicker = () => {
@@ -662,18 +686,22 @@ export function setupEventListeners() {
   if (UI.categorySearch) {
     UI.categorySearch.addEventListener('input', (e) => {
       const query = e.target.value;
-      const activeTab = document.querySelector('#category-selection-modal button.active');
-      const lang =
-        activeTab && activeTab.id === 'cat-filter-pl'
-          ? 'pl'
-          : activeTab && activeTab.id === 'cat-filter-en'
-            ? 'en'
-            : 'all';
+      const lang = getActiveCategoryFilter();
       import('./ui.js').then((ui) => {
         ui.renderCategorySelectionGrid(query, lang);
       });
     });
   }
+
+  UI.categorySearchClear?.addEventListener('click', () => {
+    if (!UI.categorySearch) return;
+    UI.categorySearch.value = '';
+    const lang = getActiveCategoryFilter();
+    import('./ui.js').then((ui) => {
+      ui.renderCategorySelectionGrid('', lang);
+      UI.categorySearch.focus({ preventScroll: true });
+    });
+  });
 
   if (UI.catFilterAll) {
     UI.catFilterAll.addEventListener('click', () => {
@@ -705,6 +733,16 @@ export function setupEventListeners() {
     });
   }
 
+  if (UI.catFilterSelected) {
+    UI.catFilterSelected.addEventListener('click', () => {
+      setFilterActive(UI.catFilterSelected);
+      const query = UI.categorySearch.value;
+      import('./ui.js').then((ui) => {
+        ui.renderCategorySelectionGrid(query, 'selected');
+      });
+    });
+  }
+
   if (UI.btnRandomSelect6) {
     UI.btnRandomSelect6.addEventListener('click', () => {
       import('./ui.js').then((ui) => ui.applyRandomCategorySelection());
@@ -725,6 +763,44 @@ export function setupEventListeners() {
   }
 
   UI.startGameBtn.addEventListener('click', initializeGame);
+  UI.quickStartBtn?.addEventListener('click', initializeGame);
+  UI.rematchBtn?.addEventListener('click', () => {
+    UI.winnerScreen.classList.add('hidden');
+    const oldSvg = UI.boardWrapper?.querySelector('.board-connections');
+    if (oldSvg) oldSvg.remove();
+    initializeGame();
+  });
+  UI.shufflePlayersBtn?.addEventListener('click', () => {
+    import('./ui.js').then((ui) => ui.shufflePlayerEntries());
+  });
+  UI.answerQuestionReminder?.addEventListener('click', () => {
+    UI.answerQuestionReminder.classList.toggle('is-expanded');
+  });
+
+  // --- Rules Modal ---
+  const openRulesBtnSetup = document.getElementById('open-rules-modal-btn-setup');
+  const closeRulesBtn = document.getElementById('close-rules-modal-btn');
+  openRulesBtnSetup?.addEventListener('click', () => {
+    UI.rulesModal?.classList.add('visible');
+    closeRulesBtn?.focus({ preventScroll: true });
+  });
+  closeRulesBtn?.addEventListener('click', () => {
+    UI.rulesModal?.classList.remove('visible');
+  });
+  UI.rulesModal?.addEventListener('click', (e) => {
+    if (e.target === UI.rulesModal) UI.rulesModal.classList.remove('visible');
+  });
+
+  // --- Clickable 3-Step Indicators ---
+  document.querySelectorAll('.step-indicator').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const targetStep = parseInt(btn.dataset.step, 10);
+      if (targetStep >= 1 && targetStep <= 3) {
+        import('./ui.js').then((ui) => ui.goToWizardStep(targetStep));
+      }
+    });
+  });
+
   UI.diceElement.addEventListener('click', rollDice);
   UI.submitAnswerBtn.addEventListener('click', handleOpenAnswer);
   UI.answerInput.addEventListener('keyup', (e) => {
@@ -760,10 +836,18 @@ export function setupEventListeners() {
   document.addEventListener('click', (e) => {
     document.querySelectorAll('.emoji-panel.active').forEach((panel) => {
       if (!panel.parentElement.contains(e.target)) {
-        panel.classList.remove('active');
+        panel.classList.remove('active', 'open-upward');
+        panel.parentElement?.querySelector?.('.emoji-button')?.setAttribute('aria-expanded', 'false');
       }
     });
   });
+
+  document.getElementById('wizard-steps-container')?.addEventListener('scroll', () => {
+    document.querySelectorAll('.emoji-panel.active').forEach((panel) => {
+      panel.classList.remove('active', 'open-upward');
+      panel.parentElement?.querySelector?.('.emoji-button')?.setAttribute('aria-expanded', 'false');
+    });
+  }, { passive: true });
 
   // --- Wizard Navigation Event Listeners ---
   const backBtn = document.getElementById('wizard-back-btn');

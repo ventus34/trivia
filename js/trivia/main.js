@@ -80,6 +80,12 @@ export async function initializeApp(apiAdapter) {
       UI.loadGameBtn
     );
     UI.loadGameBtn.classList.remove('hidden');
+    if (UI.loadGameSummary && Array.isArray(savedGame.players)) {
+      const total = Array.isArray(savedGame.categories) ? savedGame.categories.length : 6;
+      UI.loadGameSummary.textContent = savedGame.players
+        .map((p) => `${p.emoji || '🎲'} ${p.name} ${new Set(p.wedges || []).size}/${total}`)
+        .join(' · ');
+    }
     UI.loadGameBtn.addEventListener('click', () => {
       console.log('main.js: load last game button clicked');
       const latestSave = loadGameState();

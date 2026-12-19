@@ -23,13 +23,35 @@ let answerPopupTimer;
  * Displays the modal for choosing a category (used when on the HUB square).
  */
 export function promptCategoryChoice() {
+  const lang = gameState.currentLanguage || 'pl';
+  const currentPlayer = gameState.players?.[gameState.currentPlayerIndex];
   UI.categoryChoiceButtons.innerHTML = '';
   gameState.categories.forEach((cat, index) => {
     const button = document.createElement('button');
-    button.textContent = cat;
-    button.className =
-      'w-full p-3 text-white font-semibold rounded-lg transition-transform hover:scale-105';
-    button.style.backgroundColor = CONFIG.CATEGORY_COLORS[index];
+    button.type = 'button';
+    button.className = 'hub-choice-btn';
+    button.style.setProperty?.('--cat-color', CONFIG.CATEGORY_COLORS[index]);
+
+    const main = document.createElement('span');
+    main.className = 'hub-choice-main';
+    const dot = document.createElement('span');
+    dot.className = 'hub-choice-dot';
+    dot.setAttribute('aria-hidden', 'true');
+    const label = document.createElement('span');
+    label.textContent = cat;
+    main.append(dot, label);
+    button.appendChild(main);
+
+    if (currentPlayer && Array.isArray(currentPlayer.wedges)) {
+      const earned = currentPlayer.wedges.includes(index);
+      const badge = document.createElement('span');
+      badge.className = earned ? 'hub-choice-badge is-earned' : 'hub-choice-badge';
+      badge.textContent = earned
+        ? translations.hub_category_earned[lang]
+        : translations.hub_category_needed[lang];
+      button.appendChild(badge);
+    }
+
     button.onclick = () => {
       UI.categoryChoiceModal.classList.remove('visible');
       if (typeof uiHandlers.askQuestion === 'function') {
@@ -90,6 +112,17 @@ function updateAnswerReview() {
     ? (pendingVerdict ? 'answer_correct_result' : 'answer_incorrect_result')
     : 'answer_evaluation';
   UI.answerPopupTitle.textContent = translations[title][lang];
+  if (UI.answerPopup.dataset) {
+    UI.answerPopup.dataset.verdict = hasVerdict
+      ? (pendingVerdict ? 'correct' : 'incorrect')
+      : 'pending';
+  }
+  if (UI.answerQuestionReminder) {
+    const qText = gameState.currentQuestionData?.question || '';
+    UI.answerQuestionReminder.textContent = qText;
+    UI.answerQuestionReminder.classList.toggle('hidden', !qText);
+    UI.answerQuestionReminder.classList.remove('is-expanded');
+  }
   UI.verificationButtons.classList.toggle('hidden', hasVerdict);
   UI.postVerificationButtons.classList.toggle('hidden', !hasVerdict);
   UI.changeVerdictBtn.classList.toggle('hidden', !hasVerdict);
@@ -102,6 +135,9 @@ function updateAnswerReview() {
     messages.push(translations[nextAction][lang].replace('{player}', outcome.player));
   }
   UI.answerOutcome.textContent = messages.join(' • ');
+  if (UI.answerOutcome.dataset) {
+    UI.answerOutcome.dataset.wedgeEarned = String(Boolean(outcome?.category));
+  }
   UI.answerOutcome.classList.toggle('hidden', !outcome);
 
   renderExplanation({
@@ -126,6 +162,7 @@ export function setAnswerVerdict(verdict) {
 }
 
 function showAnswerPopup() {
+  UI.answerPopupBackdrop?.classList.remove('hidden');
   UI.answerPopup.classList.remove('hidden');
   const focusTarget = typeof pendingVerdict === 'boolean' ? UI.closePopupBtn : UI.answerPopupTitle;
   focusTarget.focus({ preventScroll: true });
@@ -231,6 +268,7 @@ export function closePopupAndContinue() {
 }
 
 function finishAnswerReview() {
+  UI.answerPopupBackdrop?.classList.add('hidden');
   UI.answerPopup.classList.add('hidden', 'opacity-0');
   UI.standardPopupContent.classList.remove('hidden');
   UI.mutationContent.classList.add('hidden');
@@ -283,6 +321,7 @@ export function resetTurnModals() {
   UI.modalContent.inert = true;
   UI.modalContent.classList.add('scale-95', 'opacity-0');
   UI.categoryChoiceModal.classList.remove('visible');
+  UI.answerPopupBackdrop?.classList.add('hidden');
   UI.answerPopup.classList.add('hidden', 'opacity-0');
   UI.standardPopupContent.classList.remove('hidden');
   UI.mutationContent.classList.add('hidden');

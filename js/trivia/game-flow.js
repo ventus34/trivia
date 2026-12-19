@@ -84,6 +84,14 @@ function showLoadGameButton() {
   UI.loadGameBtn.parentNode.replaceChild(freshBtn, UI.loadGameBtn);
   // Update UI reference to point to the new node
   UI.loadGameBtn = freshBtn;
+  const savedSummary = loadGameState();
+  const summaryEl = freshBtn.querySelector?.('#load-game-summary');
+  if (summaryEl && Array.isArray(savedSummary?.players)) {
+    const total = Array.isArray(savedSummary.categories) ? savedSummary.categories.length : 6;
+    summaryEl.textContent = savedSummary.players
+      .map((p) => `${p.emoji || '🎲'} ${p.name} ${new Set(p.wedges || []).size}/${total}`)
+      .join(' · ');
+  }
   UI.loadGameBtn.addEventListener('click', () => {
     const savedGame = loadGameState();
     if (savedGame) {
@@ -262,9 +270,18 @@ export async function askQuestion(forcedCategoryIndex = null, savedQuestion = nu
   UI.diceElement.disabled = true;
   if (!savedQuestion) saveGameState();
   const categoryColor = CONFIG.CATEGORY_COLORS[categoryIndex];
+  const categoryTextColor = CONFIG.CATEGORY_TEXT_COLORS?.[categoryIndex] || '#ffffff';
 
   UI.questionCategoryH3.textContent = category;
   UI.modalContent.style.borderTopColor = categoryColor;
+  UI.modalContent.style.setProperty?.('--question-cat-color', categoryColor);
+  UI.modalContent.style.setProperty?.('--question-cat-text', categoryTextColor);
+  const isWedgeStakes =
+    square.type === CONFIG.SQUARE_TYPES.HQ && !player.wedges.includes(categoryIndex);
+  if (UI.questionStakesBadge) {
+    UI.questionStakesBadge.classList.toggle('hidden', !isWedgeStakes);
+    UI.questionStakesBadge.textContent = translations.question_stakes_wedge[gameState.currentLanguage];
+  }
   const questionPlayer = UI.modalContent.querySelector('#question-player');
   if (questionPlayer) {
     questionPlayer.textContent = translations.answering_player[gameState.currentLanguage]
@@ -292,7 +309,10 @@ export async function askQuestion(forcedCategoryIndex = null, savedQuestion = nu
 
     pendingTurn.question = data;
     setState({ currentQuestionData: data }, 'state:question');
-    recordQuestionHistory(data, category);
+    recordQuestionHistory(data, category, {
+      categoryIndex,
+      player: `${player.emoji || ''} ${player.name}`.trim(),
+    });
     saveGameState();
     UI.questionTextP.textContent = data.question;
 
@@ -311,17 +331,18 @@ export async function askQuestion(forcedCategoryIndex = null, savedQuestion = nu
       UI.answerSection.classList.add('hidden');
       UI.mcqOptionsContainer.classList.remove('hidden');
       shuffleAnswerOptions(options).forEach((option, index) => {
+        const letter = String.fromCharCode(65 + index);
         const button = document.createElement('button');
-        button.className =
-          'w-full p-3 text-center bg-gray-100 hover:bg-indigo-100 rounded-lg transition-colors flex justify-center items-center';
-        button.textContent = `${String.fromCharCode(65 + index)}. ${option}`;
+        button.className = 'w-full p-3 rounded-lg transition-colors';
+        button.dataset.optionLetter = letter;
+        button.textContent = option;
         button.onclick = () => handleMcqAnswer(option);
         UI.mcqOptionsContainer.appendChild(button);
         readingItems.push({
           kind: 'action',
           node: button,
-          text: `${String.fromCharCode(65 + index)}. ${option}`,
-          optionLabel: String.fromCharCode(65 + index),
+          text: option,
+          optionLabel: letter,
           labelNode: undefined,
           sectionKey: 'reading_choices_label',
         });
@@ -484,22 +505,42 @@ export function checkWinCondition() {
   if (!winner) return;
   UI.gameScreen.classList.add('hidden');
   UI.winnerScreen.classList.remove('hidden');
-  UI.winnerNameSpan.textContent = winner.name;
+  UI.winnerNameSpan.textContent = `${winner.emoji || ''} ${winner.name}`.trim();
+  UI.winnerNameSpan.style?.setProperty?.('--winner-color', winner.color || CONFIG.PLAYER_COLORS[0]);
   UI.winnerScores.textContent = '';
   const lang = gameState.currentLanguage;
-  for (const player of gameState.players) {
+  const sortedPlayers = [...gameState.players].sort(
+    (a, b) => new Set(b.wedges).size - new Set(a.wedges).size
+  );
+  sortedPlayers.forEach((player, idx) => {
     const row = document.createElement('li');
+    row.style?.setProperty?.('--player-color', player.color || CONFIG.PLAYER_COLORS[idx]);
+    if (player === winner) row.classList?.add('is-winner');
+    const rank = document.createElement('span');
+    rank.className = 'winner-rank';
+    rank.textContent = `#${idx + 1}`;
     const name = document.createElement('span');
+    name.className = 'winner-row-name';
     name.textContent = `${player.emoji} ${player.name}`;
+    const wedgesWrap = document.createElement('span');
+    wedgesWrap.className = 'winner-row-wedges';
+    wedgesWrap.setAttribute('aria-hidden', 'true');
+    gameState.categories.forEach((_, catIdx) => {
+      const wedge = document.createElement('span');
+      const earned = player.wedges.includes(catIdx);
+      wedge.className = earned ? 'category-wedge is-earned' : 'category-wedge';
+      if (earned) wedge.style?.setProperty?.('--wedge-color', CONFIG.CATEGORY_COLORS[catIdx]);
+      wedgesWrap.appendChild(wedge);
+    });
     const progress = document.createElement('strong');
     const count = new Set(player.wedges).size;
     progress.textContent = `${count}/${gameState.categories.length}`;
     progress.setAttribute('aria-label', translations.wedge_progress[lang]
       .replace('{count}', count).replace('{total}', gameState.categories.length));
-    row.append(name, progress);
+    row.append(rank, name, wedgesWrap, progress);
     UI.winnerScores.appendChild(row);
-  }
-  UI.playAgainBtn.focus({ preventScroll: true });
+  });
+  (UI.rematchBtn || UI.playAgainBtn).focus({ preventScroll: true });
 }
 
 function reviewSubmittedAnswer(playerAnswer, initialVerdict = null) {
@@ -515,7 +556,7 @@ function reviewSubmittedAnswer(playerAnswer, initialVerdict = null) {
     if (gameState.currentQuestionData === question) {
       showVerificationPopup(playerAnswer, question.answer, initialVerdict);
     }
-  }, 300);
+  }, 180);
 }
 
 /**

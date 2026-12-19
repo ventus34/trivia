@@ -1,40 +1,92 @@
-/* Keep the entire board and the current turn's controls inside the viewport. */
+/* Tabletop board, pawns, path preview, 3D dice card, and game HUD. */
 body:not(.live-quiz-app) #game-screen:not(.hidden) {
   height: 100dvh;
   overflow: hidden;
-  gap: clamp(.45rem, 1.4dvh, 1rem);
-  --board-gutter: clamp(.5rem, 1.5vw, 1.5rem);
+  gap: clamp(.45rem, 1.3dvh, .95rem);
+  --board-gutter: clamp(.5rem, 1.4vw, 1.35rem);
   padding: max(var(--board-gutter), env(safe-area-inset-top))
     max(var(--board-gutter), env(safe-area-inset-right))
     max(var(--board-gutter), env(safe-area-inset-bottom))
     max(var(--board-gutter), env(safe-area-inset-left));
 }
+
+/* ---------------- Top Bar ---------------- */
 #game-top-bar {
   grid-template-columns: minmax(0, 1fr) auto;
-  gap: .5rem;
-  min-height: 3rem;
-  padding: .15rem .45rem .15rem .8rem;
+  gap: .65rem;
+  min-height: 3.15rem;
+  padding: .25rem .45rem .25rem .85rem;
   border: 1px solid var(--trivia-border);
-  border-radius: .85rem;
+  border-left: 5px solid var(--player-color, var(--trivia-accent));
+  border-radius: .9rem;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.14);
+  transition: border-left-color .25s ease, box-shadow .25s ease;
 }
-.current-player { display: flex; align-items: center; gap: .5rem; }
-#current-player-emoji, #current-player-name { font-size: clamp(1.05rem, 1.8vw, 1.55rem); }
-#current-player-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 750; }
+#game-top-bar.turn-changed {
+  animation: turn-pulse .55s ease;
+}
+@keyframes turn-pulse {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--player-color, var(--trivia-accent)) 60%, transparent); }
+  50% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--player-color, var(--trivia-accent)) 20%, transparent); }
+  100% { box-shadow: 0 6px 20px rgba(0, 0, 0, 0.14); }
+}
+.current-player {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  min-width: 0;
+}
+#current-player-emoji {
+  font-size: clamp(1.15rem, 1.9vw, 1.6rem);
+  line-height: 1;
+  flex: none;
+}
+#current-player-name {
+  font-size: clamp(1.02rem, 1.7vw, 1.45rem);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 800;
+  letter-spacing: -.015em;
+}
+.current-player-wedges {
+  display: inline-flex;
+  align-items: center;
+  gap: .22rem;
+  margin-left: .25rem;
+  flex: none;
+}
+.current-player-wedges .category-wedge {
+  width: clamp(.68rem, 1vw, .95rem);
+  height: clamp(.68rem, 1vw, .95rem);
+}
 #current-player-progress {
   flex: none;
+  padding: .15rem .5rem;
+  border-radius: 999px;
+  background: var(--trivia-panel-soft);
   color: var(--trivia-muted);
-  font-size: .9em;
-  font-weight: 700;
+  font-size: .82em;
+  font-weight: 800;
   font-variant-numeric: tabular-nums;
 }
-#open-game-menu-btn { width: 2.75rem; height: 2.75rem; border-radius: .65rem; }
-#open-game-menu-btn:hover { background: var(--trivia-panel-soft); }
+#open-game-menu-btn {
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: .65rem;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--trivia-text);
+  transition: background .15s ease, border-color .15s ease;
+}
+#open-game-menu-btn:hover { background: var(--trivia-panel-soft); border-color: var(--trivia-border); }
 
+/* ---------------- Game Stage & Board ---------------- */
 body:not(.live-quiz-app) #game-stage {
   display: grid;
   grid-template-rows: minmax(0, 1fr) auto;
   flex: 1 1 0;
-  --stage-gap: clamp(.4rem, 1.5vw, 1.25rem);
+  --stage-gap: clamp(.45rem, 1.5vw, 1.25rem);
   gap: var(--stage-gap);
 }
 .board-area {
@@ -45,210 +97,447 @@ body:not(.live-quiz-app) #game-stage {
   container-type: size;
 }
 .board-area .board-wrapper {
-  /* Leave room outside the coordinate box for the rim, HQ fields and focus outline. */
   width: min(84cqw, 84cqh);
   aspect-ratio: 1;
 }
-.board-area .board-wrapper::before { background: var(--trivia-panel); border-color: var(--trivia-border); }
+
+/* Square Modifiers */
+.board-square--hq {
+  transform: scale(1.48);
+  border-radius: 50% !important;
+  border: 2.5px solid rgba(255, 255, 255, 0.9) !important;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.45) !important;
+  z-index: 3;
+}
+.board-square--hq svg.hq-icon {
+  width: 58%;
+  height: 58%;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.25));
+}
+.board-square--hq.hq-needed::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.65);
+  pointer-events: none;
+}
+.board-square--hq.hq-earned {
+  filter: saturate(.78) brightness(.95);
+}
+.board-square--hq.hq-earned::after {
+  content: '✓';
+  position: absolute;
+  top: -22%;
+  right: -22%;
+  width: 52%;
+  height: 52%;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: clamp(7px, 2.4cqi, 13px);
+  font-weight: 900;
+  background: var(--trivia-success, #16a34a);
+  color: #fff;
+  border: 1.5px solid var(--trivia-surface);
+  pointer-events: none;
+}
+.board-square--hub {
+  transform: scale(1.38);
+  border-radius: 50% !important;
+  background: conic-gradient(#3b82f6 0 60deg, #ef4444 60deg 120deg, #22c55e 120deg 180deg, #f97316 180deg 240deg, #8b5cf6 240deg 300deg, #facc15 300deg 360deg) !important;
+  border: 2.5px solid #fff !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35) !important;
+  z-index: 3;
+}
+.board-square--hub::after {
+  content: '';
+  width: 34%;
+  height: 34%;
+  border-radius: 50%;
+  background: var(--trivia-surface);
+  border: 2px solid rgba(0, 0, 0, 0.2);
+  pointer-events: none;
+}
+.board-square--roll-again {
+  background: var(--trivia-panel-soft) !important;
+  border: 2px solid var(--trivia-border-strong) !important;
+  border-radius: 26% !important;
+}
+.board-square--roll-again svg {
+  color: var(--trivia-text) !important;
+  width: 60%;
+  height: 60%;
+}
+
+/* Move Numbers, Path Preview & Legend Highlight */
 .board-square .move-number { display: none; }
 .board-square.highlighted-move .move-number {
   display: grid;
   place-items: center;
-  min-width: 1.2em;
-  height: 1.2em;
-  border-radius: .25em;
+  min-width: 1.25em;
+  height: 1.25em;
+  border-radius: .3em;
   color: #fff;
-  background: #101b2c;
-  font-size: clamp(9px, 4cqi, 22px);
+  background: #0f172a;
+  font-size: clamp(9px, 3.8cqi, 21px);
   line-height: 1;
   font-weight: 800;
   pointer-events: none;
 }
-.board-square.highlighted-move svg { display: none; }
-.board-square.move-preview { outline-color: var(--trivia-focus); animation: none; }
+.board-square--hq.highlighted-move .move-number,
+.board-square--hub.highlighted-move .move-number {
+  border-radius: 50%;
+}
+.board-square.highlighted-move svg,
+.board-square--hub.highlighted-move::after { display: none; }
+.board-square.path-step:not(.highlighted-move) {
+  outline: max(2px, .38cqi) solid var(--trivia-focus);
+  outline-offset: 1px;
+  z-index: 4;
+  filter: brightness(1.14);
+}
+.board-square.move-preview {
+  outline: max(3px, .6cqi) solid var(--trivia-focus) !important;
+  outline-offset: max(2px, .3cqi);
+  animation: none !important;
+  filter: brightness(1.15);
+  z-index: 6;
+}
+#board.has-legend-highlight .board-square:not(.legend-highlight):not(.highlighted-move) {
+  opacity: .24;
+  filter: grayscale(.5);
+}
+.board-square.legend-highlight {
+  outline: max(3px, .5cqi) solid #fff;
+  outline-offset: 2px;
+  z-index: 5;
+  filter: brightness(1.12);
+}
 
+/* Player Pawns */
+.player-token::before {
+  content: '';
+  position: absolute;
+  inset: -24%;
+  border-radius: 50%;
+  background: var(--trivia-surface);
+  border: max(2px, .4cqi) solid var(--player-color, var(--trivia-accent));
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+  z-index: -1;
+}
+.player-token.is-current::before {
+  border-color: var(--trivia-focus, #fbbf24);
+  box-shadow: 0 0 0 max(2px, .38cqi) var(--player-color, var(--trivia-accent)), 0 4px 14px rgba(0, 0, 0, 0.45);
+}
+.player-token.is-current::after {
+  content: '';
+  position: absolute;
+  inset: -48%;
+  border-radius: 50%;
+  border: max(2px, .35cqi) solid var(--trivia-focus, #fbbf24);
+  animation: active-pawn-ring 1.6s ease-out infinite;
+  pointer-events: none;
+}
+@keyframes active-pawn-ring {
+  0% { transform: scale(.88); opacity: .95; }
+  100% { transform: scale(1.28); opacity: 0; }
+}
+
+/* ---------------- Sidebar & Tactile 3D Dice ---------------- */
 #game-sidebar {
   min-width: 0;
   min-height: 0;
   display: flex;
   flex-direction: column;
-  gap: .35rem;
-  padding: .45rem;
+  gap: .45rem;
+  padding: .55rem;
   color: var(--trivia-text);
   background: var(--trivia-surface);
   border: 1px solid var(--trivia-border);
-  border-radius: .85rem;
+  border-radius: .95rem;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
 }
 #game-sidebar #dice-result { flex: 0 0 auto; }
 #game-sidebar #dice {
   display: flex;
   align-items: center;
-  gap: .7rem;
+  gap: .85rem;
   width: 100%;
-  min-height: 2.75rem;
-  padding: .35rem .7rem;
-  background: var(--trivia-panel-soft);
-  border: 1px solid var(--trivia-border);
-  border-radius: .65rem;
+  min-height: 3.35rem;
+  padding: .55rem .85rem;
+  background: var(--trivia-panel);
+  border: 2px solid var(--trivia-border-strong);
+  border-radius: .85rem;
   text-align: left;
-  font-size: clamp(1rem, 1.4vw, 1.4rem);
-  font-weight: 750;
+  color: var(--trivia-text);
+  transition: border-color .18s ease, background .18s ease, box-shadow .18s ease, transform .12s ease;
 }
-#game-sidebar #dice:enabled:hover { border-color: var(--trivia-accent); }
+#game-sidebar #dice:enabled {
+  border-color: var(--trivia-accent);
+  background: linear-gradient(135deg, var(--trivia-accent-soft) 0%, var(--trivia-panel) 100%);
+  box-shadow: 0 0 0 1px var(--trivia-accent-soft), 0 6px 18px rgba(0, 0, 0, 0.15);
+}
+#game-sidebar #dice:enabled:hover {
+  border-color: var(--trivia-accent-hover);
+  transform: translateY(-1px);
+}
+#game-sidebar #dice:enabled:active { transform: translateY(0); }
+#game-sidebar #dice:disabled {
+  opacity: .92;
+  background: var(--trivia-panel);
+  border-color: var(--trivia-border);
+}
 #game-sidebar .dice-container { display: block; }
-#game-stage { --responsive-dice-size: 2rem; }
+#game-stage { --responsive-dice-size: 2.35rem; }
+.dice-text-stack {
+  display: flex;
+  flex-direction: column;
+  gap: .1rem;
+  min-width: 0;
+}
+#roll-dice-label {
+  font-size: clamp(1rem, 1.35vw, 1.35rem);
+  font-weight: 800;
+  line-height: 1.15;
+  color: var(--trivia-text);
+}
+#roll-dice-hint {
+  font-size: .76rem;
+  font-weight: 600;
+  color: var(--trivia-muted);
+  line-height: 1.2;
+}
+#roll-dice-hint:empty { display: none; }
+
 #game-sidebar #game-message {
   margin: 0;
   color: var(--trivia-text);
-  font-size: .875rem;
-  font-weight: 650;
-  line-height: 1.2;
+  font-size: .88rem;
+  font-weight: 700;
+  line-height: 1.25;
+  padding: 0 .15rem;
 }
 #game-message:empty { display: none; }
+
+/* Move Options Cards */
 #move-options:not([hidden]) {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   align-content: start;
   gap: .3rem;
-  max-height: clamp(3.25rem, 19dvh, 10rem);
+  max-height: clamp(4rem, 23dvh, 11.5rem);
   min-height: 0;
   overflow: auto;
-  padding: .25rem;
+  padding: .2rem;
   overscroll-behavior: contain;
 }
 .move-option {
   display: flex;
   align-items: center;
-  gap: .35rem;
+  gap: .5rem;
   min-height: 44px;
   min-width: 0;
-  padding: .3rem .4rem;
+  padding: .4rem .55rem;
   border: 1px solid var(--trivia-border);
-  border-radius: .5rem;
+  border-left: 4px solid var(--move-color, var(--trivia-border-strong));
+  border-radius: .65rem;
   background: var(--trivia-panel);
   color: var(--trivia-text);
   text-align: left;
-  font-size: .86rem;
+  font-size: .85rem;
   line-height: 1.2;
+  transition: background .15s ease, border-color .15s ease, transform .12s ease;
 }
 .move-option .move-number {
   flex: none;
-  min-width: 1.35em;
-  padding: .15em .25em;
-  border-radius: .25em;
-  background: var(--trivia-panel-soft);
+  min-width: 1.45em;
+  padding: .2em .3em;
+  border-radius: .35em;
+  background: var(--trivia-surface);
+  border: 1px solid var(--trivia-border);
   text-align: center;
   font-weight: 800;
-  border-bottom: 3px solid var(--move-color, var(--trivia-border));
+  font-variant-numeric: tabular-nums;
 }
 #move-options .move-option:focus-visible,
 #move-options .move-option[data-gamepad-focus="true"] { outline-offset: -3px; }
-.move-option:hover { background: var(--trivia-panel-soft); }
-.move-option > span:last-child { min-width: 0; overflow-wrap: anywhere; }
-.move-option strong, .move-option small { display: block; }
-.move-option small { color: var(--trivia-muted); }
+.move-option:hover,
+.move-option.move-preview {
+  background: var(--trivia-accent-soft);
+  border-color: var(--trivia-focus);
+  border-left-color: var(--move-color, var(--trivia-focus));
+}
+.move-option > span:last-child { min-width: 0; overflow-wrap: anywhere; display: flex; flex-direction: column; gap: .12rem; }
+.move-option strong { display: block; font-weight: 700; }
+.move-option small {
+  display: inline-flex;
+  align-self: flex-start;
+  font-size: .72rem;
+  font-weight: 700;
+  padding: .08rem .4rem;
+  border-radius: 999px;
+  color: var(--trivia-muted);
+  background: var(--trivia-panel-soft);
+}
+.move-option small.move-tag--wedge {
+  color: var(--trivia-gold);
+  background: var(--trivia-gold-soft);
+}
+.move-option small.move-tag--hub {
+  color: var(--trivia-accent);
+  background: var(--trivia-accent-soft);
+}
+.move-option small.move-tag--reroll {
+  color: var(--trivia-success);
+  background: var(--trivia-success-soft);
+}
 
+/* Board Info Drawer / Scoreboard / Interactive Legend */
 #game-board-info { min-height: 0; }
 #board-info-toggle {
   display: flex;
   width: 100%;
   align-items: center;
   gap: .45rem;
-  min-height: 44px;
-  padding: .55rem .55rem;
-  border-radius: .5rem;
+  min-height: 40px;
+  padding: .45rem .55rem;
+  border-radius: .6rem;
+  border: 0;
+  background: transparent;
   color: var(--trivia-muted);
-  font-size: .9rem;
+  font-size: .88rem;
   font-weight: 700;
   cursor: pointer;
 }
-#board-info-toggle::before { content: ''; width: .46em; height: .46em; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(-45deg); }
+#board-info-toggle::before { content: ''; width: .44em; height: .44em; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(-45deg); transition: transform .15s ease; }
 #board-info-toggle[aria-expanded='true']::before { transform: rotate(45deg); }
-#board-info-toggle:hover { background: var(--trivia-panel-soft); }
+#board-info-toggle:hover { background: var(--trivia-panel-soft); color: var(--trivia-text); }
 .board-info-content {
   position: absolute;
   inset: 0 0 auto;
-  z-index: 9;
+  z-index: 12;
   max-height: calc(100% - 3.25rem);
   overflow: auto;
   overscroll-behavior: contain;
-  padding: .65rem;
-  border: 1px solid var(--trivia-border);
-  border-radius: .8rem;
+  padding: .75rem;
+  border: 1px solid var(--trivia-border-strong);
+  border-radius: .9rem;
   background: var(--trivia-surface);
-  box-shadow: 0 .5rem 1.5rem #0005;
+  box-shadow: var(--trivia-shadow);
+}
+.board-info-overlay-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: .35rem;
+}
+#board-info-close {
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: .5rem;
+  border: 1px solid var(--trivia-border);
+  background: var(--trivia-panel);
+  color: var(--trivia-text);
+  font-size: 1.25rem;
+  line-height: 1;
+  display: grid;
+  place-items: center;
 }
 .board-info-content h2 {
   margin: .1rem 0 .4rem;
   color: var(--trivia-muted);
-  font-size: .83rem;
-  font-weight: 750;
+  font-size: .78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .06em;
 }
-.board-info-content section + section { margin-top: .6rem; }
-#player-scores, #category-legend { display: grid; gap: .3rem; }
+.board-info-content section + section { margin-top: .75rem; }
+#player-scores, #category-legend { display: grid; gap: .35rem; }
 #player-scores > .player-score-card {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: .5rem;
   min-width: 0;
-  min-height: 2.5rem;
-  padding: .35rem .55rem;
+  min-height: 2.65rem;
+  padding: .4rem .6rem;
   border: 1px solid var(--trivia-border);
   border-left: 4px solid var(--player-color);
+  border-radius: .65rem;
+  background: var(--trivia-panel);
+  color: var(--trivia-text);
+  font-size: clamp(.88rem, 1.05vw, 1.25rem);
+}
+#player-scores > .player-score-card.is-active {
+  border-color: var(--player-color);
+  background: var(--trivia-panel-soft);
+  box-shadow: inset 0 0 0 1px var(--trivia-accent-soft);
+}
+.player-score-card p { min-width: 0; overflow-wrap: anywhere; line-height: 1.2; margin: 0; }
+.player-score-card > div { flex: 0 0 auto; display: flex; gap: .22rem; }
+.player-turn-badge { display: block; color: var(--trivia-muted); font-size: .72em; font-weight: 600; }
+#score-pagination:not([hidden]) { display: flex; justify-content: center; align-items: center; gap: .65rem; margin-top: .35rem; }
+#score-pagination button { min-width: 2.5rem; min-height: 2.5rem; border: 1px solid var(--trivia-border); border-radius: .5rem; background: var(--trivia-panel-soft); color: var(--trivia-text); }
+#score-pagination button:disabled { opacity: .45; }
+
+#category-legend { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.category-legend-item {
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+  min-width: 0;
+  padding: .4rem .5rem;
+  border: 1px solid var(--trivia-border);
   border-radius: .6rem;
   background: var(--trivia-panel);
   color: var(--trivia-text);
-  font-size: clamp(.9rem, 1.1vw, 1.35rem);
-}
-#player-scores > .player-score-card.is-active { outline: 2px solid var(--trivia-accent); outline-offset: -2px; background: var(--trivia-panel-soft); }
-.player-score-card p { min-width: 0; overflow-wrap: anywhere; line-height: 1.2; }
-.player-score-card > div { flex: 0 0 auto; display: flex; gap: .2rem; }
-.player-turn-badge { display: block; color: var(--trivia-muted); font-size: .75em; font-weight: 500; }
-#score-pagination:not([hidden]) { display: flex; justify-content: center; align-items: center; gap: .65rem; margin-top: .3rem; }
-#score-pagination button { min-width: 2.75rem; min-height: 2.75rem; border: 1px solid var(--trivia-border); border-radius: .5rem; background: var(--trivia-panel-soft); }
-#score-pagination button:disabled { opacity: .45; }
-#category-legend { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-#category-legend > div {
-  min-width: 0;
-  padding: .35rem .45rem;
-  border: 1px solid var(--trivia-border);
-  border-radius: .55rem;
-  background: var(--trivia-panel);
-  font-size: clamp(.82rem, 1vw, 1.2rem);
+  font-size: clamp(.8rem, .95vw, 1.12rem);
+  font-weight: 600;
   line-height: 1.2;
+  text-align: left;
   overflow-wrap: anywhere;
+  transition: background .15s ease, border-color .15s ease;
 }
-#category-legend > div > span:first-child { flex: 0 0 .8rem; width: .8rem; height: .8rem; }
+.category-legend-item:hover,
+.category-legend-item.is-active {
+  background: var(--trivia-panel-soft);
+  border-color: var(--cat-color, var(--trivia-accent));
+}
+.category-legend-item > span:first-child { flex: 0 0 .8rem; width: .8rem; height: .8rem; border-radius: 50%; }
 
+/* ---------------- Responsive Stage Breakpoints ---------------- */
 @media (min-width: 560px) and (min-aspect-ratio: 4/3), (min-width: 900px) {
   body:not(.live-quiz-app) #game-stage {
-    --sidebar-width: max(15rem, 35%);
+    --sidebar-width: max(16.5rem, 34%);
     grid-template-columns: minmax(0, 1fr) var(--sidebar-width);
     grid-template-rows: minmax(0, 1fr);
   }
-  #move-options:not([hidden]) { max-height: min(48dvh, 15rem); }
+  #move-options:not([hidden]) { max-height: min(46dvh, 14.5rem); }
   .board-info-content {
     inset-inline-end: calc(var(--sidebar-width) + var(--stage-gap));
     max-height: 100%;
   }
 }
 @media (min-width: 900px) and (min-height: 560px) {
-  #game-sidebar { gap: .65rem; padding: clamp(.65rem, 1.25vw, 1.4rem); }
-  #game-stage { --responsive-dice-size: clamp(2.5rem, 5.6dvh, 4.25rem); }
-  #game-sidebar #dice { padding: .7rem; }
-  #game-sidebar #game-message { font-size: 1rem; }
+  #game-sidebar { gap: .6rem; padding: clamp(.65rem, 1.15vw, 1.15rem); }
+  #game-stage { --responsive-dice-size: clamp(2.6rem, 5.4dvh, 4rem); }
+  #game-sidebar #dice { padding: .65rem .85rem; }
+  #game-sidebar #game-message { font-size: .92rem; }
+  #move-options:not([hidden]) { max-height: min(34dvh, 11.5rem); }
   #game-board-info { display: flex; flex: 1 1 0; flex-direction: column; }
-  #board-info-toggle { flex: none; }
+  #board-info-toggle,
+  .board-info-overlay-head { display: none; }
   .board-info-content {
     position: static;
     flex: 1 1 0;
     min-height: 0;
     max-height: none;
-    padding: .35rem .25rem;
+    padding: .2rem .1rem 0;
     border: 0;
     border-radius: 0;
     box-shadow: none;
+    background: transparent;
   }
 }
 @media (min-width: 900px) and (min-height: 560px) {
@@ -256,11 +545,15 @@ body:not(.live-quiz-app) #game-stage {
     --board-gutter: 3vw;
     padding-block: max(3dvh, env(safe-area-inset-top)) max(3dvh, env(safe-area-inset-bottom));
   }
-  html[data-display-mode='tv'] #game-stage { --responsive-dice-size: calc(68 * var(--tv-unit)); }
-  html[data-display-mode='tv'] :is(#game-sidebar #dice, #game-sidebar #game-message, .move-option, #board-info-toggle, #player-scores > .player-score-card, #category-legend > div) {
+  html[data-display-mode='tv'] #game-stage { --responsive-dice-size: calc(74 * var(--tv-unit)); }
+  html[data-display-mode='tv'] :is(#roll-dice-label, #game-sidebar #game-message, .move-option, #board-info-toggle, #player-scores > .player-score-card, .category-legend-item) {
     font-size: calc(24 * var(--tv-unit));
   }
   html[data-display-mode='tv'] #current-player-name { font-size: calc(30 * var(--tv-unit)); }
   html[data-display-mode='tv'] .board-info-content h2 { font-size: calc(18 * var(--tv-unit)); }
   html[data-display-mode='tv'] .category-wedge { width: calc(18 * var(--tv-unit)); height: calc(18 * var(--tv-unit)); }
+}
+@media (max-width: 520px) {
+  .current-player-wedges { display: inline-flex; }
+  #current-player-progress { display: none; }
 }

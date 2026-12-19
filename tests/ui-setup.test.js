@@ -35,6 +35,9 @@ function makeElement(tagName) {
       element.children.push(child);
       return child;
     },
+    append(...nodes) {
+      nodes.forEach((child) => element.appendChild(child));
+    },
     querySelectorAll(selector) {
       if (selector === '.emoji-option') {
         return element.children.filter((child) => child.className === 'emoji-option');
@@ -138,5 +141,36 @@ describe('player setup controls', () => {
     expect(next.disabled).toBe(false);
     expect(UI.startGameBtn.disabled).toBe(false);
     expect(document.getElementById('category-load-status').textContent).toBe('');
+  });
+
+  it('bounds the clickable wizard to 3 steps and fills only missing categories when picking randomly', async () => {
+    const { setState, gameState } = await import('../js/trivia/state.js');
+    const { goToWizardStep, currentWizardStep, applyRandomCategorySelection } = await import(
+      '../js/trivia/ui-setup.js'
+    );
+    const { UI } = await import('../js/trivia/dom.js');
+
+    goToWizardStep(3);
+    expect(currentWizardStep).toBe(3);
+    goToWizardStep(4);
+    expect(currentWizardStep).toBe(3);
+
+    const allCategories = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'].map((id) => ({
+      id,
+      name: id.toUpperCase(),
+      language: 'pl',
+      question_count: 100,
+    }));
+    UI.categorySelectionModal.classList.remove('hidden');
+    setState({
+      currentLanguage: 'pl',
+      allCategories,
+      tempSelectedCategoryIds: ['a', 'b'],
+    });
+    applyRandomCategorySelection();
+    expect(gameState.tempSelectedCategoryIds).toHaveLength(6);
+    expect(gameState.tempSelectedCategoryIds.slice(0, 2)).toEqual(['a', 'b']);
+    expect(new Set(gameState.tempSelectedCategoryIds).size).toBe(6);
+    UI.categorySelectionModal.classList.add('hidden');
   });
 });

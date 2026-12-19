@@ -1,4 +1,4 @@
-const CACHE_NAME = 'trivia-board-game-v30';
+const CACHE_NAME = 'trivia-board-game-v31';
 const DATABASES_URL = new URL('./databases/', self.registration.scope);
 const CATALOG_PATH = './databases/list.json';
 const CATALOG_URL = new URL(CATALOG_PATH, self.registration.scope);

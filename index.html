@@ -50,68 +50,93 @@
 <div id="notification-container" class="fixed top-5 right-5 z-[100] space-y-2" role="status" aria-live="polite" aria-relevant="additions text"></div>
 
 <!-- ================= SETUP SCREEN ================= -->
-<main id="setup-screen" class="w-full max-w-3xl p-8 bg-white dark:bg-gray-900 rounded-3xl shadow-2xl flex flex-col transition-all duration-300 min-h-[600px] max-h-[95vh] lg:max-h-[85vh]">
-    <!-- Step Indicators -->
-    <div class="flex-shrink-0 mb-6">
-        <div class="flex items-center justify-between max-w-xl mx-auto relative px-4">
-            <!-- Step 1 Indicator -->
-            <div class="step-indicator active flex flex-col items-center gap-1.5" data-step="1">
-                <div class="w-8 h-8 rounded-full bg-indigo-600 text-white flex items-center justify-center font-semibold text-sm transition-colors duration-300 shadow-md">1</div>
-                <span class="text-xs font-semibold text-indigo-600 dark:text-indigo-400" data-lang-key="step_lang">Język</span>
+<main id="setup-screen" class="w-full max-w-3xl p-8 rounded-3xl flex flex-col transition-all duration-300">
+    <!-- Setup Utility Bar -->
+    <div class="setup-utility-bar">
+        <div class="setup-brand-group">
+            <span class="setup-brand">
+                <span class="setup-brand-mark" aria-hidden="true"></span>
+                <span>Trivia</span>
+            </span>
+            <button type="button" id="open-rules-modal-btn-setup" class="utility-btn" aria-haspopup="dialog" aria-controls="rules-modal">
+                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                <span data-lang-key="rules_btn">Zasady</span>
+            </button>
+        </div>
+        <div class="setup-utility-controls">
+            <div data-theme-switcher class="theme-switcher-pill" role="radiogroup" data-lang-key-aria-label="theme_title" aria-label="Motyw">
+                <label title="Jasny" data-title-lang-key="theme_light_label"><input type="radio" name="theme-setup" value="light" class="theme-radio" aria-labelledby="setup-theme-light-label"><span aria-hidden="true">☀️</span><span id="setup-theme-light-label" class="theme-text" data-lang-key="theme_light_label">Jasny</span></label>
+                <label title="Ciemny" data-title-lang-key="theme_dark_label"><input type="radio" name="theme-setup" value="dark" class="theme-radio" aria-labelledby="setup-theme-dark-label"><span aria-hidden="true">🌙</span><span id="setup-theme-dark-label" class="theme-text" data-lang-key="theme_dark_label">Ciemny</span></label>
+                <label title="OLED" data-title-lang-key="theme_oled_label"><input type="radio" name="theme-setup" value="oled" class="theme-radio" aria-labelledby="setup-theme-oled-label" checked><span aria-hidden="true">⚫</span><span id="setup-theme-oled-label" class="theme-text" data-lang-key="theme_oled_label">OLED</span></label>
             </div>
-            <!-- Step 2 Indicator -->
-            <div class="step-indicator flex flex-col items-center gap-1.5" data-step="2">
-                <div class="w-8 h-8 rounded-full bg-gray-200 text-gray-500 dark:bg-gray-800 dark:text-gray-400 flex items-center justify-center font-semibold text-sm transition-colors duration-300">2</div>
-                <span class="text-xs font-medium text-gray-500 dark:text-gray-400" data-lang-key="step_players">Gracze</span>
-            </div>
-            <!-- Step 3 Indicator -->
-            <div class="step-indicator flex flex-col items-center gap-1.5" data-step="3">
-                <div class="w-8 h-8 rounded-full bg-gray-200 text-gray-500 dark:bg-gray-800 dark:text-gray-400 flex items-center justify-center font-semibold text-sm transition-colors duration-300">3</div>
-                <span class="text-xs font-medium text-gray-500 dark:text-gray-400" data-lang-key="step_categories">Kategorie</span>
-            </div>
-            <!-- Step 4 Indicator -->
-            <div class="step-indicator flex flex-col items-center gap-1.5" data-step="4">
-                <div class="w-8 h-8 rounded-full bg-gray-200 text-gray-500 dark:bg-gray-800 dark:text-gray-400 flex items-center justify-center font-semibold text-sm transition-colors duration-300">4</div>
-                <span class="text-xs font-medium text-gray-500 dark:text-gray-400" data-lang-key="step_rules">Zasady</span>
+            <div class="display-controls flex flex-wrap justify-center gap-2" role="group" aria-label="Ustawienia obrazu" data-lang-key-aria-label="display_settings">
+                <label class="display-control"><input type="checkbox" data-display-tv> <span data-lang-key="display_tv">Tryb TV</span></label>
+                <button type="button" class="display-control" data-display-fullscreen data-lang-key="display_fullscreen">Pełny ekran</button>
             </div>
         </div>
     </div>
 
+    <!-- 3-Step Clickable Progress Rail -->
+    <nav class="wizard-stepper" data-lang-key-aria-label="wizard_nav_label" aria-label="Konfiguracja gry">
+        <div class="wizard-stepper-inner">
+            <div class="wizard-progress-track" aria-hidden="true"><div id="wizard-progress-fill"></div></div>
+            <button type="button" class="step-indicator is-active" data-step="1" aria-current="step">
+                <span class="step-circle">1</span>
+                <span class="step-label" data-lang-key="step_start">Start</span>
+            </button>
+            <button type="button" class="step-indicator is-future" data-step="2">
+                <span class="step-circle">2</span>
+                <span class="step-label" data-lang-key="step_players">Gracze</span>
+            </button>
+            <button type="button" class="step-indicator is-future" data-step="3">
+                <span class="step-circle">3</span>
+                <span class="step-label" data-lang-key="step_categories">Kategorie</span>
+            </button>
+        </div>
+    </nav>
+
     <!-- Wizard Steps Content (Scrollable) -->
     <div class="flex-grow overflow-y-auto py-4 px-1 -mx-1" id="wizard-steps-container">
-        <!-- STEP 1: Welcome & Language -->
-        <div id="wizard-step-1" class="wizard-step-content space-y-6">
-            <div class="text-center space-y-2">
-                <h1 class="text-3xl font-extrabold tracking-tight text-gray-900 dark:text-white" data-lang-key="welcome_title">Witaj w grze Trivia!</h1>
-                <p class="text-sm text-gray-500 dark:text-gray-400" data-lang-key="welcome_desc">Klasyczna gra planszowa z pytaniami w nowej odsłonie. Skonfiguruj rozgrywkę w kilku prostych krokach.</p>
+        <!-- STEP 1: Welcome, Language, Quick Start & Resume -->
+        <div id="wizard-step-1" class="wizard-step-content space-y-5">
+            <div class="wizard-step-header">
+                <h1 data-lang-key="welcome_title">Witaj w grze Trivia!</h1>
+                <p data-lang-key="welcome_desc">Klasyczna gra planszowa z pytaniami w nowej odsłonie. Skonfiguruj rozgrywkę w kilku prostych krokach.</p>
             </div>
 
-            <div class="display-controls flex flex-wrap justify-center gap-3" role="group" aria-label="Ustawienia obrazu" data-lang-key-aria-label="display_settings">
-                <label class="display-control"><input type="checkbox" data-display-tv> <span data-lang-key="display_tv">Tryb TV</span></label>
-                <button type="button" class="display-control" data-display-fullscreen data-lang-key="display_fullscreen">Pełny ekran</button>
-            </div>
             <!-- Language Cards -->
-            <div class="grid grid-cols-2 gap-4 max-w-md mx-auto py-2">
-                <button id="lang-pl" type="button" class="lang-btn flex flex-col items-center justify-center p-6 border-2 border-gray-200 dark:border-gray-800 rounded-2xl bg-white dark:bg-gray-800 hover:bg-indigo-50/50 dark:hover:bg-indigo-950/20 hover:border-indigo-300 dark:hover:border-indigo-800 transition-all duration-300 text-center gap-3">
+            <div class="grid grid-cols-2 gap-4 max-w-md mx-auto">
+                <button id="lang-pl" type="button" class="lang-btn" aria-pressed="true">
                     <span class="text-4xl" aria-hidden="true">🇵🇱</span>
-                    <span class="font-bold text-gray-900 dark:text-white">Polski</span>
+                    <span>Polski</span>
                 </button>
-                <button id="lang-en" type="button" class="lang-btn flex flex-col items-center justify-center p-6 border-2 border-gray-200 dark:border-gray-800 rounded-2xl bg-white dark:bg-gray-800 hover:bg-indigo-50/50 dark:hover:bg-indigo-950/20 hover:border-indigo-300 dark:hover:border-indigo-800 transition-all duration-300 text-center gap-3">
+                <button id="lang-en" type="button" class="lang-btn" aria-pressed="false">
                     <span class="text-4xl" aria-hidden="true">🇬🇧</span>
-                    <span class="font-bold text-gray-900 dark:text-white">English</span>
+                    <span>English</span>
                 </button>
             </div>
+
+            <!-- Quick Start Card (shown when 6 categories are already loaded) -->
+            <section id="quick-start-card" class="quick-start-card hidden" aria-labelledby="quick-start-title">
+                <div class="quick-start-head">
+                    <h2 id="quick-start-title" class="quick-start-title" data-lang-key="quick_start_title">Szybki start</h2>
+                    <span id="quick-start-meta" class="quick-start-meta"></span>
+                </div>
+                <div id="quick-start-categories" class="quick-start-dots"></div>
+                <button type="button" id="quick-start-btn" class="w-full py-2.5 px-5 text-sm font-bold flex items-center justify-center gap-2">
+                    <span data-lang-key="quick_start_btn">Zagraj teraz</span> <span aria-hidden="true">▶</span>
+                </button>
+            </section>
 
             <!-- Continuation Section -->
-            <div class="border-t border-gray-100 dark:border-gray-800 pt-6 space-y-3 max-w-md mx-auto">
-                <h3 class="text-xs font-bold text-gray-400 dark:text-gray-500 uppercase tracking-wider text-center" data-lang-key="continue_game_title">Masz już zapisaną grę?</h3>
+            <div class="resume-section">
+                <h3 class="resume-section-title" data-lang-key="continue_game_title">Masz już zapisaną grę?</h3>
                 <div class="flex flex-col gap-2">
-                    <!-- Load Last Game (handled by existing main.js logic to show/hide and bind click) -->
-                    <button id="load-game-btn" type="button" class="hidden w-full py-2.5 px-4 rounded-xl border border-indigo-600 dark:border-indigo-400 text-indigo-600 dark:text-indigo-400 bg-transparent hover:bg-indigo-50/50 dark:hover:bg-indigo-950/20 font-bold transition-all text-sm flex items-center justify-center gap-2">
-                        <span aria-hidden="true">🔄</span> <span data-lang-key="load_game_btn">Wczytaj Ostatnią Grę</span>
+                    <button id="load-game-btn" type="button" class="hidden w-full text-sm flex items-center justify-center">
+                        <span class="load-game-main"><span aria-hidden="true">🔄</span> <span data-lang-key="load_game_btn">Wczytaj ostatnią grę</span></span>
+                        <span id="load-game-summary"></span>
                     </button>
-                    <!-- Load from file button, which clicks the hidden file input -->
-                    <button type="button" id="wizard-upload-state-btn" class="w-full py-2.5 px-4 rounded-xl border border-gray-300 dark:border-gray-700 text-gray-700 dark:text-gray-300 bg-transparent hover:bg-gray-50 dark:hover:bg-gray-800 font-bold transition-all text-sm flex items-center justify-center gap-2">
+                    <button type="button" id="wizard-upload-state-btn" class="w-full py-2.5 px-4 font-bold text-sm flex items-center justify-center gap-2">
                         <span aria-hidden="true">📁</span> <span data-lang-key="upload_state_btn">Wczytaj grę z pliku JSON</span>
                     </button>
                 </div>
@@ -119,82 +144,88 @@
         </div>
 
         <!-- STEP 2: Players -->
-        <div id="wizard-step-2" class="wizard-step-content hidden space-y-6">
-            <div class="text-center space-y-2">
-                <h2 class="text-2xl font-bold text-gray-900 dark:text-white" data-lang-key="players_step_title">Dodaj graczy</h2>
-                <p class="text-sm text-gray-500 dark:text-gray-400" data-lang-key="players_step_desc">Podaj imiona graczy i wybierz dla nich emoji. Możesz dodać od 1 do 10 graczy.</p>
+        <div id="wizard-step-2" class="wizard-step-content hidden space-y-5">
+            <div class="wizard-step-header">
+                <h2 data-lang-key="players_step_title">Dodaj graczy</h2>
+                <p data-lang-key="players_step_desc">Podaj imiona graczy i wybierz dla nich emoji. Możesz dodać od 1 do 10 graczy.</p>
             </div>
 
             <div class="max-w-xl mx-auto space-y-4">
-                <div class="flex items-center justify-between bg-gray-50 dark:bg-gray-800/50 p-4 rounded-2xl border border-gray-100 dark:border-gray-800">
-                    <label id="player-count-label" for="player-count" data-lang-key="player_count_label" class="text-sm font-semibold text-gray-700 dark:text-gray-300">Liczba:</label>
-                    <div class="flex items-center gap-3">
-                        <button type="button" id="player-count-dec-btn" aria-labelledby="player-count-dec-label" data-title-lang-key="player_count_decrease" title="Zmniejsz liczbę graczy" class="w-8 h-8 rounded-full bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-650 flex items-center justify-center font-bold text-gray-700 dark:text-white hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors shadow-sm">−<span id="player-count-dec-label" class="sr-only" data-lang-key="player_count_decrease">Zmniejsz liczbę graczy</span></button>
-                        <input type="number" inputmode="numeric" id="player-count" min="1" max="10" value="2" readonly aria-labelledby="player-count-label" aria-live="polite" class="w-10 text-center font-extrabold bg-transparent border-0 focus:ring-0 text-gray-950 dark:text-white p-0">
-                        <button type="button" id="player-count-inc-btn" aria-labelledby="player-count-inc-label" data-title-lang-key="player_count_increase" title="Zwiększ liczbę graczy" class="w-8 h-8 rounded-full bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-650 flex items-center justify-center font-bold text-gray-700 dark:text-white hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors shadow-sm">+<span id="player-count-inc-label" class="sr-only" data-lang-key="player_count_increase">Zwiększ liczbę graczy</span></button>
+                <div class="player-toolbar">
+                    <div class="player-stepper-group">
+                        <label id="player-count-label" for="player-count" data-lang-key="player_count_label" class="text-sm font-bold">Liczba:</label>
+                        <button type="button" id="player-count-dec-btn" aria-labelledby="player-count-dec-label" data-title-lang-key="player_count_decrease" title="Zmniejsz liczbę graczy" class="stepper-btn">−<span id="player-count-dec-label" class="sr-only" data-lang-key="player_count_decrease">Zmniejsz liczbę graczy</span></button>
+                        <input type="number" inputmode="numeric" id="player-count" min="1" max="10" value="2" readonly aria-labelledby="player-count-label" aria-live="polite" class="w-10 text-center font-extrabold bg-transparent border-0 focus:ring-0 p-0 text-lg">
+                        <button type="button" id="player-count-inc-btn" aria-labelledby="player-count-inc-label" data-title-lang-key="player_count_increase" title="Zwiększ liczbę graczy" class="stepper-btn">+<span id="player-count-inc-label" class="sr-only" data-lang-key="player_count_increase">Zwiększ liczbę graczy</span></button>
                     </div>
+                    <button type="button" id="shuffle-players-btn" class="px-3.5 py-2 text-xs font-bold flex items-center gap-1.5">
+                        <span aria-hidden="true">🔀</span> <span data-lang-key="shuffle_players_btn">Losuj kolejność</span>
+                    </button>
                 </div>
 
-                <div id="player-names-container" class="space-y-3">
+                <div id="player-names-container" class="space-y-2.5">
                     <!-- Dynamically populated -->
                 </div>
             </div>
         </div>
 
         <!-- STEP 3: Categories -->
-        <div id="wizard-step-3" class="wizard-step-content hidden space-y-6">
-            <div class="text-center space-y-2">
-                <h2 class="text-2xl font-bold text-gray-900 dark:text-white" data-lang-key="categories_step_title">Wybierz kategorie</h2>
-                <p class="text-sm text-gray-500 dark:text-gray-400" data-lang-key="categories_step_desc">Wybierz dokładnie 6 kategorii pytań, które pojawią się na planszy.</p>
+        <div id="wizard-step-3" class="wizard-step-content hidden space-y-5">
+            <div class="wizard-step-header">
+                <h2 data-lang-key="categories_step_title">Wybierz kategorie</h2>
+                <p data-lang-key="categories_step_desc">Wybierz dokładnie 6 kategorii pytań, które pojawią się na planszy.</p>
             </div>
 
             <div class="space-y-5">
-                <div class="flex flex-col gap-3 max-w-xl mx-auto w-full">
-                    <button type="button" id="open-category-selector-btn" class="w-full flex items-center justify-center gap-2.5 py-3 px-5 rounded-xl text-white bg-green-600 hover:bg-green-700 active:bg-green-800 font-bold transition-all shadow-md text-sm">
-                        <span>🏷️</span> <span data-lang-key="choose_6_categories_btn">Wybierz 6 Kategorii do Gry</span>
+                <div class="category-step-toolbar">
+                    <button type="button" id="open-category-selector-btn">
+                        <span aria-hidden="true">🏷️</span>
+                        <span data-lang-key="browse_categories_btn">Przeglądaj kategorie</span>
+                        <span id="catalog-count-badge" class="catalog-count-badge"></span>
                     </button>
-                    <button type="button" id="btn-random-select-6-wizard" class="w-full flex items-center justify-center gap-2.5 py-3 px-5 rounded-xl border border-gray-300 dark:border-gray-700 text-gray-700 dark:text-gray-200 bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 font-bold transition-all shadow-sm text-sm">
-                        <span>🎲</span> <span data-lang-key="btn_random_select_6">Losuj 6 kategorii</span>
+                    <button type="button" id="btn-random-select-6-wizard">
+                        <span aria-hidden="true">🎲</span>
+                        <span id="random-select-wizard-label" data-lang-key="btn_random_select_6">Losuj 6 kategorii</span>
                     </button>
-                    <button type="button" id="btn-clear-categories-wizard" class="w-full flex items-center justify-center gap-2.5 py-3 px-5 rounded-xl border border-red-300 dark:border-red-900/50 text-red-650 dark:text-red-400 bg-red-50 dark:bg-red-950/40 hover:bg-red-100 dark:hover:bg-red-900/50 font-bold transition-all shadow-sm text-sm">
-                        <span>🧹</span> <span data-lang-key="btn_clear_categories">Odznacz wszystkie</span>
+                    <button type="button" id="btn-clear-categories-wizard">
+                        <span aria-hidden="true">🧹</span>
+                        <span data-lang-key="category_clear_short">Wyczyść</span>
                     </button>
                 </div>
 
-
-                <!-- Selected categories preview container -->
-                <div class="space-y-2">
+                <!-- 6 Permanent Color-Coded Board Slots -->
+                <div class="category-slots-wrap space-y-2.5">
                     <div class="flex justify-between items-center px-1">
-                        <h4 class="text-xs font-bold text-gray-400 dark:text-gray-500 uppercase tracking-wider" data-lang-key="selected_categories_header">Wybrane kategorie</h4>
-                        <span id="wizard-category-count" class="text-xs font-bold text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/40 px-2 py-0.5 rounded-md">0 / 6</span>
+                        <h4 class="text-xs font-bold uppercase tracking-wider" style="color: var(--trivia-muted);" data-lang-key="selected_categories_header">Wybrane kategorie</h4>
+                        <span id="wizard-category-count">0 / 6</span>
                     </div>
-                    <div id="selected-categories-preview" class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs">
+                    <div id="selected-categories-preview">
                         <!-- Populated dynamically -->
                     </div>
-                    <p id="category-load-status" role="status" class="text-xs text-gray-500 dark:text-gray-400 empty:hidden"></p>
+                    <p id="category-load-status" role="status" class="text-xs empty:hidden" style="color: var(--trivia-muted);"></p>
                 </div>
 
                 <!-- Advanced Options Accordion -->
-                <div class="border border-gray-200 dark:border-gray-800 rounded-xl overflow-hidden mt-4">
-                    <button type="button" class="w-full flex justify-between items-center px-4 py-3 bg-gray-50 dark:bg-gray-800/50 text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider advanced-accordion-trigger" aria-expanded="false" aria-controls="custom-db-upload-container">
-                        <span data-lang-key="advanced_title">Zaawansowane (własna baza)</span>
+                <div class="custom-db-accordion">
+                    <button type="button" class="advanced-accordion-trigger" aria-expanded="false" aria-controls="custom-db-upload-container">
+                        <span data-lang-key="advanced_title">Zaawansowane (własna baza pytań)</span>
                         <span class="chevron transition-transform duration-200">▼</span>
                     </button>
-                    <div id="custom-db-upload-container" class="hidden p-4 space-y-4 border-t border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 text-xs">
-                        <p class="text-[11px] text-gray-400 dark:text-gray-500" data-lang-key="advanced_desc">Załaduj plik JSON lub wklej tekst bazy pytań, aby zagrać z własnymi pytaniami.</p>
+                    <div id="custom-db-upload-container" class="hidden p-4 space-y-4 text-xs">
+                        <p class="text-[11px]" style="color: var(--trivia-muted);" data-lang-key="advanced_desc">Załaduj plik JSON lub wklej tekst bazy pytań, aby zagrać z własnymi pytaniami.</p>
                         <div>
-                            <label for="db-file-upload" data-lang-key="db_file_upload_label" class="block text-[11px] font-semibold text-gray-500 dark:text-gray-400">Wgraj plik bazy pytań (.json):</label>
-                            <input type="file" id="db-file-upload" accept=".json" class="mt-1 block w-full px-2 py-1.5 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 rounded-md text-xs">
+                            <label for="db-file-upload" data-lang-key="db_file_upload_label" class="block text-[11px] font-semibold" style="color: var(--trivia-muted);">Wgraj plik bazy pytań (.json):</label>
+                            <input type="file" id="db-file-upload" accept=".json" class="mt-1 block w-full px-2 py-1.5 border rounded-md text-xs">
                         </div>
                         <div class="relative flex py-1 items-center">
-                            <div class="flex-grow border-t border-gray-200 dark:border-gray-800"></div>
-                            <span class="flex-shrink mx-3 text-gray-400 dark:text-gray-600 text-[10px] font-semibold uppercase">lub</span>
-                            <div class="flex-grow border-t border-gray-200 dark:border-gray-800"></div>
+                            <div class="flex-grow border-t" style="border-color: var(--trivia-border);"></div>
+                            <span class="flex-shrink mx-3 text-[10px] font-semibold uppercase" style="color: var(--trivia-muted);">lub</span>
+                            <div class="flex-grow border-t" style="border-color: var(--trivia-border);"></div>
                         </div>
                         <div>
-                            <label for="db-text-paste" data-lang-key="db_text_paste_label" class="block text-[11px] font-semibold text-gray-500 dark:text-gray-400">Wklej tekst bazy pytań (JSON):</label>
-                            <textarea id="db-text-paste" data-lang-key="db_text_paste_placeholder" rows="3" placeholder="Wklej obiekt JSON bazy pytań..." class="mt-1 block w-full px-3 py-2 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 rounded-md text-xs font-mono"></textarea>
-                            <button type="button" id="db-text-paste-btn" data-lang-key="db_text_paste_btn" class="mt-2 w-full py-2 px-3 border border-transparent rounded-md shadow-sm text-xs font-medium text-white bg-indigo-600 hover:bg-indigo-700 transition-colors themed-button">
+                            <label for="db-text-paste" data-lang-key="db_text_paste_label" class="block text-[11px] font-semibold" style="color: var(--trivia-muted);">Wklej tekst bazy pytań (JSON):</label>
+                            <textarea id="db-text-paste" data-lang-key="db_text_paste_placeholder" rows="3" placeholder="Wklej obiekt JSON bazy pytań..." class="mt-1 block w-full px-3 py-2 border rounded-md text-xs font-mono"></textarea>
+                            <button type="button" id="db-text-paste-btn" data-lang-key="db_text_paste_btn" class="mt-2 w-full py-2 px-3 rounded-md text-xs font-bold text-white" style="background: var(--trivia-accent);">
                                 Wczytaj wklejony tekst
                             </button>
                         </div>
@@ -202,41 +233,20 @@
                 </div>
             </div>
         </div>
-
-        <!-- STEP 4: Rules -->
-        <div id="wizard-step-4" class="wizard-step-content hidden space-y-6">
-            <div class="text-center space-y-2">
-                <h2 class="text-2xl font-bold text-gray-900 dark:text-white" data-lang-key="infobox_rules_title">📜 Zasady Gry</h2>
-                <p class="text-sm text-gray-500 dark:text-gray-400" data-lang-key="rules_step_desc">Zapoznaj się z podstawowymi zasadami przed rozpoczęciem gry.</p>
-            </div>
-
-            <!-- Rules Content -->
-            <div class="bg-gray-50 dark:bg-gray-800/50 p-5 rounded-2xl border border-gray-100 dark:border-gray-800 text-left text-sm space-y-4 max-w-xl mx-auto" id="info-box">
-                <div data-lang-key="infobox_rules_desc" class="text-gray-700 dark:text-gray-300">
-                    <ul class="list-disc list-inside space-y-2">
-                        <li><b>Cel gry:</b> Jako pierwszy zdobyć 6 kolorowych kółek (cząstek) – po jednym z każdej kategorii.</li>
-                        <li><b>Tura gracza:</b> Rzuć kostką, przesuń pionek o wyrzuconą liczbę oczek i odpowiedz na pytanie z kategorii pola, na którym staniesz. Poprawna odpowiedź pozwala rzucać dalej.</li>
-                        <li><b>Zdobywanie kółek:</b> Poprawna odpowiedź na "polu głównym / HQ" (duże pole na końcu ramienia) nagradzana jest kółkiem w kolorze tego pola.</li>
-                        <li><b>Białe pola ("Rzuć ponownie"):</b> Wszystkie białe/szare pola na zewnętrznym pierścieniu (poza polem centralnym) to pola specjalne – stanięcie na nich natychmiast daje dodatkowy rzut kostką.</li>
-                        <li><b>Pole centralne ("Piasta"):</b> Pozwala wybrać dowolną kategorię pytania, na które chcesz odpowiedzieć.</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
     </div>
 
     <!-- Wizard Footer / Navigation Buttons -->
-    <div class="flex-shrink-0 mt-6 pt-4 border-t border-gray-150 dark:border-gray-800 flex justify-between items-center">
-        <button id="wizard-back-btn" class="invisible px-5 py-2.5 rounded-xl border border-gray-300 dark:border-gray-700 text-gray-700 dark:text-gray-300 font-semibold hover:bg-gray-50 dark:hover:bg-gray-800 transition-all text-sm flex items-center gap-1.5">
-            <span>◀</span> <span data-lang-key="wizard_back_btn">Wstecz</span>
+    <div class="wizard-footer">
+        <button id="wizard-back-btn" type="button" class="invisible px-5 py-2.5 font-semibold text-sm flex items-center gap-1.5">
+            <span aria-hidden="true">◀</span> <span data-lang-key="wizard_back_btn">Wstecz</span>
         </button>
 
-        <button id="wizard-next-btn" class="px-6 py-2.5 rounded-xl text-white bg-green-600 hover:bg-green-700 active:bg-green-800 font-bold transition-all shadow-md text-sm flex items-center gap-1.5">
-            <span data-lang-key="wizard_next_btn">Dalej</span> <span>➔</span>
+        <button id="wizard-next-btn" type="button" class="px-6 py-2.5 font-bold text-sm flex items-center gap-1.5 disabled:opacity-50 disabled:cursor-not-allowed">
+            <span data-lang-key="wizard_next_btn">Dalej</span> <span aria-hidden="true">➔</span>
         </button>
 
-        <button id="start-game-btn" type="button" disabled class="hidden px-8 py-2.5 rounded-xl text-white bg-green-600 hover:bg-green-700 active:bg-green-800 font-bold transition-all shadow-md text-sm flex items-center gap-1.5 themed-button disabled:opacity-50 disabled:cursor-not-allowed">
-            <span data-lang-key="start_game_btn">Rozpocznij Grę</span> <span>🎮</span>
+        <button id="start-game-btn" type="button" disabled class="hidden px-8 py-2.5 font-bold text-sm flex items-center gap-1.5 disabled:opacity-50 disabled:cursor-not-allowed">
+            <span data-lang-key="start_game_btn">Rozpocznij grę</span> <span aria-hidden="true">🎮</span>
         </button>
     </div>
 </main>
@@ -248,6 +258,7 @@
             <span class="sr-only" data-lang-key="player_turn">Tura gracza</span>
             <span id="current-player-emoji" aria-hidden="true"></span>
             <span id="current-player-name"></span>
+            <div id="current-player-wedges" class="current-player-wedges" aria-hidden="true"></div>
             <span id="current-player-progress"></span>
         </div>
         <button type="button" id="open-game-menu-btn" title="Menu gry" data-title-lang-key="game_menu_title" aria-labelledby="game-menu-button-label" aria-haspopup="dialog" aria-expanded="false" aria-controls="game-menu-panel">
@@ -297,7 +308,10 @@
                             </span>
                         </span>
                     </span>
-                    <span id="roll-dice-label" data-lang-key="roll_dice_title">Rzuć kostką</span>
+                    <span class="dice-text-stack">
+                        <span id="roll-dice-label" data-lang-key="roll_dice_title">Rzuć kostką</span>
+                        <span id="roll-dice-hint" data-lang-key="dice_hint_ready">Kliknij lub naciśnij Enter</span>
+                    </span>
                 </button>
             </div>
             <p id="game-message" role="status" aria-live="polite" aria-atomic="true"></p>
@@ -305,6 +319,10 @@
             <div id="game-board-info">
                 <button type="button" id="board-info-toggle" aria-expanded="false" aria-controls="board-info-content" data-lang-key="board_info">Wyniki i kategorie</button>
                 <div class="board-info-content" id="board-info-content" hidden>
+                    <div class="board-info-overlay-head">
+                        <span class="text-xs font-extrabold uppercase tracking-wider" style="color: var(--trivia-muted);" data-lang-key="board_info">Wyniki i kategorie</span>
+                        <button type="button" id="board-info-close" data-lang-key-aria-label="close_panel_label" aria-label="Zamknij panel">×</button>
+                    </div>
                     <section class="board-scores-section" aria-labelledby="board-scores-title">
                         <h2 id="board-scores-title" data-lang-key="step_players">Gracze</h2>
                         <div id="player-scores"></div>
@@ -327,11 +345,12 @@
         <div class="question-scene-header flex justify-between items-center">
             <div class="question-scene-meta">
                 <h3 id="question-category" class="font-bold"></h3>
+                <span id="question-stakes-badge" class="hidden" data-lang-key="question_stakes_wedge">★ Gra o cząstkę!</span>
                 <div id="question-player" class="question-player" aria-live="polite"></div>
             </div>
-            <button type="button" id="regenerate-question-btn" class="p-2 rounded-full hover:bg-gray-200 transition-colors" title="Nowe pytanie" data-title-lang-key="regenerate_question_btn" aria-labelledby="regenerate-question-label">
-                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-9 9c-4.97 0-9-4.03-9-9s4.03-9 9-9"/><path d="M21 3v5h-5"/><path d="M3 12a9 9 0 0 1 9-9c1.61 0 3.11.42 4.47 1.17L21 3"/></svg>
-                <span id="regenerate-question-label" class="sr-only" data-lang-key="regenerate_question_btn">Nowe pytanie</span>
+            <button type="button" id="regenerate-question-btn" title="Nowe pytanie" data-title-lang-key="regenerate_question_btn" aria-labelledby="regenerate-question-label">
+                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-9 9c-4.97 0-9-4.03-9-9s4.03-9 9-9"/><path d="M21 3v5h-5"/><path d="M3 12a9 9 0 0 1 9-9c1.61 0 3.11.42 4.47 1.17L21 3"/></svg>
+                <span id="regenerate-question-label" class="regen-label" data-lang-key="regenerate_question_btn">Nowe pytanie</span>
             </button>
         </div>
         <div id="llm-loader" class="hidden flex flex-col items-center justify-center gap-4 py-8" role="status" aria-live="polite">
@@ -381,12 +400,17 @@
         </header>
         <div class="category-picker-tools">
             <div class="category-picker-filters">
-                <span id="category-search-label" class="sr-only" data-lang-key="category_search_placeholder">Szukaj kategorii...</span>
-                <input type="search" id="category-search" placeholder="Szukaj kategorii..." data-lang-key="category_search_placeholder" aria-labelledby="category-search-label">
+                <div class="category-search-wrap">
+                    <span id="category-search-label" class="sr-only" data-lang-key="category_search_placeholder">Szukaj kategorii...</span>
+                    <input type="search" id="category-search" placeholder="Szukaj kategorii..." data-lang-key="category_search_placeholder" aria-labelledby="category-search-label">
+                    <button type="button" id="category-search-clear" class="hidden" data-lang-key-aria-label="clear_search_label" aria-label="Wyczyść wyszukiwanie">×</button>
+                </div>
+                <span id="category-search-count" aria-live="polite"></span>
                 <div class="category-language-filter" role="group" data-lang-key-aria-label="step_lang" aria-label="Język">
                     <button type="button" id="cat-filter-all" data-lang-key="filter_all" aria-pressed="false">Wszystkie</button>
                     <button type="button" id="cat-filter-pl" aria-pressed="true">PL</button>
                     <button type="button" id="cat-filter-en" aria-pressed="false">EN</button>
+                    <button type="button" id="cat-filter-selected" data-lang-key="filter_selected" aria-pressed="false">Wybrane</button>
                 </div>
             </div>
             <div class="category-picker-actions">
@@ -394,6 +418,7 @@
                 <button type="button" id="btn-clear-categories" data-lang-key="category_clear_short">Wyczyść</button>
             </div>
         </div>
+        <div id="category-selected-tray" aria-label="Wybrane kategorie" data-lang-key-aria-label="selected_categories_header"></div>
         <div id="category-grid-container">
             <div id="category-selection-grid"></div>
         </div>
@@ -404,10 +429,15 @@
     </div>
 </div>
 
+<!-- Answer Popup Backdrop -->
+<div id="answer-popup-backdrop" class="hidden" aria-hidden="true"></div>
 <!-- Answer Popup -->
-<div id="answer-popup" class="hidden fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 p-8 bg-white rounded-xl shadow-2xl z-50 max-w-md w-full text-center opacity-0 scale-90 reading-dialog" role="dialog" aria-modal="true" aria-labelledby="answer-popup-title">
+<div id="answer-popup" class="hidden fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 p-8 rounded-xl z-50 max-w-md w-full text-center opacity-0 scale-90 reading-dialog" role="dialog" aria-modal="true" aria-labelledby="answer-popup-title">
     <div id="standard-popup-content" class="reading-dialog-content">
-        <h3 id="answer-popup-title" tabindex="-1" data-lang-key="answer_evaluation" class="text-2xl font-bold mb-4 text-gray-800"></h3>
+        <div class="answer-popup-header">
+            <h3 id="answer-popup-title" tabindex="-1" data-lang-key="answer_evaluation"></h3>
+            <p id="answer-question-reminder" class="hidden"></p>
+        </div>
         <p id="answer-outcome" class="hidden" role="status" aria-live="polite" aria-atomic="true"></p>
         <div id="answer-reading-body" class="reading-body">
             <div id="answer-reading-pages" class="reading-pages"></div>
@@ -458,12 +488,47 @@
 </div>
 
 <!-- Winner Screen -->
-<main id="winner-screen" class="hidden flex flex-col items-center justify-center space-y-6 p-8 bg-white rounded-2xl shadow-xl" aria-live="assertive" aria-labelledby="winner-screen-title">
-    <h1 id="winner-screen-title" data-lang-key="congratulations" class="text-4xl font-bold text-yellow-500">Gratulacje!</h1>
-    <p class="text-2xl"><span data-lang-key="winner_is">Zwycięzcą jest</span> <span id="winner-name" class="font-bold"></span>!</p>
+<main id="winner-screen" class="hidden flex flex-col items-center justify-center space-y-5 p-8 rounded-2xl" aria-live="assertive" aria-labelledby="winner-screen-title">
+    <div class="winner-trophy" aria-hidden="true">🏆</div>
+    <h1 id="winner-screen-title" data-lang-key="congratulations">Gratulacje!</h1>
+    <p><span data-lang-key="winner_is">Zwycięzcą jest</span> <span id="winner-name" class="font-bold"></span>!</p>
     <ul id="winner-scores" data-lang-key-aria-label="final_scores" aria-label="Wyniki końcowe"></ul>
-    <button id="play-again-btn" data-lang-key="play_again_btn" class="py-3 px-6 rounded-md shadow-sm text-white bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 transition-colors themed-button">Zagraj Ponownie</button>
+    <div class="winner-actions">
+        <button id="rematch-btn" type="button" data-lang-key="rematch_btn">Rewanż (te same ustawienia)</button>
+        <button id="play-again-btn" type="button" class="winner-btn-secondary" data-lang-key="new_setup_btn">Nowa konfiguracja</button>
+    </div>
 </main>
+
+<!-- Rules Modal -->
+<div id="rules-modal" class="hidden fixed inset-0 z-[70] p-4" role="dialog" aria-modal="true" aria-labelledby="rules-modal-title">
+    <div>
+        <div class="rules-modal-header">
+            <h3 id="rules-modal-title" data-lang-key="infobox_rules_title">📜 Zasady Gry</h3>
+            <button type="button" id="close-rules-modal-btn" class="rules-close-btn" data-lang-key-aria-label="gen_spoiler_close_btn" aria-label="Zamknij">×</button>
+        </div>
+        <div id="info-box" data-lang-key="infobox_rules_desc">
+            <ul class="rules-list">
+                <li class="rules-item"><span class="rules-icon" aria-hidden="true">🎯</span><div><b>Cel gry:</b> Jako pierwszy zdobyć 6 kolorowych kółek (cząstek) – po jednym z każdej kategorii.</div></li>
+                <li class="rules-item"><span class="rules-icon" aria-hidden="true">🎲</span><div><b>Tura gracza:</b> Rzuć kostką, przesuń pionek o wyrzuconą liczbę oczek i odpowiedz na pytanie z kategorii pola, na którym staniesz. Poprawna odpowiedź pozwala rzucać dalej.</div></li>
+                <li class="rules-item"><span class="rules-icon" aria-hidden="true">★</span><div><b>Zdobywanie kółek:</b> Poprawna odpowiedź na polu głównym / HQ (duże okrągłe pole na końcu ramienia) nagradzana jest cząstką w kolorze tego pola.</div></li>
+                <li class="rules-item"><span class="rules-icon" aria-hidden="true">🔁</span><div><b>Pola „Rzuć ponownie”:</b> Neutralne pola z ikoną kostki na zewnętrznym pierścieniu natychmiast dają dodatkowy rzut.</div></li>
+                <li class="rules-item"><span class="rules-icon" aria-hidden="true">🌈</span><div><b>Pole centralne (Piasta):</b> Pozwala wybrać dowolną kategorię pytania, na które chcesz odpowiedzieć.</div></li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<!-- In-App Restart Confirmation Modal -->
+<div id="confirm-restart-modal" class="hidden fixed inset-0 z-[80] p-4" role="dialog" aria-modal="true" aria-labelledby="confirm-restart-title" aria-describedby="confirm-restart-desc">
+    <div>
+        <h3 id="confirm-restart-title" data-lang-key="confirm_restart_title">Zacząć od nowa?</h3>
+        <p id="confirm-restart-desc" data-lang-key="confirm_restart_desc">Aktualny postęp tej rozgrywki zostanie utracony i wrócisz do ekranu konfiguracji.</p>
+        <div class="confirm-restart-actions">
+            <button type="button" id="cancel-restart-btn" data-lang-key="btn_cancel">Anuluj</button>
+            <button type="button" id="confirm-restart-btn" data-lang-key="confirm_restart_action">Zacznij od nowa</button>
+        </div>
+    </div>
+</div>
 
 <!-- History Modal -->
 <div id="history-modal" class="hidden fixed inset-0 bg-gray-900 z-50 p-4" role="dialog" aria-modal="true" aria-labelledby="history-modal-title">
@@ -514,46 +579,60 @@
 
 <!-- ================= GAME SIDE PANEL ================= -->
 <div id="game-menu-overlay" class="hidden fixed inset-0 bg-black bg-opacity-50 z-40"></div>
-<aside id="game-menu-panel" class="fixed top-0 right-0 bottom-0 w-64 bg-white shadow-xl z-50 p-4 transform translate-x-full flex flex-col gap-3 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="game-menu-heading">
+<aside id="game-menu-panel" class="fixed top-0 right-0 bottom-0 w-64 shadow-xl z-50 p-4 transform translate-x-full flex flex-col gap-3 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="game-menu-heading">
     <div class="game-menu-header"><h2 id="game-menu-heading" data-lang-key="game_menu_title">Menu Gry</h2><button type="button" id="close-game-menu-btn" data-lang-key-aria-label="gen_spoiler_close_btn" aria-label="Zamknij">×</button></div>
 
-
-
-    <button type="button" id="upload-state-btn" class="w-full text-left p-2 rounded-md hover:bg-gray-100 transition-colors cursor-pointer flex items-center gap-2" aria-controls="upload-state-input">
-        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-        <span data-lang-key="upload_state_btn">Wczytaj grę</span>
-    </button>
-    <input type="file" id="upload-state-input" class="hidden" accept=".json" aria-label="Wybierz plik zapisu gry">
-
-    <button type="button" id="download-state-btn" class="w-full text-left p-2 rounded-md hover:bg-gray-100 transition-colors flex items-center gap-2">
-        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-        <span data-lang-key="download_state_btn">Pobierz zapis</span>
-    </button>
-
-    <button type="button" id="restart-game-btn" class="w-full text-left p-2 rounded-md text-red-600 hover:bg-red-50 transition-colors flex items-center gap-2">
-        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
-        <span data-lang-key="restart_game_btn">Zacznij od nowa</span>
-    </button>
-
-    <div class="display-controls display-controls-menu" role="group" aria-label="Ustawienia obrazu" data-lang-key-aria-label="display_settings">
-        <label class="display-control"><input type="checkbox" data-display-tv> <span data-lang-key="display_tv">Tryb TV</span></label>
-        <button type="button" class="display-control" data-display-fullscreen data-lang-key="display_fullscreen">Pełny ekran</button>
+    <div class="menu-section">
+        <h4 class="menu-section-label" data-lang-key="menu_section_gameplay">Rozgrywka</h4>
+        <button type="button" id="show-history-btn" class="menu-item-btn">
+            <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span data-lang-key="show_history_btn">Historia gry</span>
+        </button>
+        <button type="button" id="open-rules-modal-btn-menu" class="menu-item-btn" aria-haspopup="dialog" aria-controls="rules-modal">
+            <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            <span data-lang-key="rules_btn">Zasady</span>
+        </button>
     </div>
-    <button type="button" id="show-history-btn" data-lang-key="show_history_btn" class="w-full text-left p-2 rounded-md">Historia gry</button>
-    <div class="pt-4 border-t border-gray-200">
-        <h4 class="text-sm font-semibold text-gray-600" data-lang-key="theme_title">Motyw</h4>
-        <div id="theme-switcher" class="bg-gray-200 p-1 rounded-full flex gap-1 justify-center">
+
+    <div class="menu-section">
+        <h4 class="menu-section-label" data-lang-key="menu_section_save">Zapis gry</h4>
+        <button type="button" id="download-state-btn" class="menu-item-btn">
+            <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span data-lang-key="download_state_btn">Pobierz zapis</span>
+        </button>
+        <button type="button" id="upload-state-btn" class="menu-item-btn" aria-controls="upload-state-input">
+            <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            <span data-lang-key="upload_state_btn">Wczytaj grę</span>
+        </button>
+        <input type="file" id="upload-state-input" class="hidden" accept=".json" aria-label="Wybierz plik zapisu gry">
+    </div>
+
+    <div class="menu-section">
+        <h4 class="menu-section-label" data-lang-key="menu_section_display">Wygląd i ekran</h4>
+        <div id="theme-switcher" role="radiogroup" data-lang-key-aria-label="theme_title" aria-label="Motyw">
             <label title="Jasny" data-title-lang-key="theme_light_label"><input type="radio" name="theme" value="light" class="theme-radio" aria-labelledby="theme-light-label"><span aria-hidden="true">☀️</span><span id="theme-light-label" class="sr-only" data-lang-key="theme_light_label">Jasny</span></label>
             <label title="Ciemny" data-title-lang-key="theme_dark_label"><input type="radio" name="theme" value="dark" class="theme-radio" aria-labelledby="theme-dark-label"><span aria-hidden="true">🌙</span><span id="theme-dark-label" class="sr-only" data-lang-key="theme_dark_label">Ciemny</span></label>
             <label title="OLED" data-title-lang-key="theme_oled_label"><input type="radio" name="theme" value="oled" class="theme-radio" aria-labelledby="theme-oled-label" checked><span aria-hidden="true">⚫</span><span id="theme-oled-label" class="sr-only" data-lang-key="theme_oled_label">OLED</span></label>
         </div>
+        <div class="display-controls display-controls-menu" role="group" aria-label="Ustawienia obrazu" data-lang-key-aria-label="display_settings">
+            <label class="display-control"><input type="checkbox" data-display-tv> <span data-lang-key="display_tv">Tryb TV</span></label>
+            <button type="button" class="display-control" data-display-fullscreen data-lang-key="display_fullscreen">Pełny ekran</button>
+        </div>
+    </div>
+
+    <div class="menu-section menu-section--reset">
+        <h4 class="menu-section-label" data-lang-key="menu_section_reset">Reset</h4>
+        <button type="button" id="restart-game-btn" class="menu-item-btn menu-item-btn--danger">
+            <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+            <span data-lang-key="restart_game_btn">Zacznij od nowa</span>
+        </button>
     </div>
 </aside>
 
 <!-- desktop:omit:start -->
 <!-- Link to Generator page -->
-<a id="generator-link-btn" href="generator.html" class="fixed bottom-4 left-4 z-30 bg-slate-800 hover:bg-slate-700 text-white text-xs px-3 py-2 rounded-lg shadow-lg border border-slate-700 flex items-center gap-1.5 transition-all">
-    <span>⚙️</span> <span data-lang-key="generator_link_btn">Generator baz pytań</span>
+<a id="generator-link-btn" href="generator.html" class="fixed bottom-4 left-4 z-30 text-xs px-3 py-2 rounded-lg flex items-center gap-1.5 transition-all">
+    <span aria-hidden="true">⚙️</span> <span data-lang-key="generator_link_btn">Generator baz pytań</span>
 </a>
 
 <!-- desktop:omit:end -->

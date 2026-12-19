@@ -1,11 +1,37 @@
 function applyTheme(theme) {
-  document.documentElement.className = theme === 'light' ? '' : theme;
-  try { localStorage.setItem('trivia_theme', theme); } catch { /* The theme is already applied. */ }
+  const normalized = ['oled', 'dark', 'light'].includes(theme) ? theme : 'oled';
+  document.documentElement.className = normalized === 'light' ? '' : normalized;
+  try { localStorage.setItem('trivia_theme', normalized); } catch { /* The theme is already applied. */ }
+  return normalized;
+}
+
+function getThemeSwitchers() {
+  const switchers = [];
+  const primary = document.getElementById('theme-switcher');
+  if (primary && typeof primary.querySelector === 'function') {
+    switchers.push(primary);
+  }
+  if (typeof document.querySelectorAll === 'function') {
+    const extras = document.querySelectorAll('[data-theme-switcher]');
+    for (const el of extras) {
+      if (el && typeof el.querySelector === 'function' && !switchers.includes(el)) {
+        switchers.push(el);
+      }
+    }
+  }
+  return switchers;
+}
+
+function syncThemeSwitchers(switchers, theme) {
+  for (const switcher of switchers) {
+    const radio = switcher.querySelector(`input[value="${theme}"]`);
+    if (radio) radio.checked = true;
+  }
 }
 
 function initializeThemeSwitcher() {
-  const switcher = document.getElementById('theme-switcher');
-  if (!switcher) return;
+  const switchers = getThemeSwitchers();
+  if (!switchers.length) return;
 
   // Set the active button based on the saved theme
   let savedTheme = 'oled';
@@ -13,14 +39,20 @@ function initializeThemeSwitcher() {
     const stored = localStorage.getItem('trivia_theme');
     if (['oled', 'dark', 'light'].includes(stored)) savedTheme = stored;
   } catch { /* Use the default theme without browser storage. */ }
-  const currentRadio = switcher.querySelector(`input[value="${savedTheme}"]`);
-  if (currentRadio) {
-    currentRadio.checked = true;
+  syncThemeSwitchers(switchers, savedTheme);
+
+  for (const switcher of switchers) {
+    switcher.addEventListener('change', (e) => {
+      const selectedTheme = applyTheme(e.target.value);
+      syncThemeSwitchers(switchers, selectedTheme);
+    });
   }
 
-  switcher.addEventListener('change', (e) => {
-    const selectedTheme = e.target.value;
-    applyTheme(selectedTheme);
+  window.addEventListener('storage', (event) => {
+    if (event.key === 'trivia_theme') {
+      const nextTheme = applyTheme(event.newValue || 'oled');
+      syncThemeSwitchers(switchers, nextTheme);
+    }
   });
 }
 

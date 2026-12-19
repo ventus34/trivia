@@ -126,6 +126,8 @@ export function setLanguage(lang) {
   document.documentElement.lang = lang;
   UI.langPlBtn.classList.toggle('active', lang === 'pl');
   UI.langEnBtn.classList.toggle('active', lang === 'en');
+  UI.langPlBtn.setAttribute?.('aria-pressed', String(lang === 'pl'));
+  UI.langEnBtn.setAttribute?.('aria-pressed', String(lang === 'en'));
 
   document.querySelectorAll('[data-lang-key]').forEach((el) => {
     const key = el.dataset.langKey;
@@ -222,6 +224,7 @@ export function updateCategoryInputs(cats) {
  */
 export function updatePlayerNameInputs() {
   const count = parseInt(UI.playerCountInput.value);
+  const lang = gameState.currentLanguage || 'pl';
   const existingPlayers = Array.from(UI.playerNamesContainer.children, (entry) => ({
     name: entry.querySelector('.player-name-input').value,
     emoji: entry.querySelector('.emoji-button').textContent,
@@ -229,20 +232,17 @@ export function updatePlayerNameInputs() {
   UI.playerNamesContainer.innerHTML = '';
   for (let i = 0; i < count; i++) {
     const div = document.createElement('div');
-    div.className = 'player-entry flex gap-2 items-center';
+    div.className = 'player-entry';
+    div.style.setProperty?.('--player-color', CONFIG.PLAYER_COLORS[i % CONFIG.PLAYER_COLORS.length]);
 
     const nameInput = document.createElement('input');
     nameInput.type = 'text';
     nameInput.value = existingPlayers[i]?.name ?? '';
-    nameInput.className =
-      'player-name-input flex-grow block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm';
-    nameInput.placeholder = translations.player_name_placeholder[gameState.currentLanguage].replace(
-      '{i}',
-      i + 1
-    );
+    nameInput.className = 'player-name-input flex-grow block w-full px-3 py-2';
+    nameInput.placeholder = translations.player_name_placeholder[lang].replace('{i}', i + 1);
     nameInput.setAttribute(
       'aria-label',
-      translations.player_name_aria_label[gameState.currentLanguage].replace('{i}', i + 1)
+      translations.player_name_aria_label[lang].replace('{i}', i + 1)
     );
 
     const emojiPickerDiv = document.createElement('div');
@@ -258,14 +258,14 @@ export function updatePlayerNameInputs() {
     emojiPanel.setAttribute('role', 'group');
     emojiPanel.setAttribute(
       'aria-label',
-      translations.player_avatar_options[gameState.currentLanguage].replace('{i}', i + 1)
+      translations.player_avatar_options[lang].replace('{i}', i + 1)
     );
     emojiButton.setAttribute('aria-haspopup', 'true');
     emojiButton.setAttribute('aria-expanded', 'false');
     emojiButton.setAttribute('aria-controls', emojiPanel.id);
     emojiButton.setAttribute(
       'aria-label',
-      translations.player_avatar_button[gameState.currentLanguage].replace('{i}', i + 1)
+      translations.player_avatar_button[lang].replace('{i}', i + 1)
     );
 
     CONFIG.EMOJI_OPTIONS.forEach((emoji) => {
@@ -275,7 +275,7 @@ export function updatePlayerNameInputs() {
       option.textContent = emoji;
       option.setAttribute(
         'aria-label',
-        translations.player_avatar_option[gameState.currentLanguage]
+        translations.player_avatar_option[lang]
           .replace('{emoji}', emoji)
           .replace('{i}', i + 1)
       );
@@ -294,7 +294,36 @@ export function updatePlayerNameInputs() {
 
     emojiButton.addEventListener('click', (e) => {
       e.preventDefault();
-      const isOpen = emojiPanel.classList.toggle('active');
+      const wasOpen = emojiPanel.classList.contains('active');
+      document.querySelectorAll('.emoji-panel.active').forEach((other) => {
+        other.classList.remove('active', 'open-upward');
+        other.parentElement?.querySelector?.('.emoji-button')?.setAttribute('aria-expanded', 'false');
+      });
+      const isOpen = !wasOpen;
+      if (isOpen) {
+        emojiPanel.classList.add('active');
+        if (typeof window !== 'undefined' && emojiButton.getBoundingClientRect) {
+          const btnRect = emojiButton.getBoundingClientRect();
+          const viewH = window.innerHeight || 800;
+          const viewW = window.innerWidth || 1280;
+          const panelWidth = Math.min(320, viewW * 0.78);
+          const spaceBelow = viewH - btnRect.bottom;
+          const spaceAbove = btnRect.top;
+          const openUpward = spaceBelow < 236 && spaceAbove > spaceBelow;
+          emojiPanel.classList.toggle('open-upward', openUpward);
+          emojiPanel.style.position = 'fixed';
+          emojiPanel.style.right = 'auto';
+          emojiPanel.style.bottom = 'auto';
+          const left = Math.max(8, Math.min(viewW - panelWidth - 8, btnRect.right - panelWidth));
+          emojiPanel.style.left = `${left}px`;
+          if (openUpward) {
+            emojiPanel.style.top = 'auto';
+            emojiPanel.style.bottom = `${Math.max(8, viewH - btnRect.top + 6)}px`;
+          } else {
+            emojiPanel.style.top = `${Math.max(8, btnRect.bottom + 6)}px`;
+          }
+        }
+      }
       emojiButton.setAttribute('aria-expanded', String(isOpen));
     });
 
@@ -303,8 +332,70 @@ export function updatePlayerNameInputs() {
 
     div.appendChild(nameInput);
     div.appendChild(emojiPickerDiv);
+
+    if (count > 1) {
+      const removeBtn = document.createElement('button');
+      removeBtn.type = 'button';
+      removeBtn.className = 'player-remove-btn';
+      removeBtn.textContent = '×';
+      removeBtn.setAttribute(
+        'aria-label',
+        translations.remove_player_label[lang].replace('{i}', i + 1)
+      );
+      removeBtn.title = translations.remove_player_label[lang].replace('{i}', i + 1);
+      removeBtn.addEventListener('click', () => {
+        const remaining = Array.from(UI.playerNamesContainer.children)
+          .filter((_, idx) => idx !== i)
+          .map((entry) => ({
+            name: entry.querySelector('.player-name-input').value,
+            emoji: entry.querySelector('.emoji-button').textContent,
+          }));
+        UI.playerCountInput.value = String(remaining.length);
+        UI.playerNamesContainer.innerHTML = '';
+        remaining.forEach((player, idx) => {
+          const stub = document.createElement('div');
+          const stubInput = document.createElement('input');
+          stubInput.className = 'player-name-input';
+          stubInput.value = player.name;
+          const stubPicker = document.createElement('div');
+          const stubBtn = document.createElement('button');
+          stubBtn.className = 'emoji-button';
+          stubBtn.textContent = player.emoji;
+          stubPicker.appendChild(stubBtn);
+          stub.appendChild(stubInput);
+          stub.appendChild(stubPicker);
+          if (idx >= 0) UI.playerNamesContainer.appendChild(stub);
+        });
+        updatePlayerNameInputs();
+        updateQuickStartCard();
+      });
+      div.appendChild(removeBtn);
+    }
+
     UI.playerNamesContainer.appendChild(div);
   }
+
+  if (UI.shufflePlayersBtn) {
+    UI.shufflePlayersBtn.disabled = count < 2;
+  }
+  updateQuickStartCard();
+}
+
+export function shufflePlayerEntries() {
+  const entries = Array.from(UI.playerNamesContainer.children);
+  if (entries.length < 2) return;
+  const players = entries.map((entry) => ({
+    name: entry.querySelector('.player-name-input').value,
+    emoji: entry.querySelector('.emoji-button').textContent,
+  }));
+  for (let i = players.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [players[i], players[j]] = [players[j], players[i]];
+  }
+  entries.forEach((entry, idx) => {
+    entry.querySelector('.player-name-input').value = players[idx].name;
+    entry.querySelector('.emoji-button').textContent = players[idx].emoji;
+  });
 }
 
 /**
@@ -315,68 +406,131 @@ export async function loadAllCategories() {
     const catalog = await loadCategoryCatalog();
     const custom = (gameState.allCategories || []).filter((category) => category.is_custom);
     gameState.allCategories = [...catalog, ...custom];
+    if (UI.catalogCountBadge) {
+      UI.catalogCountBadge.textContent = String(gameState.allCategories.length);
+    }
     renderSelectedCategoriesPreview();
   } catch (e) {
     console.error('Failed to load category metadata:', e);
   }
 }
 
+export function updateQuickStartCard() {
+  if (!UI.quickStartCard) return;
+  const ready = isSelectedDatabaseReady(gameState);
+  UI.quickStartCard.classList.toggle('hidden', !ready);
+  if (!ready) return;
+
+  const lang = gameState.currentLanguage || 'pl';
+  const count = parseInt(UI.playerCountInput?.value, 10) || 2;
+  if (UI.quickStartMeta) {
+    UI.quickStartMeta.textContent =
+      count === 1
+        ? translations.quick_start_player_single[lang]
+        : translations.quick_start_players[lang].replace('{count}', String(count));
+  }
+  if (UI.quickStartCategories) {
+    UI.quickStartCategories.innerHTML = '';
+    (gameState.loadedDatabase?.categories || []).slice(0, 6).forEach((name, idx) => {
+      const chip = document.createElement('span');
+      chip.className = 'quick-start-chip';
+      const dot = document.createElement('span');
+      dot.className = 'quick-start-dot';
+      dot.style.backgroundColor = CONFIG.CATEGORY_COLORS[idx];
+      dot.setAttribute('aria-hidden', 'true');
+      const text = document.createElement('span');
+      text.textContent = name;
+      chip.append(dot, text);
+      UI.quickStartCategories.appendChild(chip);
+    });
+  }
+}
+
+function updateSmartRandomLabel(selectedCount) {
+  const label = document.getElementById('random-select-wizard-label');
+  if (!label) return;
+  const lang = gameState.currentLanguage || 'pl';
+  if (selectedCount > 0 && selectedCount < 6) {
+    label.textContent = translations.fill_remaining_random[lang].replace(
+      '{count}',
+      String(6 - selectedCount)
+    );
+  } else {
+    label.textContent = translations.btn_random_select_6[lang];
+  }
+}
+
 /**
- * Renders the chosen categories on the setup screen.
+ * Renders the 6 permanent color-coded category slots on the setup screen.
  */
 export function renderSelectedCategoriesPreview() {
   if (!UI.selectedCategoriesPreview) return;
   UI.selectedCategoriesPreview.innerHTML = '';
+  const lang = gameState.currentLanguage || 'pl';
   const selectedIds = resolveCategoryIds(gameState.selectedCategoryIds, gameState.allCategories);
 
-  if (selectedIds.length === 0) {
-    const noSel = document.createElement('div');
-    noSel.className = 'col-span-full text-center text-gray-500 py-2';
-    noSel.textContent =
-      gameState.currentLanguage === 'pl'
-        ? 'Nie wybrano żadnej kategorii.'
-        : 'No categories selected.';
-    UI.selectedCategoriesPreview.appendChild(noSel);
-    updateCategoryInputs([]);
-    validateStep3NextButton();
-    return;
-  }
+  for (let index = 0; index < 6; index++) {
+    const id = selectedIds[index];
+    const cat = id ? gameState.allCategories?.find((c) => c.id === id) : null;
+    const color = CONFIG.CATEGORY_COLORS[index];
 
-  selectedIds.forEach((id, index) => {
-    const cat = gameState.allCategories?.find((c) => c.id === id);
-    if (!cat) return;
+    if (cat) {
+      const slot = document.createElement('div');
+      slot.className = 'category-slot';
+      slot.style.setProperty?.('--slot-color', color);
 
-    const badge = document.createElement('div');
-    badge.className =
-      'px-2.5 py-1.5 rounded-lg font-semibold border flex items-center gap-1.5 shadow-sm';
-    badge.style.borderLeft = `4px solid ${CONFIG.CATEGORY_COLORS[index]}`;
-    badge.style.borderColor = 'rgba(226, 232, 240, 0.8)';
-    badge.style.backgroundColor = 'rgba(255, 255, 255, 0.9)';
+      const main = document.createElement('div');
+      main.className = 'category-slot-main';
 
-    if (
-      document.documentElement.classList.contains('dark') ||
-      document.documentElement.classList.contains('oled')
-    ) {
-      badge.style.borderColor = 'rgba(55, 65, 81, 0.8)';
-      badge.style.backgroundColor = 'rgba(31, 41, 55, 0.9)';
+      const dot = document.createElement('span');
+      dot.className = 'category-slot-dot';
+      dot.setAttribute('aria-hidden', 'true');
+
+      const langBadge = document.createElement('span');
+      langBadge.className = 'category-slot-lang';
+      langBadge.textContent = (cat.language || 'pl').toUpperCase();
+
+      const name = document.createElement('span');
+      name.className = 'category-slot-name';
+      name.textContent = cat.name;
+
+      main.append(dot, langBadge, name);
+
+      const removeBtn = document.createElement('button');
+      removeBtn.type = 'button';
+      removeBtn.className = 'category-slot-remove';
+      removeBtn.textContent = '×';
+      removeBtn.setAttribute(
+        'aria-label',
+        translations.remove_category_label[lang].replace('{name}', cat.name)
+      );
+      removeBtn.title = translations.remove_category_label[lang].replace('{name}', cat.name);
+      removeBtn.addEventListener('click', () => {
+        const nextIds = selectedIds.filter((item) => item !== cat.id);
+        applyCategorySelection(nextIds);
+      });
+
+      slot.append(main, removeBtn);
+      UI.selectedCategoriesPreview.appendChild(slot);
+    } else {
+      const emptySlot = document.createElement('button');
+      emptySlot.type = 'button';
+      emptySlot.className = 'category-slot category-slot--empty';
+      emptySlot.style.setProperty?.('--slot-color', color);
+      emptySlot.textContent = translations.empty_slot_label[lang].replace('{n}', String(index + 1));
+      emptySlot.addEventListener('click', () => UI.openCategorySelectorBtn?.click());
+      UI.selectedCategoriesPreview.appendChild(emptySlot);
     }
-
-    const flag = document.createElement('span');
-    flag.className = 'text-[10px]';
-    flag.textContent = cat.language === 'pl' ? '🇵🇱' : '🇬🇧';
-    const name = document.createElement('span');
-    name.className = 'text-gray-800 dark:text-gray-200';
-    name.textContent = cat.name;
-    badge.append(flag, name);
-    UI.selectedCategoriesPreview.appendChild(badge);
-  });
+  }
 
   const selectedCats = selectedIds.map((id) => {
     const cat = gameState.allCategories?.find((c) => c.id === id);
     return cat ? cat.name : '';
   });
   updateCategoryInputs(selectedCats);
+  updateSmartRandomLabel(selectedIds.length);
   validateStep3NextButton();
+  updateQuickStartCard();
 }
 
 export function applyCategorySelection(ids) {
@@ -385,6 +539,43 @@ export function applyCategorySelection(ids) {
   const api = getApiAdapter();
   api?.saveSettings?.();
   api?.loadDatabase?.('categories');
+}
+
+function renderSelectedCategoryTray() {
+  if (!UI.categorySelectedTray) return;
+  UI.categorySelectedTray.innerHTML = '';
+  const lang = gameState.currentLanguage || 'pl';
+  const selectedIds = gameState.tempSelectedCategoryIds || [];
+
+  for (let i = 0; i < 6; i++) {
+    const id = selectedIds[i];
+    const cat = id ? gameState.allCategories?.find((c) => c.id === id) : null;
+    const color = CONFIG.CATEGORY_COLORS[i];
+    const slot = document.createElement('div');
+    slot.className = cat ? 'tray-slot' : 'tray-slot tray-slot--empty';
+    slot.style.setProperty?.('--slot-color', color);
+
+    if (cat) {
+      const name = document.createElement('span');
+      name.className = 'tray-slot-name';
+      name.textContent = cat.name;
+      name.title = cat.name;
+
+      const removeBtn = document.createElement('button');
+      removeBtn.type = 'button';
+      removeBtn.className = 'tray-slot-remove';
+      removeBtn.textContent = '×';
+      removeBtn.setAttribute(
+        'aria-label',
+        translations.remove_category_label[lang].replace('{name}', cat.name)
+      );
+      removeBtn.addEventListener('click', () => toggleCategorySelection(cat.id));
+      slot.append(name, removeBtn);
+    } else {
+      slot.textContent = String(i + 1);
+    }
+    UI.categorySelectedTray.appendChild(slot);
+  }
 }
 
 /**
@@ -396,13 +587,29 @@ export function renderCategorySelectionGrid(searchText = '', langFilter = 'all')
 
   const lang = gameState.currentLanguage || 'pl';
   const query = searchText.toLowerCase().trim();
+  const tempSelected = gameState.tempSelectedCategoryIds || [];
+
+  if (UI.categorySearchClear) {
+    UI.categorySearchClear.classList.toggle('hidden', !query);
+  }
+
   const filtered = gameState.allCategories.filter((cat) => {
     const matchQuery =
+      !query ||
       cat.name.toLowerCase().includes(query) ||
       (cat.description && cat.description.toLowerCase().includes(query));
-    const matchLang = langFilter === 'all' || cat.language === langFilter;
+    const matchLang =
+      langFilter === 'all' ||
+      (langFilter === 'selected' ? tempSelected.includes(cat.id) : cat.language === langFilter);
     return matchQuery && matchLang;
   });
+
+  if (UI.categorySearchCount) {
+    UI.categorySearchCount.textContent = translations.categories_count_status[lang].replace(
+      '{count}',
+      String(filtered.length)
+    );
+  }
 
   if (filtered.length === 0) {
     const noResults = document.createElement('div');
@@ -431,7 +638,9 @@ export function renderCategorySelectionGrid(searchText = '', langFilter = 'all')
     label.className = 'category-row-text';
     const name = document.createElement('strong');
     name.textContent =
-      langFilter === 'all' ? `${cat.name} · ${cat.language.toUpperCase()}` : cat.name;
+      langFilter === 'all' || langFilter === 'selected'
+        ? `${cat.name} · ${cat.language.toUpperCase()}`
+        : cat.name;
     const count = document.createElement('small');
     count.textContent = cat.question_count;
     count.setAttribute(
@@ -523,9 +732,19 @@ export function updateSelectionCounter() {
   if (!gameState.tempSelectedCategoryIds) {
     gameState.tempSelectedCategoryIds = [];
   }
-  const count = gameState.tempSelectedCategoryIds.length;
+  const selectedIds = gameState.tempSelectedCategoryIds;
+  const count = selectedIds.length;
   for (const row of UI.categorySelectionGrid.querySelectorAll('.category-card')) {
-    const selected = gameState.tempSelectedCategoryIds.includes(row.dataset.id);
+    const slotIndex = selectedIds.indexOf(row.dataset.id);
+    const selected = slotIndex > -1;
+    row.classList?.toggle('is-selected', selected);
+    if (selected) {
+      row.style?.setProperty?.('--slot-color', CONFIG.CATEGORY_COLORS[slotIndex]);
+      row.style?.setProperty?.('--slot-text-color', CONFIG.CATEGORY_TEXT_COLORS[slotIndex]);
+    } else {
+      row.style?.removeProperty?.('--slot-color');
+      row.style?.removeProperty?.('--slot-text-color');
+    }
     row.querySelector('.category-toggle').setAttribute('aria-pressed', String(selected));
     row.querySelector('.category-check').textContent = selected ? '✓' : '';
   }
@@ -533,6 +752,7 @@ export function updateSelectionCounter() {
     gameState.currentLanguage === 'pl' ? `Wybrano ${count} z 6` : `${count} of 6 selected`;
   UI.btnApplyCategorySelection.disabled = count !== 6;
   UI.btnClearCategories.disabled = count === 0;
+  renderSelectedCategoryTray();
 }
 
 /**
@@ -597,19 +817,31 @@ export function applyCategorySelectionPreset(presetName) {
  * Randomly selects 6 categories matching the current filter.
  */
 export function applyRandomCategorySelection() {
+  const modalOpen = Boolean(
+    UI.categorySelectionModal && !UI.categorySelectionModal.classList.contains('hidden')
+  );
   const activeTab = document.querySelector('#category-selection-modal button.active');
   let lang = gameState.currentLanguage || 'pl';
-  if (
-    UI.categorySelectionModal &&
-    !UI.categorySelectionModal.classList.contains('hidden') &&
-    activeTab
-  ) {
+  if (modalOpen && activeTab) {
     lang =
-      activeTab.id === 'cat-filter-pl' ? 'pl' : activeTab.id === 'cat-filter-en' ? 'en' : 'all';
+      activeTab.id === 'cat-filter-pl'
+        ? 'pl'
+        : activeTab.id === 'cat-filter-en'
+          ? 'en'
+          : 'all';
   }
 
-  const pool = (gameState.allCategories || []).filter((c) => lang === 'all' || c.language === lang);
-  if (pool.length < 6) {
+  const currentSelection = modalOpen
+    ? [...(gameState.tempSelectedCategoryIds || [])]
+    : resolveCategoryIds(gameState.selectedCategoryIds, gameState.allCategories);
+  const shouldFillRemaining = currentSelection.length > 0 && currentSelection.length < 6;
+  const neededCount = shouldFillRemaining ? 6 - currentSelection.length : 6;
+  const exclude = new Set(shouldFillRemaining ? currentSelection : []);
+
+  const pool = (gameState.allCategories || []).filter(
+    (c) => (lang === 'all' || c.language === lang) && !exclude.has(c.id)
+  );
+  if (pool.length < neededCount) {
     notify(
       {
         title: gameState.currentLanguage === 'pl' ? 'Za mało kategorii' : 'Not enough categories',
@@ -624,9 +856,10 @@ export function applyRandomCategorySelection() {
   }
 
   const shuffled = [...pool].sort(() => 0.5 - Math.random());
-  const selectedIds = shuffled.slice(0, 6).map((c) => c.id);
+  const picked = shuffled.slice(0, neededCount).map((c) => c.id);
+  const selectedIds = shouldFillRemaining ? [...currentSelection, ...picked] : picked;
 
-  if (UI.categorySelectionModal && !UI.categorySelectionModal.classList.contains('hidden')) {
+  if (modalOpen) {
     gameState.tempSelectedCategoryIds = selectedIds;
     updateSelectionCounter();
   } else {
@@ -638,10 +871,10 @@ export let currentWizardStep = 1;
 
 /**
  * Navigates to a specific setup wizard step.
- * @param {number} step - The step index (1-4).
+ * @param {number} step - The step index (1-3).
  */
 export function goToWizardStep(step) {
-  if (step < 1 || step > 4) return;
+  if (step < 1 || step > 3) return;
   currentWizardStep = step;
 
   // 1. Hide all step contents and show the active one
@@ -653,36 +886,25 @@ export function goToWizardStep(step) {
     }
   });
 
-  // 2. Update step indicators
+  // 2. Update clickable step indicators
   document.querySelectorAll('.step-indicator').forEach((el) => {
     const s = parseInt(el.dataset.step);
-    const circle = el.querySelector('div');
-    const label = el.querySelector('span');
-    if (!circle || !label) return;
+    const circle = el.querySelector('.step-circle') || el.querySelector('div');
+    if (!circle) return;
 
-    if (s < step) {
-      // Completed step
-      circle.className =
-        'w-8 h-8 rounded-full bg-green-600 text-white flex items-center justify-center font-semibold text-sm transition-colors duration-300 shadow-md';
-      circle.innerHTML = '✓';
-      label.className = 'text-xs font-semibold text-green-600 dark:text-green-400';
-    } else if (s === step) {
-      // Active step
-      circle.className =
-        'w-8 h-8 rounded-full bg-indigo-600 text-white flex items-center justify-center font-semibold text-sm transition-colors duration-300 shadow-md ring-2 ring-indigo-400 dark:ring-indigo-500 ring-offset-2 dark:ring-offset-gray-900';
-      circle.innerHTML = s;
-      label.className = 'text-xs font-bold text-indigo-600 dark:text-indigo-400';
+    el.classList.toggle('is-completed', s < step);
+    el.classList.toggle('is-active', s === step);
+    el.classList.toggle('is-future', s > step);
+    if (s === step) {
+      el.setAttribute('aria-current', 'step');
     } else {
-      // Future step
-      circle.className =
-        'w-8 h-8 rounded-full bg-gray-200 text-gray-500 dark:bg-gray-800 dark:text-gray-400 flex items-center justify-center font-semibold text-sm transition-colors duration-300';
-      circle.innerHTML = s;
-      label.className = 'text-xs font-medium text-gray-500 dark:text-gray-400';
+      el.removeAttribute('aria-current');
     }
+    circle.textContent = s < step ? '✓' : String(s);
   });
 
   // 3. Update progress fill bar
-  const fillWidth = ((step - 1) / 3) * 100;
+  const fillWidth = ((step - 1) / 2) * 100;
   const progressFill = document.getElementById('wizard-progress-fill');
   if (progressFill) {
     progressFill.style.width = `${fillWidth}%`;
@@ -693,13 +915,11 @@ export function goToWizardStep(step) {
   const nextBtn = document.getElementById('wizard-next-btn');
   const startBtn = document.getElementById('start-game-btn');
 
-  if (step === 1) {
-    if (backBtn) backBtn.classList.add('invisible');
-  } else {
-    if (backBtn) backBtn.classList.remove('invisible');
+  if (backBtn) {
+    backBtn.classList.toggle('invisible', step === 1);
   }
 
-  if (step === 4) {
+  if (step === 3) {
     if (nextBtn) nextBtn.classList.add('hidden');
     if (startBtn) startBtn.classList.remove('hidden');
   } else {
@@ -716,7 +936,7 @@ export function goToWizardStep(step) {
 }
 
 /**
- * Validates step 3 (Categories) and disables/enables the next button.
+ * Validates step 3 (Categories) and disables/enables the next and start buttons.
  */
 export function validateStep3NextButton() {
   const count = gameState.selectedCategoryIds?.length || 0;
@@ -734,13 +954,7 @@ export function validateStep3NextButton() {
   const countBadge = document.getElementById('wizard-category-count');
   if (countBadge) {
     countBadge.textContent = `${count} / 6`;
-    if (count === 6) {
-      countBadge.className =
-        'text-xs font-bold text-green-600 dark:text-green-455 bg-green-50 dark:bg-green-950/40 px-2 py-0.5 rounded-md';
-    } else {
-      countBadge.className =
-        'text-xs font-bold text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/40 px-2 py-0.5 rounded-md';
-    }
+    countBadge.classList?.toggle('is-complete', count === 6);
   }
 
   if (currentWizardStep !== 3) return;

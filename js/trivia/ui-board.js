@@ -11,6 +11,73 @@ import { uiHandlers } from './ui-handlers.js';
 let diceOrientation = { x: 0, y: 0 };
 let scorePage = 0;
 let lastTurnIndex = null;
+let pinnedLegendCategory = null;
+
+function clearMovePreview() {
+  document.querySelectorAll('#board .move-preview, #board .path-step').forEach((el) => {
+    el.classList.remove('move-preview', 'path-step');
+  });
+  document.querySelectorAll('.move-option.move-preview').forEach((el) => {
+    el.classList.remove('move-preview');
+  });
+  document.querySelectorAll('.board-connections line.path-edge').forEach((line) => {
+    line.classList.remove('path-edge');
+  });
+}
+
+function previewMovePath(destinationId) {
+  clearMovePreview();
+  if (destinationId === null || destinationId === undefined) return;
+  const path = gameState.possiblePaths?.[destinationId];
+  const destSquare = document.getElementById(`square-${destinationId}`);
+  const destOption = UI.moveOptions?.querySelector?.(`[data-destination="${destinationId}"]`);
+  destSquare?.classList.add('move-preview');
+  destOption?.classList.add('move-preview');
+  if (!Array.isArray(path) || path.length < 2) return;
+
+  path.forEach((nodeId) => {
+    document.getElementById(`square-${nodeId}`)?.classList.add('path-step');
+  });
+  for (let i = 0; i < path.length - 1; i++) {
+    const a = String(path[i]);
+    const b = String(path[i + 1]);
+    const edge =
+      document.querySelector(`.board-connections line[data-from="${a}"][data-to="${b}"]`) ||
+      document.querySelector(`.board-connections line[data-from="${b}"][data-to="${a}"]`);
+    edge?.classList.add('path-edge');
+  }
+}
+
+function applyLegendHighlight(categoryIndex) {
+  const board = UI.boardElement;
+  if (!board) return;
+  board.querySelectorAll?.('.board-square.legend-highlight').forEach((el) => {
+    el.classList.remove('legend-highlight');
+  });
+  UI.categoryLegend?.querySelectorAll?.('.category-legend-item').forEach((item) => {
+    item.classList.toggle('is-active', item.id === `legend-cat-${categoryIndex}`);
+  });
+  if (categoryIndex === null || categoryIndex === undefined) {
+    board.classList.remove('has-legend-highlight');
+    return;
+  }
+  board.classList.add('has-legend-highlight');
+  board.querySelectorAll?.(`.board-square[data-category-index="${categoryIndex}"]`).forEach((el) => {
+    el.classList.add('legend-highlight');
+  });
+}
+
+function updateBoardHqStates(currentPlayer) {
+  if (!currentPlayer || !gameState.board) return;
+  gameState.board.forEach((square) => {
+    if (square.type !== CONFIG.SQUARE_TYPES.HQ) return;
+    const cell = document.getElementById(`square-${square.id}`);
+    if (!cell?.classList) return;
+    const earned = currentPlayer.wedges.includes(square.categoryIndex);
+    cell.classList.remove('hq-earned', 'hq-needed');
+    cell.classList.add(earned ? 'hq-earned' : 'hq-needed');
+  });
+}
 
 function renderScorePagination() {
   const nav = document.getElementById('score-pagination');
@@ -50,15 +117,17 @@ function renderScorePagination() {
 function moveDescription(square, player) {
   const lang = gameState.currentLanguage;
   const { HQ, HUB, ROLL_AGAIN } = CONFIG.SQUARE_TYPES;
-  if (square.type === HUB) return [translations.choose_category_title[lang]];
-  if (square.type === ROLL_AGAIN) return [translations.roll_again[lang]];
+  if (square.type === HUB) return [translations.choose_category_title[lang], null, 'hub'];
+  if (square.type === ROLL_AGAIN) return [translations.roll_again[lang], null, 'reroll'];
   const category = gameState.categories[square.categoryIndex];
-  if (square.type !== HQ) return [category];
-  const detail = player.wedges.includes(square.categoryIndex) ? 'headquarters' : 'play_for_wedge';
-  return [category, translations[detail][lang]];
+  if (square.type !== HQ) return [category, null, null];
+  const needsWedge = !player.wedges.includes(square.categoryIndex);
+  const detail = needsWedge ? 'play_for_wedge' : 'headquarters';
+  return [category, translations[detail][lang], needsWedge ? 'wedge' : null];
 }
 
 export function renderAvailableMoves(destinationIds = []) {
+  clearMovePreview();
   document.querySelectorAll('#board .highlighted-move').forEach((cell) => {
     cell.classList.remove('highlighted-move', 'move-preview');
     cell.disabled = true;
@@ -66,6 +135,12 @@ export function renderAvailableMoves(destinationIds = []) {
   });
   UI.moveOptions.textContent = '';
   UI.moveOptions.hidden = !destinationIds.length;
+  if (UI.rollDiceHint) {
+    const lang = gameState.currentLanguage || 'pl';
+    UI.rollDiceHint.textContent = destinationIds.length
+      ? translations.dice_hint_move[lang]
+      : translations.dice_hint_ready[lang];
+  }
   if (!destinationIds.length) return;
 
   const player = gameState.players[gameState.currentPlayerIndex];
@@ -73,24 +148,28 @@ export function renderAvailableMoves(destinationIds = []) {
     const square = gameState.board.find((entry) => entry.id === Number(id));
     const cell = document.getElementById(`square-${id}`);
     const number = String(index + 1);
-    const [name, detail] = moveDescription(square, player);
+    const [name, detail, tagKind] = moveDescription(square, player);
 
     cell.classList.add('highlighted-move');
     cell.disabled = false;
     cell.removeAttribute('aria-hidden');
     cell.setAttribute('aria-label', [number, name, detail].filter(Boolean).join('. '));
     cell.querySelector('.move-number').textContent = number;
+    cell.onmouseenter = () => previewMovePath(square.id);
+    cell.onmouseleave = () => clearMovePreview();
+    cell.onfocus = () => previewMovePath(square.id);
+    cell.onblur = () => clearMovePreview();
 
     const option = document.createElement('button');
     option.type = 'button';
     option.className = 'move-option';
     option.dataset.destination = id;
     option.setAttribute('data-controller-focus', '');
+    const color = CONFIG.CATEGORY_COLORS[square.categoryIndex];
+    if (color) option.style.setProperty('--move-color', color);
     const badge = document.createElement('span');
     badge.className = 'move-number';
     badge.textContent = number;
-    const color = CONFIG.CATEGORY_COLORS[square.categoryIndex];
-    if (color) badge.style.setProperty('--move-color', color);
 
     const label = document.createElement('span');
     const title = document.createElement('strong');
@@ -98,12 +177,15 @@ export function renderAvailableMoves(destinationIds = []) {
     label.appendChild(title);
     if (detail) {
       const description = document.createElement('small');
-      description.textContent = detail;
+      description.textContent = tagKind === 'wedge' ? `★ ${detail}` : detail;
+      if (tagKind) description.className = `move-tag--${tagKind}`;
       label.appendChild(description);
     }
     option.append(badge, label);
-    option.addEventListener('focus', () => cell.classList.add('move-preview'));
-    option.addEventListener('blur', () => cell.classList.remove('move-preview'));
+    option.addEventListener('focus', () => previewMovePath(square.id));
+    option.addEventListener('blur', () => clearMovePreview());
+    option.addEventListener('mouseenter', () => previewMovePath(square.id));
+    option.addEventListener('mouseleave', () => clearMovePreview());
     option.addEventListener('click', () => uiHandlers.handleSquareClick?.(square.id));
     UI.moveOptions.appendChild(option);
   });
@@ -115,6 +197,8 @@ export function renderAvailableMoves(destinationIds = []) {
 export function renderBoard() {
   renderAvailableMoves();
   UI.boardElement.innerHTML = '';
+  const oldSvg = UI.boardWrapper.querySelector('.board-connections');
+  if (oldSvg) oldSvg.remove();
   const svgNS = 'http://www.w3.org/2000/svg';
   const svg = document.createElementNS(svgNS, 'svg');
   svg.setAttribute('class', 'board-connections');
@@ -133,20 +217,24 @@ export function renderBoard() {
     squareEl.style.left = `calc(${square.pos.x}% - 3%)`;
     squareEl.style.top = `calc(${square.pos.y}% - 3%)`;
 
-    const categoryColor =
-      square.categoryIndex !== null ? CONFIG.CATEGORY_COLORS[square.categoryIndex] : '#f3f4f6';
-    squareEl.style.backgroundColor = categoryColor;
+    if (square.categoryIndex !== null) {
+      squareEl.setAttribute('data-category-index', String(square.categoryIndex));
+      squareEl.style.backgroundColor = CONFIG.CATEGORY_COLORS[square.categoryIndex];
+    }
 
     if (square.type === CONFIG.SQUARE_TYPES.HQ) {
-      squareEl.style.transform = 'scale(1.4)';
-      squareEl.style.borderRadius = '50%';
-    }
-    if (square.type === CONFIG.SQUARE_TYPES.ROLL_AGAIN) {
-      squareEl.innerHTML = `<svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><path d="M16 8h.01"></path><path d="M12 12h.01"></path><path d="M8 16h.01"></path></svg>`;
-    }
-    if (square.type === CONFIG.SQUARE_TYPES.HUB) {
-      squareEl.style.transform = 'scale(1.2)';
-      squareEl.style.background = 'radial-gradient(circle, #fff, #d1d5db)';
+      squareEl.classList.add('board-square--hq');
+      const iconColor = CONFIG.CATEGORY_TEXT_COLORS?.[square.categoryIndex] || '#ffffff';
+      squareEl.innerHTML = `<svg class="hq-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="${iconColor}"><path d="M12 2.5l2.85 5.77 6.37.93-4.61 4.49 1.09 6.34L12 17.04l-5.7 2.99 1.09-6.34-4.61-4.49 6.37-.93z"/></svg>`;
+    } else if (square.type === CONFIG.SQUARE_TYPES.ROLL_AGAIN) {
+      squareEl.classList.add('board-square--roll-again');
+      squareEl.innerHTML = `<svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4" ry="4"></rect><circle cx="8.5" cy="8.5" r="1.2" fill="currentColor"></circle><circle cx="12" cy="12" r="1.2" fill="currentColor"></circle><circle cx="15.5" cy="15.5" r="1.2" fill="currentColor"></circle></svg>`;
+    } else if (square.type === CONFIG.SQUARE_TYPES.HUB) {
+      squareEl.classList.add('board-square--hub');
+    } else if (square.type === CONFIG.SQUARE_TYPES.SPOKE) {
+      squareEl.classList.add('board-square--spoke');
+    } else if (square.type === CONFIG.SQUARE_TYPES.RING) {
+      squareEl.classList.add('board-square--ring');
     }
 
     const moveNumber = document.createElement('span');
@@ -171,6 +259,8 @@ export function renderBoard() {
         line.setAttribute('y1', `${square.pos.y}%`);
         line.setAttribute('x2', `${neighbor.pos.x}%`);
         line.setAttribute('y2', `${neighbor.pos.y}%`);
+        line.setAttribute('data-from', String(square.id));
+        line.setAttribute('data-to', String(connId));
         svg.appendChild(line);
         drawnConnections.add(key1);
       }
@@ -183,17 +273,35 @@ export function renderBoard() {
  */
 export function renderCategoryLegend() {
   UI.categoryLegend.innerHTML = '';
+  pinnedLegendCategory = null;
+  applyLegendHighlight(null);
   gameState.categories.forEach((cat, i) => {
-    const legendItem = document.createElement('div');
-    legendItem.className = 'flex items-center gap-2 category-legend-item';
+    const legendItem = document.createElement('button');
+    legendItem.type = 'button';
+    legendItem.className = 'category-legend-item';
     legendItem.id = `legend-cat-${i}`;
+    legendItem.setAttribute('aria-pressed', 'false');
+    legendItem.style.setProperty?.('--cat-color', CONFIG.CATEGORY_COLORS[i]);
     const swatch = document.createElement('span');
-    swatch.className = 'w-4 h-4 rounded-full';
+    swatch.className = 'w-3 h-3 rounded-full';
     swatch.style.backgroundColor = CONFIG.CATEGORY_COLORS[i];
     swatch.setAttribute('aria-hidden', 'true');
     const label = document.createElement('span');
     label.textContent = cat;
     legendItem.append(swatch, label);
+    legendItem.addEventListener('mouseenter', () => {
+      if (pinnedLegendCategory === null) applyLegendHighlight(i);
+    });
+    legendItem.addEventListener('mouseleave', () => {
+      if (pinnedLegendCategory === null) applyLegendHighlight(null);
+    });
+    legendItem.addEventListener('click', () => {
+      pinnedLegendCategory = pinnedLegendCategory === i ? null : i;
+      UI.categoryLegend.querySelectorAll('.category-legend-item').forEach((item, idx) => {
+        item.setAttribute('aria-pressed', String(pinnedLegendCategory === idx));
+      });
+      applyLegendHighlight(pinnedLegendCategory);
+    });
     UI.categoryLegend.appendChild(legendItem);
   });
 }
@@ -266,6 +374,7 @@ export function renderPlayerTokens() {
     const tokenEl = document.createElement('div');
     tokenEl.className = `player-token${playerIndex === gameState.currentPlayerIndex ? ' is-current' : ''}`;
     tokenEl.id = `token-${playerIndex}`;
+    tokenEl.style.setProperty?.('--player-color', player.color || CONFIG.PLAYER_COLORS[playerIndex]);
     tokenEl.setAttribute('aria-hidden', 'true');
     tokenEl.textContent = player.emoji;
     UI.boardElement.appendChild(tokenEl);
@@ -298,6 +407,8 @@ export function updateUI() {
     isEnglish ? 'Trivia board. Choose a highlighted square after rolling.' : 'Plansza Trivia. Po rzucie wybierz podświetlone pole.'
   );
   const progress = new Set(currentPlayer.wedges).size;
+  const topBar = document.getElementById('game-top-bar');
+  topBar?.style?.setProperty?.('--player-color', currentPlayer.color || CONFIG.PLAYER_COLORS[gameState.currentPlayerIndex]);
   UI.currentPlayerEmojiSpan.textContent = currentPlayer.emoji;
   UI.currentPlayerNameDiv.textContent = currentPlayer.name;
   UI.currentPlayerNameDiv.title = currentPlayer.name;
@@ -308,11 +419,29 @@ export function updateUI() {
       .replace('{count}', progress)
       .replace('{total}', gameState.categories.length)
   );
+  if (UI.currentPlayerWedges) {
+    UI.currentPlayerWedges.innerHTML = '';
+    gameState.categories.forEach((cat, idx) => {
+      const wedge = document.createElement('span');
+      const earned = currentPlayer.wedges.includes(idx);
+      wedge.className = earned ? 'category-wedge is-earned' : 'category-wedge';
+      if (earned) wedge.style.setProperty?.('--wedge-color', CONFIG.CATEGORY_COLORS[idx]);
+      wedge.title = cat;
+      UI.currentPlayerWedges.appendChild(wedge);
+    });
+  }
+  const turnChanged = lastTurnIndex !== null && lastTurnIndex !== gameState.currentPlayerIndex;
   if (lastTurnIndex !== gameState.currentPlayerIndex) {
     scorePage = Math.floor(gameState.currentPlayerIndex / 4);
     lastTurnIndex = gameState.currentPlayerIndex;
   }
+  if (turnChanged && topBar?.classList) {
+    topBar.classList.remove('turn-changed');
+    void topBar.offsetWidth;
+    topBar.classList.add('turn-changed');
+  }
   scorePage = Math.min(scorePage, Math.floor((gameState.players.length - 1) / 4));
+  updateBoardHqStates(currentPlayer);
   renderScores();
   renderPlayerTokens();
 }
@@ -351,8 +480,8 @@ function renderScores() {
     gameState.categories.forEach((cat, i) => {
       const hasWedge = player.wedges.includes(i);
       const wedge = document.createElement('span');
-      wedge.className = 'category-wedge';
-      wedge.style.backgroundColor = hasWedge ? CONFIG.CATEGORY_COLORS[i] : '#e5e7eb';
+      wedge.className = hasWedge ? 'category-wedge is-earned' : 'category-wedge';
+      if (hasWedge) wedge.style.setProperty?.('--wedge-color', CONFIG.CATEGORY_COLORS[i]);
       wedge.title = cat;
       wedgeList.appendChild(wedge);
     });

@@ -8,13 +8,15 @@
 const FOCUSABLE_SELECTOR =
   'button, a[href], input:not([type="hidden"]), select, textarea, summary, [role="button"], [data-controller-focus], [tabindex]:not([tabindex="-1"])';
 const ACTIVE_SCOPE_SELECTOR =
-  '#answer-popup, #question-modal, #category-choice-modal, #category-selection-modal, #history-modal, #model-choice-modal, #suggestion-modal, #game-menu-panel, #winner-screen';
+  '#answer-popup, #question-modal, #category-choice-modal, #category-selection-modal, #history-modal, #model-choice-modal, #suggestion-modal, #rules-modal, #confirm-restart-modal, #game-menu-panel, #winner-screen';
 const VISIBLE_CLASS_SCOPES = new Set([
   'question-modal',
   'category-choice-modal',
   'history-modal',
   'model-choice-modal',
   'suggestion-modal',
+  'rules-modal',
+  'confirm-restart-modal',
 ]);
 const DIRECTION_KEYS = {
   ArrowUp: 'up',
@@ -303,6 +305,8 @@ function findVisibleCloseControl(root, scopeId, selector) {
 
 function closeSafeContext(root) {
   const closeTargets = [
+    ['confirm-restart-modal', '#cancel-restart-btn'],
+    ['rules-modal', '#close-rules-modal-btn'],
     ['category-selection-modal', '#close-category-selection-btn'],
     ['history-modal', '#close-history-btn'],
     ['suggestion-modal', '#close-suggestion-modal-btn'],
@@ -548,6 +552,22 @@ export function setupInputControls({
     if (event.key === 'Escape') {
       handleBack(event);
       return;
+    }
+
+    if (
+      activeScope?.id === 'question-modal' &&
+      !isTextEditingTarget(doc.activeElement) &&
+      ['1', '2', '3', '4'].includes(event.key)
+    ) {
+      const optionIndex = Number(event.key) - 1;
+      const optionButtons = Array.from(
+        activeScope.querySelectorAll('#question-reading-pages .reading-page:not([hidden]) > button[data-option-letter]')
+      ).filter(isAvailable);
+      if (optionButtons[optionIndex]) {
+        event.preventDefault();
+        optionButtons[optionIndex].click?.();
+        return;
+      }
     }
 
     const direction = DIRECTION_KEYS[event.key] || DIRECTION_KEYS[event.key.toLowerCase()];

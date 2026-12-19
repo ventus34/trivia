@@ -69,4 +69,54 @@ describe('theme switcher', () => {
     expect(app.storage.get('trivia_theme')).toBe('light');
     expect(app.localStorage.getItem('trivia_theme')).toBe('light');
   });
+
+  it('keeps multiple theme switchers synchronized across setup and menu', () => {
+    const listeners = {};
+    const storage = new Map([['trivia_theme', 'oled']]);
+    const makeSwitcher = () => {
+      const radios = {
+        light: { checked: false },
+        dark: { checked: false },
+        oled: { checked: false },
+      };
+      return {
+        radios,
+        querySelector(selector) {
+          const match = /value="([^"]+)"/.exec(selector);
+          return match ? radios[match[1]] : null;
+        },
+        addEventListener(type, handler) {
+          this[type] = handler;
+        },
+      };
+    };
+    const menuSwitcher = makeSwitcher();
+    const setupSwitcher = makeSwitcher();
+    const document = {
+      documentElement: { dataset: {}, className: '' },
+      fullscreenEnabled: false,
+      fullscreenElement: null,
+      getElementById: (id) => (id === 'theme-switcher' ? menuSwitcher : null),
+      querySelectorAll: (selector) => (selector === '[data-theme-switcher]' ? [setupSwitcher] : []),
+      addEventListener(type, handler) {
+        (listeners[type] ||= []).push(handler);
+      },
+    };
+    const localStorage = {
+      getItem: (key) => storage.get(key),
+      setItem: (key, value) => storage.set(key, value),
+    };
+    const window = { dispatchEvent() {}, addEventListener() {} };
+
+    runInNewContext(source, { document, localStorage, window, Event: class {}, console });
+    listeners.DOMContentLoaded.forEach((handler) => handler());
+
+    expect(menuSwitcher.radios.oled.checked).toBe(true);
+    expect(setupSwitcher.radios.oled.checked).toBe(true);
+
+    setupSwitcher.change({ target: { value: 'dark' } });
+    expect(document.documentElement.className).toBe('dark');
+    expect(menuSwitcher.radios.dark.checked).toBe(true);
+    expect(setupSwitcher.radios.dark.checked).toBe(true);
+  });
 });
